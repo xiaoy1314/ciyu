@@ -58,7 +58,7 @@
         <div class="dl-icon"><img src="icons/icon-512-rounded.png" alt="词宇图标" /></div>
         <h1>词宇 · 下载 App</h1>
         <p>液态玻璃风格的轻量背单词应用：四六级 / 专四专八词库、自建单词本、图片识别导入、听音选词与听音默写智能混合背诵。安装后断网也能背单词。</p>
-        <div class="dl-tags"><span class="dl-tag">v1.3.12</span><span class="dl-tag">本地存储 · 无需注册</span><span class="dl-tag">支持 Android / iOS / 鸿蒙</span></div>
+        <div class="dl-tags"><span class="dl-tag">v1.3.13</span><span class="dl-tag">本地存储 · 无需注册</span><span class="dl-tag">支持 Android / iOS / 鸿蒙</span></div>
         <div class="dl-qr"><img src="icons/app-qr.png" alt="扫码在手机上打开" /><div><b>手机扫码直接打开</b><span>扫一扫，在手机上打开本页面或词宇网页版</span></div></div>
       </section>
       <div class="dl-smart" id="smartTip" hidden></div>
@@ -70,7 +70,7 @@
             <div><h2>Android 安装包</h2><div class="meta">APK · 11 MB · Android 7.0 及以上</div></div>
           </div>
           <p>完整离线内置词库与图标，安装即用；支持图片识别、真人发音、词表下载。鸿蒙 4 及以下设备也可直接安装此包。</p>
-          <a class="dl-btn" href="app-downloads/ciyu-v1.3.12.apk" download="词宇-v1.3.12.apk">下载 Android 安装包</a>
+          <a class="dl-btn" href="app-downloads/ciyu-v1.3.13.apk" download="词宇-v1.3.13.apk">下载 Android 安装包</a>
           <ul class="dl-steps">
             <li>下载后点击安装，首次需允许「安装未知来源应用」</li>
             <li>如提示安全风险，点「更多详情 → 仍要安装」即可</li>
@@ -155,10 +155,10 @@
             '<div class="smart-actions"><a class="primary" href="' + webLink + '">打开词宇网页版</a><a href="app-downloads/ciyu-ios-project.zip' + qs + '">下载 iOS 工程（需 Mac）</a></div>';
         } else if (plat === 'harmony') {
           html = '<b>检测到鸿蒙设备：</b>HarmonyOS 4 及以下可直接安装下方安卓安装包；HarmonyOS NEXT 建议用浏览器打开网页版并「添加到桌面」，或下载工程用 DevEco Studio 构建。' +
-            '<div class="smart-actions"><a class="primary" href="' + webLink + '">打开词宇网页版</a><a href="app-downloads/ciyu-v1.3.12.apk' + qs + '">下载安卓安装包</a></div>';
+            '<div class="smart-actions"><a class="primary" href="' + webLink + '">打开词宇网页版</a><a href="app-downloads/ciyu-v1.3.13.apk' + qs + '">下载安卓安装包</a></div>';
         } else if (plat === 'android') {
           html = '<b>检测到安卓设备：</b>可以直接下载安装包安装（首次需允许未知来源）；也可以打开网页版，在 Chrome 菜单里「安装应用」，免签名更方便。' +
-            '<div class="smart-actions"><a class="primary" href="app-downloads/ciyu-v1.3.12.apk' + qs + '">下载安卓安装包</a><a href="' + webLink + '">用 Chrome 安装网页应用</a></div>';
+            '<div class="smart-actions"><a class="primary" href="app-downloads/ciyu-v1.3.13.apk' + qs + '">下载安卓安装包</a><a href="' + webLink + '">用 Chrome 安装网页应用</a></div>';
         }
         tip.innerHTML = html;
         tip.hidden = false;

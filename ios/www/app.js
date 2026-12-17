@@ -2053,18 +2053,20 @@ function prepareContextClue(item) {
   });
   return item.clue;
 }
-function chooseStudyMode(bookId, item, idx) {
+function chooseStudyMode(bookId, item, idx, studyMode) {
+  // 语境默写（根据释义句写出单词）只在「复习」模式出现，背诵 / 学新词不出现
+  var allowContext = studyMode === 'review';
   var srs = getSrs(bookId, item.key);
   var lv = srs && typeof srs.level === 'number' ? srs.level : -1;
   if (lv >= 3) {
-    var top = ['spell', 'context'];
+    var top = allowContext ? ['spell', 'context'] : ['spell'];
     return top[idx % top.length];
   }
   if (lv >= 1) {
-    var hi = ['choice', 'spell', 'context', 'card'];
+    var hi = allowContext ? ['choice', 'spell', 'context', 'card'] : ['choice', 'spell', 'card'];
     return hi[idx % hi.length];
   }
-  var cycle = ['card', 'choice', 'context', 'spell'];
+  var cycle = allowContext ? ['card', 'choice', 'context', 'spell'] : ['card', 'choice', 'spell'];
   return cycle[idx % cycle.length];
 }
 function startStudy(bookId, mode, groupId) {
@@ -2075,7 +2077,7 @@ function startStudy(bookId, mode, groupId) {
   var items = orderStudyItems(dueItems(bookId, mode, gid).slice(), prefs);
   if (!items.length) { toast('当前范围没有需要背诵的单词'); return; }
   items.forEach(function (it, idx) {
-    it.mode = chooseStudyMode(bookId, it, idx);
+    it.mode = chooseStudyMode(bookId, it, idx, mode);
     it.requeues = 0;
     it.options = null;
   });
@@ -3569,6 +3571,9 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.3.13', code: 32, date: '2026-12-17', notes: [
+    '「语境默写」（根据释义句写出单词）调整为只在复习模式出现，背诵与学新词不再出现该题型'
+  ] },
   { v: '1.3.12', code: 31, date: '2026-12-17', notes: [
     '优化点击词本卡片时的转场衔接：旧页面快照不再重播按压动画，按下反馈与推入转场更自然'
   ] },
@@ -4851,7 +4856,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 31, APP_VERSION_NAME = '1.3.12';
+var APP_VERSION_CODE = 32, APP_VERSION_NAME = '1.3.13';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
