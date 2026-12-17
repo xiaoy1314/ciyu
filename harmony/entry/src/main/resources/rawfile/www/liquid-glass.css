@@ -1085,33 +1085,21 @@ h1, h2, h3 { letter-spacing: -0.028em; }
 }
 .study-order-btn svg { width: 13px; height: 13px; opacity: .78; flex: none; }
 .study-order-btn:active { transform: scale(.95); }
-/* 每组背诵单词数选择：顶部按钮 + 可滚动的小列浮动选项 */
-.study-batch-wrap { position: relative; flex: none; }
-.study-batch-btn { gap: 0; }
-.study-batch-menu {
-  position: absolute; right: 0; top: calc(100% + 8px); z-index: 70;
-  display: flex; flex-direction: column; gap: 3px;
-  min-width: 82px; max-height: 232px; overflow-y: auto;
-  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
-  padding: 6px; border-radius: 14px;
-  background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
-  box-shadow: 0 12px 32px rgba(18, 28, 58, .2);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
-  animation: batchMenuIn .16s ease both;
+/* 设置页：每组背诵单词数选择 */
+.batch-size-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 10px; }
+.batch-size-opt {
+  appearance: none; border: 1px solid var(--line); background: var(--chip); color: var(--text);
+  border-radius: 12px; padding: 10px 0; font-size: 13px; font-weight: 650; line-height: 1;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform .14s ease, background .18s ease, color .18s ease, border-color .18s ease;
 }
-.sbm-item {
-  appearance: none; border: 0; background: transparent; color: var(--text);
-  font-size: 12.5px; font-weight: 600; line-height: 1;
-  padding: 8px 10px; border-radius: 9px; cursor: pointer;
-  white-space: nowrap; text-align: center;
-  transition: background .15s ease, transform .12s ease;
-}
-.sbm-item:active { transform: scale(.95); }
-.sbm-item.active { background: var(--accent); color: #fff; }
-@keyframes batchMenuIn {
-  from { opacity: 0; transform: translateY(-4px) scale(.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+.batch-size-opt:active { transform: scale(.95); }
+.batch-size-opt.selected { background: var(--accent); color: #fff; border-color: transparent; }
+/* 声明页：作者链接 */
+.about-link {
+  appearance: none; border: 0; background: transparent; padding: 0; margin: 0;
+  font: inherit; font-weight: 600; color: var(--accent); cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px; word-break: break-all;
 }
 .freq-tag {
   display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 7px;
@@ -1156,6 +1144,8 @@ h1, h2, h3 { letter-spacing: -0.028em; }
   color: var(--text); text-align: left;
   font-size: 16px; line-height: 1.65; font-weight: 520;
 }
+.clue-box.meaning-box { align-items: center; justify-content: center; text-align: center; font-size: 17px; font-weight: 600; padding: 18px 18px; }
+.meaning-box .meaning-text { flex: 1; word-break: break-word; text-align: center; }
 .clue-box .clue-ico { font-size: 26px; line-height: 1; color: var(--accent); opacity: .55; flex: none; margin-top: 2px; font-family: Georgia, serif; }
 .clue-box #clueText { flex: 1; word-break: break-word; }
 .clue-hint-btn {
@@ -1217,6 +1207,73 @@ h1, h2, h3 { letter-spacing: -0.028em; }
 .card-verdict.ok { color: var(--success); }
 .card-verdict.no { color: var(--danger); }
 .card-next-btn { min-width: 190px; margin-top: 8px; }
+
+/* ---------- 答题反馈动效（关键帧思路参考开源 Animate.css 的 bounceIn / headShake / pulse，内联改写贴合液态玻璃风格） ---------- */
+/* 看词识义 · 认识 ✓：卡片轻弹 + 绿色柔光脉冲 */
+.flashcard.fb-ok { animation: fbCardPop .6s cubic-bezier(.22, .9, .28, 1.18) .1s both; }
+@keyframes fbCardPop {
+  0%   { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1); }
+  36%  { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.035); }
+  66%  { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(.992); }
+  100% { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1); }
+}
+.flashcard.fb-ok::before {
+  background: radial-gradient(65% 60% at 50% 45%, rgba(46, 204, 138, .38), rgba(52, 211, 153, .13) 55%, transparent 78%);
+  animation: fbGlowPulse .72s ease .1s both;
+}
+/* 看词识义 · 不认识：左右轻晃 + 红色柔光脉冲 */
+.flashcard.fb-no { animation: fbCardShake .52s cubic-bezier(.36, .07, .19, .97) .1s both; }
+@keyframes fbCardShake {
+  0%, 100% { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateX(0); }
+  16% { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateX(-8px) rotateZ(-.5deg); }
+  34% { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateX(7px) rotateZ(.45deg); }
+  52% { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateX(-5px) rotateZ(-.3deg); }
+  70% { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateX(3px); }
+  86% { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateX(-1.5px); }
+}
+.flashcard.fb-no::before {
+  background: radial-gradient(65% 60% at 50% 45%, rgba(226, 85, 107, .36), rgba(226, 85, 107, .12) 55%, transparent 78%);
+  animation: fbGlowPulse .72s ease .1s both;
+}
+@keyframes fbGlowPulse {
+  0% { opacity: .55; transform: scale(.98); }
+  38% { opacity: 1; transform: scale(1.045); }
+  100% { opacity: .95; transform: scale(1.015); }
+}
+/* 翻面结果标签 & 判定文字弹入 */
+.fc-back-tag.verdict-pop { animation: verdictPop .42s cubic-bezier(.2, 1.4, .4, 1) both; }
+.card-verdict { animation: verdictPop .42s cubic-bezier(.2, 1.4, .4, 1) .12s both; }
+@keyframes verdictPop {
+  from { opacity: 0; transform: translateY(6px) scale(.82); }
+  60% { opacity: 1; transform: translateY(0) scale(1.06); }
+  to { opacity: 1; transform: none; }
+}
+/* 听音选词 / 听音默写 / 语境默写：答对弹入 + 绿色光晕，答错摇晃 + 红色光晕 */
+.feedback-card.is-correct {
+  animation: fbCorrectIn .52s cubic-bezier(.22, .9, .3, 1.16) both;
+  box-shadow: 0 0 0 1px rgba(52, 211, 153, .30), 0 18px 44px rgba(16, 185, 129, .16);
+}
+@keyframes fbCorrectIn {
+  0% { opacity: 0; transform: translateY(10px) scale(.93); }
+  52% { opacity: 1; transform: translateY(0) scale(1.025); }
+  76% { transform: scale(.995); }
+  100% { opacity: 1; transform: none; }
+}
+.feedback-card.is-wrong {
+  animation: fbWrongIn .52s cubic-bezier(.36, .07, .19, .97) both;
+  box-shadow: 0 0 0 1px rgba(226, 85, 107, .28), 0 18px 44px rgba(226, 85, 107, .14);
+}
+@keyframes fbWrongIn {
+  0% { opacity: 0; transform: translateY(10px) scale(.96); }
+  18% { opacity: 1; transform: translateX(-9px) scale(1); }
+  38% { transform: translateX(8px); }
+  56% { transform: translateX(-5px); }
+  72% { transform: translateX(3px); }
+  86% { transform: translateX(-1.5px); }
+  100% { opacity: 1; transform: none; }
+}
+.feedback-card.is-correct .feedback-state,
+.feedback-card.is-wrong .feedback-state { animation: verdictPop .42s cubic-bezier(.2, 1.4, .4, 1) .1s both; }
 
 /* 暗色主题主按钮保持蓝色渐变（避免被后置的暗色 .btn 玻璃底色覆盖） */
 [data-theme="dark"] .btn.primary {
