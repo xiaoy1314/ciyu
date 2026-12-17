@@ -2169,7 +2169,7 @@ function viewStudy() {
     var backTagCls = revealed ? (knownNow ? ' ok' : ' no') : '';
     var backTagTxt = revealed ? (knownNow ? '认识 ✓' : '不认识 · 再记一次') : '释义';
     var verdictHtml = revealed
-      ? ('<div class="card-verdict ' + (knownNow ? 'ok' : 'no') + '">' + (knownNow ? '记得不错，再看一眼释义巩固一下' : '没关系，翻面记住它') + '</div>' + memoryNoteHtml(s.bookId, item.key) +
+      ? ('<div class="card-verdict ' + (knownNow ? 'ok' : 'no') + '">' + (knownNow ? '记得不错，再看一眼释义巩固一下' : '没关系，翻面记住它') + '</div>' +
          '<button class="btn primary big card-next-btn" data-action="study-next">下一题 →</button>')
       : '';
     body = '<div class="flashcard' + (revealed ? ' flipped' : '') + '">' +
@@ -2178,13 +2178,14 @@ function viewStudy() {
           '<div class="fc-label">' + label + '</div>' +
           freqTag +
           '<div class="fc-word">' + esc(item.w.word) + '</div>' +
-          (item.w.phonetic ? '<div class="fc-phonetic">' + esc(item.w.phonetic) + '</div>' : '') +
+          studyPhoneticHtml(item.w) +
           '<button class="speak-btn" data-action="speak" data-word="' + esc(item.w.word) + '" aria-label="朗读">' + ICONS.volume + '</button>' +
           '<div class="fc-hint">先判断是否认识，再翻面看释义</div>' +
         '</div>' +
         '<div class="fc-face fc-back">' +
           '<div class="fc-back-tag' + backTagCls + '" id="fcBackTag">' + backTagTxt + '</div>' +
           '<div class="back-word">' + esc(item.w.word) + '</div>' +
+          studyPhoneticHtml(item.w) +
           '<div class="back-mean">' + esc(item.w.meaning) + '</div>' +
           (item.w.example ? '<div class="fc-eg">' + esc(item.w.example) + (item.w.exampleTranslation ? '<span class="trans">' + esc(item.w.exampleTranslation) + '</span>' : '') + '</div>' : '') +
           '<div class="fc-hint">看一眼释义，加深记忆后再继续</div>' +
@@ -2210,29 +2211,85 @@ function viewStudy() {
     body +
   '</div>';
 }
-function memoryNoteHtml(bookId, key) {
-  var srsNow = getSrs(bookId, key);
-  if (!srsNow || typeof srsNow.h !== 'number') return '';
-  return '<div class="memory-note">SSP-MMC+ 记忆模型 · 稳定性 ' + (srsNow.h >= 10 ? srsNow.h.toFixed(0) : srsNow.h.toFixed(1)) +
-    ' 天 · 难度 ' + (Math.round((srsNow.d || 5) * 10) / 10) + ' · 约 ' + (srsNow.lastInterval || 1) + ' 天后复习</div>';
+/* 背诵卡片音标：优先取单词自带音标，缺失时依次从考试词库索引 / 本地 ECDICT 词典查，再异步联网补全 */
+function studyPhoneticOf(w) {
+  if (!w) return '';
+  if (w.phonetic && String(w.phonetic).trim()) return String(w.phonetic).trim();
+  var k = String(w.word || '').trim().toLowerCase();
+  if (!k) return '';
+  try {
+    var idx = getExamWordIndex();
+    var ex = idx[k];
+    if (ex && ex.phonetic && String(ex.phonetic).trim()) {
+      w.phonetic = String(ex.phonetic).trim();
+      return w.phonetic;
+    }
+  } catch (e) {}
+  if (wordDictMap) {
+    var info = lookupWordDict(k);
+    if (info && info.phonetic && String(info.phonetic).trim()) {
+      w.phonetic = String(info.phonetic).trim();
+      return w.phonetic;
+    }
+  }
+  ensureStudyPhoneticAsync(w, k);
+  return '';
+}
+var studyPhoneticLoading = {};
+function ensureStudyPhoneticAsync(w, k) {
+  if (!w || !k || studyPhoneticLoading[k]) return;
+  studyPhoneticLoading[k] = true;
+  function apply(ph) {
+    if (!ph) return false;
+    ph = String(ph).trim();
+    if (!ph) return false;
+    w.phonetic = ph;
+    try {
+      $$('.study-phonetic[data-word]').forEach(function (el) {
+        if (el.getAttribute('data-word') === k) {
+          el.textContent = ph;
+          el.classList.remove('hidden');
+        }
+      });
+    } catch (e) {}
+    return true;
+  }
+  function fromLocal() {
+    var info = lookupWordDict(k);
+    return !!(info && apply(info.phonetic));
+  }
+  var p = wordDictMap ? Promise.resolve(fromLocal()) : loadWordDict().then(function () { return fromLocal(); });
+  p.then(function (ok) {
+    if (ok) return true;
+    if (typeof fetchOnlineWordInfo !== 'function') return false;
+    return fetchOnlineWordInfo(k).then(function (oinfo) {
+      return apply(oinfo && oinfo.phonetic ? oinfo.phonetic : '');
+    });
+  }).catch(function () {}).then(function () {
+    delete studyPhoneticLoading[k];
+  });
+}
+function studyPhoneticHtml(w) {
+  var ph = studyPhoneticOf(w);
+  var k = esc(String(w.word || '').trim().toLowerCase());
+  if (ph) return '<div class="fc-phonetic study-phonetic" data-word="' + k + '">' + esc(ph) + '</div>';
+  return '<div class="fc-phonetic study-phonetic hidden" data-word="' + k + '"></div>';
 }
 function studyFeedbackHtml(s, item, label) {
   var w = item.w, correct = !!s.lastKnown;
   var yours = '';
   if (!correct && (item.mode === 'spell' || item.mode === 'context') && s.spellValue) yours = '<div class="feedback-yours">你输入的是：<b>' + esc(s.spellValue) + '</b></div>';
   if (!correct && item.mode === 'choice' && s.lastChoice) yours = '<div class="feedback-yours">你选择的是：<b>' + esc(s.lastChoice) + '</b></div>';
-  var memNote = memoryNoteHtml(s.bookId, item.key);
   return '<div class="study-card feedback-card glass ' + (correct ? 'is-correct' : 'is-wrong') + '">' +
     '<div class="mode-badge">' + label + '</div>' + studyFreqTagHtml(w) +
     '<div class="feedback-state">' + (correct ? '回答正确 ✓' : '没关系，再记一次') + '</div>' +
     '<div class="feedback-word">' + esc(w.word) +
       '<button class="fb-speak" data-action="study-speak" aria-label="播放发音">' + ICONS.volume + '</button>' +
     '</div>' +
-    (w.phonetic ? '<div class="fc-phonetic">' + esc(w.phonetic) + '</div>' : '') +
+    studyPhoneticHtml(w) +
     '<div class="feedback-mean">' + esc(w.meaning) + '</div>' +
     (w.example ? '<div class="fc-eg">' + esc(w.example) + (w.exampleTranslation ? '<span class="trans">' + esc(w.exampleTranslation) + '</span>' : '') + '</div>' : '') +
     yours +
-    memNote +
     '<button class="btn primary big feedback-next" data-action="study-next">下一题 →</button>' +
     '<div class="study-tip">按 Enter 继续</div>' +
   '</div>';
@@ -2335,7 +2392,6 @@ function answer(known) {
   if (panel) {
     panel.innerHTML = '<div class="card-verdict ' + (known ? 'ok' : 'no') + '">' +
         (known ? '记得不错，再看一眼释义巩固一下' : '没关系，翻面记住它') + '</div>' +
-      memoryNoteHtml(s.bookId, item.key) +
       '<button class="btn primary big card-next-btn" data-action="study-next">下一题 →</button>';
     panel.classList.remove('hidden');
   }
@@ -3571,6 +3627,10 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.3.14', code: 33, date: '2026-12-17', notes: [
+    '背诵卡片移除 SSP-MMC+ 记忆模型记录框，界面更简洁',
+    '背诵时为单词补全并显示音标（缺失时从本地词典 / 在线词典自动补全）'
+  ] },
   { v: '1.3.13', code: 32, date: '2026-12-17', notes: [
     '「语境默写」（根据释义句写出单词）调整为只在复习模式出现，背诵与学新词不再出现该题型'
   ] },
@@ -4856,7 +4916,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 32, APP_VERSION_NAME = '1.3.13';
+var APP_VERSION_CODE = 33, APP_VERSION_NAME = '1.3.14';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
