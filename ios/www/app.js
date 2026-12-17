@@ -527,7 +527,8 @@ function dueItems(bookId, mode, groupId) {
     var st = statusOf(bookId, o.key);
     if (mode === 'new') return st === 'new';
     if (mode === 'all') return true;
-    if (mode === 'review') return st !== 'new' && (!s || s.nextReview <= now);
+    // 复习：所有已学过的单词（未学过的除外），不受到期时间限制，可随时主动复习
+    if (mode === 'review') return st !== 'new';
     return st === 'new' || (!s || s.nextReview <= now);
   });
 }
@@ -1044,7 +1045,6 @@ function viewDetail() {
     '</div>' +
     '<div class="detail-actions" style="--accent:' + esc(b.color || '#5b8def') + '">' +
       '<button class="btn primary" data-action="study" data-mode="due" style="background:linear-gradient(135deg,' + esc(b.color || '#5B8DEF') + ',#9b7cf0)">开始背诵' + (dueItems(b.id, 'due', curGroup).length ? ' · ' + dueItems(b.id, 'due', curGroup).length : '') + '</button>' +
-      '<button class="btn" data-action="study" data-mode="new">学新词</button>' +
       '<button class="btn" data-action="study" data-mode="review">复习</button>' +
       '<button class="btn" data-action="download-book">↓ 下载词表</button>' +
       (custom ? '<button class="btn" data-action="import-words">' + ICONS.upload + ' 导入单词</button>' : '') +
@@ -2112,7 +2112,14 @@ function startStudy(bookId, mode, groupId) {
   var gid = groupId || getCurrentGroup(bookId);
   var prefs = getStudyPrefs();
   var pool = dueItems(bookId, mode, gid).slice();
+  var fallbackReview = false;
+  if (!pool.length && mode === 'due') {
+    // 没有新词也没有到期单词时，回退到「复习已学单词」，保证用户随时还能继续背
+    pool = dueItems(bookId, 'review', gid).slice();
+    fallbackReview = pool.length > 0;
+  }
   if (!pool.length) { toast('当前范围没有需要背诵的单词'); return; }
+  if (fallbackReview) toast('当前没有新词或到期单词，已切换为复习已学单词');
   var poolTotal = pool.length;
   var picked = pool;
   if (prefs.groupSize !== 'all' && pool.length > prefs.groupSize) {
@@ -2385,7 +2392,14 @@ function showWordTip(el) {
   }
   var phonetic = studyPhoneticOf(w) || '—';
   var pos = wordPosOf(w) || '—';
-  tip.innerHTML = '<div class="wt-pos">' + esc(pos) + '</div><div class="wt-ph">' + esc(phonetic) + '</div>';
+  var mean = String(w.meaning || '').trim();
+  if (mean && pos !== '—') {
+    // 悬浮框已单独显示词性，释义去掉开头的词性前缀避免重复
+    mean = mean.replace(/^\s*(?:(?:n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|interj|aux|abbr|pl)\.\s*)+/i, '').trim() || mean;
+  }
+  tip.innerHTML = '<div class="wt-pos">' + esc(pos) + '</div>' +
+    '<div class="wt-ph" role="button" title="点击播放读音" aria-label="播放读音"><span>' + esc(phonetic) + '</span>' + ICONS.volume + '</div>' +
+    (mean ? '<div class="wt-mean">' + esc(mean) + '</div>' : '');
   tip.classList.remove('hidden');
   tip.style.visibility = 'hidden';
   tip.style.left = '0px';
@@ -2431,6 +2445,7 @@ function studyCompleteHtml(s) {
   var total = s.known + s.unknown;
   var rate = total ? Math.round(s.known / total * 100) : 0;
   var nextDue = dueItems(s.bookId, 'due').length;
+  var reviewLeft = dueItems(s.bookId, 'review').length;
   return '<div class="study-wrap"><div class="complete glass">' +
     '<div class="emoji">🎉</div>' +
     '<h1>本轮背诵完成！</h1>' +
@@ -2442,7 +2457,8 @@ function studyCompleteHtml(s) {
       '<div><div class="n">' + rate + '%</div><div class="l">正确率</div></div>' +
     '</div>' +
     '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">' +
-      (nextDue ? '<button class="btn primary" data-action="study" data-mode="due" data-book="' + esc(s.bookId) + '">继续背诵（' + nextDue + '）</button>' : '') +
+      (nextDue ? '<button class="btn primary" data-action="study" data-mode="due" data-book="' + esc(s.bookId) + '">继续背诵（' + nextDue + '）</button>' :
+        (reviewLeft ? '<button class="btn primary" data-action="study" data-mode="review" data-book="' + esc(s.bookId) + '">继续复习已学单词</button>' : '')) +
       '<button class="btn" data-action="go-book" data-id="' + esc(s.bookId) + '">返回词库详情</button>' +
       '<button class="btn ghost" data-action="go-home">回到首页</button>' +
     '</div>' +
@@ -2514,6 +2530,8 @@ function answer(known) {
   // 无论认识与否都翻面显示释义，加深记忆
   var card = $('.flashcard');
   if (card) { card.classList.add('flipped', 'is-flipping'); }
+  // 单词条翻转时自动播放一遍单词读音
+  try { speak(item.w.word); } catch (e) {}
   var actions = $('#studyActions');
   if (actions) actions.classList.add('hidden');
   var tag = $('#fcBackTag');
@@ -3760,6 +3778,12 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.3.16', code: 35, date: '2026-12-17', notes: [
+    '修复没有新词或到期单词时无法继续背诵的问题：开始背诵会自动回退为复习已学单词，「复习」可随时复习全部已学单词（不受到期时间限制）',
+    '移除多余的「学新词」按钮（开始背诵已包含新词）',
+    '点击单词的半透明悬浮框补充显示中文释义；点击悬浮框内的音标可直接播放单词读音',
+    '看词识义单词条翻转时自动播放一遍单词读音'
+  ] },
   { v: '1.3.15', code: 34, date: '2026-12-17', notes: [
     '新增「每组背诵单词数」选择按钮：5 / 10 / 15 / 20 / 25 / 30 / 全部，开始背诵时从待背单词中随机抽取所选数量',
     '优化题目推送机制：以 10 个单词为一组，先「看词识义」背完本组，再推送听音选词 / 听音默写',
@@ -4083,6 +4107,17 @@ document.addEventListener('click', function (e) {
     if (fl && !fl.classList.contains('flipped')) return;
     e.preventDefault();
     showWordTip(swEl);
+    return;
+  }
+  // 点击悬浮框内的音标 → 自动播放该单词读音
+  var wtPhEl = e.target && e.target.closest ? e.target.closest('#wordTip .wt-ph') : null;
+  if (wtPhEl) {
+    e.preventDefault();
+    e.stopPropagation();
+    var ti = currentStudyItem();
+    if (ti && ti.w) speak(ti.w.word);
+    if (wordTipTimer) clearTimeout(wordTipTimer);
+    wordTipTimer = setTimeout(hideWordTip, 3200);
     return;
   }
   if (e.target && !(e.target.closest && e.target.closest('#wordTip'))) hideWordTip();
@@ -5082,7 +5117,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 34, APP_VERSION_NAME = '1.3.15';
+var APP_VERSION_CODE = 35, APP_VERSION_NAME = '1.3.16';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
