@@ -1,5 +1,5 @@
 /* 词宇 App Service Worker：缓存应用壳，支持离线打开与秒开 */
-var CACHE_NAME = 'ciyu-shell-v35';
+var CACHE_NAME = 'ciyu-shell-v36';
 var SHELL = [
   './',
   './index.html',

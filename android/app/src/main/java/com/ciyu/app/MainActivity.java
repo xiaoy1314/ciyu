@@ -13,6 +13,7 @@ import android.os.Environment;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.provider.MediaStore;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
@@ -67,6 +68,24 @@ public class MainActivity extends Activity {
         webView.setFitsSystemWindows(false);
         root.addView(webView);
         setContentView(root);
+
+        // 保证 WebView 可获得焦点，并在触摸时主动 requestFocusFromTouch：
+        // 否则部分机型点击 H5 输入框（如默写输入框）时输入法无法弹出
+        webView.setFocusable(true);
+        webView.setFocusableInTouchMode(true);
+        webView.requestFocus(View.FOCUS_DOWN);
+        webView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                int action = event.getAction();
+                if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_UP) {
+                    if (!v.hasFocus()) {
+                        v.requestFocusFromTouch();
+                    }
+                }
+                return false;
+            }
+        });
 
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);

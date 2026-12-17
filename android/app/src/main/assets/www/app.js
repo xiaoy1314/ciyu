@@ -2378,9 +2378,10 @@ function hideWordTip() {
   if (tip) { tip.classList.add('hidden'); tip.classList.remove('show'); }
   if (wordTipTimer) { clearTimeout(wordTipTimer); wordTipTimer = 0; }
 }
-function showWordTip(el) {
+var wordTipWordText = '';
+function showWordTip(el, wRec) {
   var item = currentStudyItem();
-  var w = item && item.w;
+  var w = wRec || (item && item.w);
   if (!w || !el) return;
   var tip = document.getElementById('wordTip');
   if (!tip) {
@@ -2390,6 +2391,7 @@ function showWordTip(el) {
     tip.setAttribute('aria-hidden', 'true');
     document.body.appendChild(tip);
   }
+  wordTipWordText = String(w.word || '').trim();
   var phonetic = studyPhoneticOf(w) || '—';
   var pos = wordPosOf(w) || '—';
   var mean = String(w.meaning || '').trim();
@@ -2422,10 +2424,52 @@ function showWordTip(el) {
   if (wordTipTimer) clearTimeout(wordTipTimer);
   wordTipTimer = setTimeout(hideWordTip, 3200);
 }
+/* 反馈页「你输入的是 xxx」：点击查看该单词信息；不是单词则提示无此单词 */
+function normalizeTypedWord(raw) {
+  return String(raw || '').trim().toLowerCase();
+}
+function lookupTypedWord(word) {
+  var k = normalizeTypedWord(word);
+  if (!/^[a-z][a-z'\-]*$/.test(k) || k.length > 40) return Promise.resolve(null);
+  function fromLocal() {
+    try {
+      var idx = getExamWordIndex();
+      var ex = idx[k];
+      if (ex && (ex.meaning || ex.phonetic)) return { word: k, phonetic: ex.phonetic || '', meaning: ex.meaning || '' };
+    } catch (e) {}
+    try {
+      var books = getAllBooks();
+      for (var i = 0; i < books.length; i++) {
+        var ws = books[i].words || [];
+        for (var j = 0; j < ws.length; j++) {
+          if (String(ws[j].word || '').trim().toLowerCase() === k) {
+            return { word: ws[j].word || k, phonetic: ws[j].phonetic || '', meaning: ws[j].meaning || '' };
+          }
+        }
+      }
+    } catch (e2) {}
+    if (wordDictMap) {
+      var info = lookupWordDict(k);
+      if (info && (info.phonetic || info.meaning)) return { word: k, phonetic: info.phonetic || '', meaning: info.meaning || '' };
+    }
+    return null;
+  }
+  var hit = fromLocal();
+  if (hit) return Promise.resolve(hit);
+  if (wordDictMap) return Promise.resolve(null);
+  return loadWordDict().then(function () { return fromLocal(); }).catch(function () { return null; });
+}
+function showTypedWordTip(el) {
+  var raw = el.getAttribute('data-word') || el.textContent || '';
+  lookupTypedWord(raw).then(function (rec) {
+    if (!rec) { hideWordTip(); toast('无此单词'); return; }
+    showWordTip(el, rec);
+  }).catch(function () { hideWordTip(); toast('无此单词'); });
+}
 function studyFeedbackHtml(s, item, label) {
   var w = item.w, correct = !!s.lastKnown;
   var yours = '';
-  if (!correct && (item.mode === 'spell' || item.mode === 'context') && s.spellValue) yours = '<div class="feedback-yours">你输入的是：<b>' + esc(s.spellValue) + '</b></div>';
+  if (!correct && (item.mode === 'spell' || item.mode === 'context') && s.spellValue) yours = '<div class="feedback-yours">你输入的是：<button type="button" class="typed-word" data-word="' + esc(s.spellValue) + '">' + esc(s.spellValue) + '</button></div>';
   if (!correct && item.mode === 'choice' && s.lastChoice) yours = '<div class="feedback-yours">你选择的是：<b>' + esc(s.lastChoice) + '</b></div>';
   return '<div class="study-card feedback-card glass ' + (correct ? 'is-correct' : 'is-wrong') + '">' +
     '<div class="mode-badge">' + label + '</div>' + studyFreqTagHtml(w) +
@@ -2560,6 +2604,8 @@ function answerChoice(selected) {
   recordStudyResult(correct);
   s.phase = 'feedback';
   render();
+  // 进入反馈页自动播放一遍单词读音
+  try { speak(item.w.word); } catch (e) {}
 }
 function submitSpell(reveal) {
   var s = state.studySession, item = currentStudyItem();
@@ -2576,6 +2622,8 @@ function submitSpell(reveal) {
   recordStudyResult(correct);
   s.phase = 'feedback';
   render();
+  // 进入反馈页（听音默写 / 语境默写）自动播放一遍单词读音
+  try { speak(item.w.word); } catch (e) {}
 }
 /* ===== 间隔重复规划系统框架（SSP-MMC + SSP-MMC-Plus）=====
    - 记忆模型：DSR（难度 d、记忆稳定性/半衰期 h、回忆概率 R(t)=2^(-α·t/h)），状态转移采用可学习参数 θ 的 DHP 方程；
@@ -3778,6 +3826,12 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.3.17', code: 36, date: '2026-12-17', notes: [
+    '听音选词 / 听音默写 / 语境默写作答后进入反馈页时自动播放一遍单词读音',
+    '反馈页「你输入的是」中的错误输入可点击查看词性、音标与释义；若不是英文单词则提示「无此单词」',
+    '修复背诵页卡片横向偏移（宽度溢出）问题，卡片恢复居中',
+    '修复 Android App 在默写输入时输入法无法正常弹出的问题'
+  ] },
   { v: '1.3.16', code: 35, date: '2026-12-17', notes: [
     '修复没有新词或到期单词时无法继续背诵的问题：开始背诵会自动回退为复习已学单词，「复习」可随时复习全部已学单词（不受到期时间限制）',
     '移除多余的「学新词」按钮（开始背诵已包含新词）',
@@ -4109,13 +4163,19 @@ document.addEventListener('click', function (e) {
     showWordTip(swEl);
     return;
   }
+  // 点击反馈页「你输入的是 xxx」中的错误单词 → 查词并显示信息，查不到提示无此单词
+  var typedEl = e.target && e.target.closest ? e.target.closest('.typed-word') : null;
+  if (typedEl) {
+    e.preventDefault();
+    showTypedWordTip(typedEl);
+    return;
+  }
   // 点击悬浮框内的音标 → 自动播放该单词读音
   var wtPhEl = e.target && e.target.closest ? e.target.closest('#wordTip .wt-ph') : null;
   if (wtPhEl) {
     e.preventDefault();
     e.stopPropagation();
-    var ti = currentStudyItem();
-    if (ti && ti.w) speak(ti.w.word);
+    if (wordTipWordText) speak(wordTipWordText);
     if (wordTipTimer) clearTimeout(wordTipTimer);
     wordTipTimer = setTimeout(hideWordTip, 3200);
     return;
@@ -4952,8 +5012,10 @@ function updateViewportVars() {
   if (vh !== lastVvh) { root.style.setProperty('--vvh', vh + 'px'); lastVvh = vh; }
   if (vt !== lastVvt) { root.style.setProperty('--vvt', vt + 'px'); lastVvt = vt; }
 }
-/* 触摸即提前聚焦并禁止浏览器自动滚动，避免点击输入框时页面被拉来拉去（iOS 常见问题） */
+/* 触摸即提前聚焦并禁止浏览器自动滚动（仅 iOS；Android WebView 交给原生点击聚焦 + 壳层 requestFocusFromTouch，避免输入法弹不出） */
+var IS_IOS_TOUCH = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 document.addEventListener('touchstart', function (e) {
+  if (!IS_IOS_TOUCH) return;
   var el = e.target;
   if (!isTextControl(el) || el.tagName === 'SELECT') return;
   if (document.activeElement === el) return;
@@ -5117,7 +5179,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 35, APP_VERSION_NAME = '1.3.16';
+var APP_VERSION_CODE = 36, APP_VERSION_NAME = '1.3.17';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
