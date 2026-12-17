@@ -593,6 +593,7 @@ function makePageSnapshot() {
 }
 
 function render(preserveScroll) {
+  hideWordTip();
   var app = $('#app');
   var savedY = getPageScrollY();
   // 判断本次切换是推入还是返回，并在替换内容前拍下旧页面快照
@@ -1480,11 +1481,22 @@ var STUDY_MODE_LABEL = { card: '看词识义', choice: '听音选词', spell: '�
 
 /* ==================== 背诵顺序模式（默认 / 日常频率 / 考试频率）与防扎堆乱序 ==================== */
 var STUDY_ORDER_LABEL = { def: '默认顺序', daily: '日常频率', exam: '考试频率' };
+/* 每组背诵单词数（从待背池中随机抽取），默认 10 个一组；all = 全部剩余单词 */
+var STUDY_BATCH_OPTIONS = [5, 10, 15, 20, 25, 30, 'all'];
+function normGroupSize(v) {
+  if (v === 'all') return 'all';
+  var n = parseInt(v, 10);
+  return STUDY_BATCH_OPTIONS.indexOf(n) >= 0 ? n : 10;
+}
+function studyBatchLabel(gs) {
+  return gs === 'all' ? '全部' : (gs + ' 词/组');
+}
 function normStudyPrefs(p) {
   p = p || {};
   return {
     order: (p.order === 'daily' || p.order === 'exam') ? p.order : 'def',
-    shuffle: p.shuffle !== false
+    shuffle: p.shuffle !== false,
+    groupSize: normGroupSize(p.groupSize)
   };
 }
 function getStudyPrefs() {
@@ -1816,7 +1828,8 @@ function studyOrderModal() {
     '<div class="modal-actions"><button class="btn ghost" data-action="close-modal">完成</button></div>');
 }
 function applyStudyOrder(order, shuffleOn) {
-  var p = saveStudyPrefs({ order: order, shuffle: shuffleOn });
+  var cur = getStudyPrefs();
+  var p = saveStudyPrefs({ order: order, shuffle: shuffleOn, groupSize: cur.groupSize });
   var s = state.studySession;
   if (s && !s.done) {
     s.order = p.order;
@@ -1830,6 +1843,18 @@ function applyStudyOrder(order, shuffleOn) {
   }
   render();
   toast('已切换为' + STUDY_ORDER_LABEL[p.order] + (p.shuffle ? ' · 乱序打乱' : ' · 顺序背诵'));
+}
+/* 切换每组背诵单词数（5/10/15/20/25/30/全部）；背诵中切换会按新分组重新随机抽取 */
+function applyStudyBatchSize(val) {
+  var cur = getStudyPrefs();
+  var p = saveStudyPrefs({ order: cur.order, shuffle: cur.shuffle, groupSize: val });
+  var s = state.studySession;
+  if (s && !s.done) {
+    startStudy(s.bookId, s.filterMode, s.groupId);
+  } else {
+    render();
+  }
+  toast(p.groupSize === 'all' ? '已切换为：全部剩余单词一起背' : '已切换为：每组随机抽取 ' + p.groupSize + ' 个单词');
 }
 var studyPoolByLen = null, studyDistractorCache = {}, studySpeakTimer = 0;
 
@@ -2054,40 +2079,58 @@ function prepareContextClue(item) {
   return item.clue;
 }
 function chooseStudyMode(bookId, item, idx, studyMode) {
-  // 语境默写（根据释义句写出单词）只在「复习」模式出现，背诵 / 学新词不出现
+  // 第二遍（背完本组单词后的巩固题）：听音选词 / 听音默写；语境默写只在「复习」模式出现
   var allowContext = studyMode === 'review';
   var srs = getSrs(bookId, item.key);
   var lv = srs && typeof srs.level === 'number' ? srs.level : -1;
-  if (lv >= 3) {
-    var top = allowContext ? ['spell', 'context'] : ['spell'];
-    return top[idx % top.length];
+  if (lv >= 3) return (allowContext && idx % 3 === 2) ? 'context' : 'spell';
+  if (allowContext) {
+    var cy = ['choice', 'spell', 'context'];
+    return cy[idx % cy.length];
   }
-  if (lv >= 1) {
-    var hi = allowContext ? ['choice', 'spell', 'context', 'card'] : ['choice', 'spell', 'card'];
-    return hi[idx % hi.length];
+  return idx % 2 === 0 ? 'choice' : 'spell';
+}
+/* 题目推送机制：以 10 个单词为一组，先把这一组的单词全部「看词识义」背一遍，
+   背完本组后再推送听音选词 / 听音默写等需要熟悉单词的巩固题；不足 10 个也按所选数量走完再推送 */
+var STUDY_CHUNK_SIZE = 10;
+function buildStudyQueue(bookId, items, filterMode) {
+  var queue = [];
+  for (var start = 0; start < items.length; start += STUDY_CHUNK_SIZE) {
+    var chunk = items.slice(start, start + STUDY_CHUNK_SIZE);
+    chunk.forEach(function (it) {
+      queue.push({ w: it.w, key: it.key, mode: 'card', requeues: 0, options: null });
+    });
+    chunk.forEach(function (it, j) {
+      queue.push({ w: it.w, key: it.key, mode: chooseStudyMode(bookId, it, j, filterMode), requeues: 0, options: null });
+    });
   }
-  var cycle = allowContext ? ['card', 'choice', 'context', 'spell'] : ['card', 'choice', 'spell'];
-  return cycle[idx % cycle.length];
+  return queue;
 }
 function startStudy(bookId, mode, groupId) {
   state.bookId = bookId;
   stopStudyAudio();
   var gid = groupId || getCurrentGroup(bookId);
   var prefs = getStudyPrefs();
-  var items = orderStudyItems(dueItems(bookId, mode, gid).slice(), prefs);
-  if (!items.length) { toast('当前范围没有需要背诵的单词'); return; }
-  items.forEach(function (it, idx) {
-    it.mode = chooseStudyMode(bookId, it, idx, mode);
-    it.requeues = 0;
-    it.options = null;
-  });
+  var pool = dueItems(bookId, mode, gid).slice();
+  if (!pool.length) { toast('当前范围没有需要背诵的单词'); return; }
+  var poolTotal = pool.length;
+  var picked = pool;
+  if (prefs.groupSize !== 'all' && pool.length > prefs.groupSize) {
+    // 从待背单词中随机抽取用户选择的数量
+    picked = shuffle(pool.slice()).slice(0, prefs.groupSize);
+  }
+  var items = orderStudyItems(picked, prefs);
+  var queue = buildStudyQueue(bookId, items, mode);
   state.studySession = {
     bookId: bookId,
     filterMode: mode,
     groupId: gid,
     order: prefs.order,
     orderShuffle: prefs.shuffle,
-    queue: items,
+    groupSize: prefs.groupSize,
+    poolTotal: poolTotal,
+    wordTotal: items.length,
+    queue: queue,
     index: 0,
     phase: 'question',
     flipped: false,
@@ -2123,6 +2166,20 @@ function viewStudy() {
   var pct = Math.round(s.index / s.queue.length * 100);
   var label = STUDY_MODE_LABEL[item.mode] || '看词识义';
   var orderLabel = STUDY_ORDER_LABEL[s.order || getStudyPrefs().order] || '默认顺序';
+  var batchSize = s.groupSize || getStudyPrefs().groupSize;
+  var showBatch = (s.poolTotal || 0) > 5;
+  var batchMenuHtml = '';
+  if (showBatch) {
+    batchMenuHtml = '<div class="study-batch-wrap">' +
+      '<button class="study-order-btn study-batch-btn" data-action="toggle-study-batch" aria-label="每组背诵单词数" title="每组背诵单词数"><span>' + studyBatchLabel(batchSize) + '</span></button>' +
+      '<div class="study-batch-menu hidden" id="studyBatchMenu">' +
+        STUDY_BATCH_OPTIONS.map(function (n) {
+          var val = n === 'all' ? 'all' : String(n);
+          return '<button type="button" class="sbm-item' + (String(batchSize) === val ? ' active' : '') + '" data-action="pick-study-batch" data-size="' + val + '">' + (n === 'all' ? '全部' : n + ' 个') + '</button>';
+        }).join('') +
+      '</div>' +
+    '</div>';
+  }
   var freqTag = studyFreqTagHtml(item.w);
   var body;
   if (s.phase === 'feedback' && item.mode !== 'card') {
@@ -2177,14 +2234,17 @@ function viewStudy() {
         '<div class="fc-face fc-front">' +
           '<div class="fc-label">' + label + '</div>' +
           freqTag +
-          '<div class="fc-word">' + esc(item.w.word) + '</div>' +
+          '<div class="fc-word study-word" data-word="' + esc(String(item.w.word || '').toLowerCase()) + '">' + esc(item.w.word) + '</div>' +
           studyPhoneticHtml(item.w) +
           '<button class="speak-btn" data-action="speak" data-word="' + esc(item.w.word) + '" aria-label="朗读">' + ICONS.volume + '</button>' +
           '<div class="fc-hint">先判断是否认识，再翻面看释义</div>' +
         '</div>' +
         '<div class="fc-face fc-back">' +
           '<div class="fc-back-tag' + backTagCls + '" id="fcBackTag">' + backTagTxt + '</div>' +
-          '<div class="back-word">' + esc(item.w.word) + '</div>' +
+          '<div class="back-word-row">' +
+            '<span class="back-word study-word" data-word="' + esc(String(item.w.word || '').toLowerCase()) + '">' + esc(item.w.word) + '</span>' +
+            '<button class="back-speak" data-action="speak" data-word="' + esc(item.w.word) + '" aria-label="播放发音" title="播放发音">' + ICONS.volume + '</button>' +
+          '</div>' +
           studyPhoneticHtml(item.w) +
           '<div class="back-mean">' + esc(item.w.meaning) + '</div>' +
           (item.w.example ? '<div class="fc-eg">' + esc(item.w.example) + (item.w.exampleTranslation ? '<span class="trans">' + esc(item.w.exampleTranslation) + '</span>' : '') + '</div>' : '') +
@@ -2207,6 +2267,7 @@ function viewStudy() {
       '<button class="study-order-btn" data-action="open-study-order" aria-label="切换背诵模式" title="切换背诵模式">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>' +
         '<span>' + orderLabel + '</span></button>' +
+      batchMenuHtml +
     '</div>' +
     body +
   '</div>';
@@ -2275,6 +2336,78 @@ function studyPhoneticHtml(w) {
   if (ph) return '<div class="fc-phonetic study-phonetic" data-word="' + k + '">' + esc(ph) + '</div>';
   return '<div class="fc-phonetic study-phonetic hidden" data-word="' + k + '"></div>';
 }
+/* ===== 背诵/复习：点击单词展开 词性 + 音标 的半透明悬浮框（不阻挡当前页面） ===== */
+function extractPosFromMeaning(str) {
+  var m = String(str || '').match(/(?:^|[\s;；,，、/（(])((?:n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|interj|aux|abbr|pl)\.)/gi);
+  if (!m) return '';
+  var seen = {}, out = [];
+  m.forEach(function (t) {
+    var p = t.replace(/^[\s;；,，、/（(]/, '').toLowerCase();
+    if (!p) return;
+    if (!seen[p]) { seen[p] = 1; out.push(p); }
+  });
+  return out.join(' / ');
+}
+function wordPosOf(w) {
+  if (!w) return '';
+  var pos = extractPosFromMeaning(w.meaning);
+  if (pos) return pos;
+  var k = String(w.word || '').trim().toLowerCase();
+  if (!k) return '';
+  try {
+    var idx = getExamWordIndex();
+    var ex = idx[k];
+    if (ex && ex.meaning) { pos = extractPosFromMeaning(ex.meaning); if (pos) return pos; }
+  } catch (e) {}
+  if (wordDictMap) {
+    var info = lookupWordDict(k);
+    if (info && info.meaning) pos = extractPosFromMeaning(info.meaning);
+  }
+  return pos;
+}
+var wordTipTimer = 0;
+function hideWordTip() {
+  var tip = document.getElementById('wordTip');
+  if (tip) { tip.classList.add('hidden'); tip.classList.remove('show'); }
+  if (wordTipTimer) { clearTimeout(wordTipTimer); wordTipTimer = 0; }
+}
+function showWordTip(el) {
+  var item = currentStudyItem();
+  var w = item && item.w;
+  if (!w || !el) return;
+  var tip = document.getElementById('wordTip');
+  if (!tip) {
+    tip = document.createElement('div');
+    tip.id = 'wordTip';
+    tip.className = 'word-tip hidden';
+    tip.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(tip);
+  }
+  var phonetic = studyPhoneticOf(w) || '—';
+  var pos = wordPosOf(w) || '—';
+  tip.innerHTML = '<div class="wt-pos">' + esc(pos) + '</div><div class="wt-ph">' + esc(phonetic) + '</div>';
+  tip.classList.remove('hidden');
+  tip.style.visibility = 'hidden';
+  tip.style.left = '0px';
+  tip.style.top = '0px';
+  var r = el.getBoundingClientRect();
+  var tw = tip.offsetWidth, th = tip.offsetHeight;
+  var left = r.left + r.width / 2 - tw / 2;
+  var pad = 8;
+  left = Math.max(pad, Math.min(window.innerWidth - tw - pad, left));
+  var gap = 10;
+  var top = r.top - th - gap;
+  var below = false;
+  if (top < 64) { top = r.bottom + gap; below = true; }
+  tip.style.left = Math.round(left) + 'px';
+  tip.style.top = Math.round(top) + 'px';
+  tip.style.visibility = '';
+  tip.classList.remove('show');
+  void tip.offsetWidth;
+  tip.classList.add('show');
+  if (wordTipTimer) clearTimeout(wordTipTimer);
+  wordTipTimer = setTimeout(hideWordTip, 3200);
+}
 function studyFeedbackHtml(s, item, label) {
   var w = item.w, correct = !!s.lastKnown;
   var yours = '';
@@ -2283,7 +2416,7 @@ function studyFeedbackHtml(s, item, label) {
   return '<div class="study-card feedback-card glass ' + (correct ? 'is-correct' : 'is-wrong') + '">' +
     '<div class="mode-badge">' + label + '</div>' + studyFreqTagHtml(w) +
     '<div class="feedback-state">' + (correct ? '回答正确 ✓' : '没关系，再记一次') + '</div>' +
-    '<div class="feedback-word">' + esc(w.word) +
+    '<div class="feedback-word"><span class="study-word" data-word="' + esc(String(w.word || '').toLowerCase()) + '">' + esc(w.word) + '</span>' +
       '<button class="fb-speak" data-action="study-speak" aria-label="播放发音">' + ICONS.volume + '</button>' +
     '</div>' +
     studyPhoneticHtml(w) +
@@ -3627,6 +3760,12 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.3.15', code: 34, date: '2026-12-17', notes: [
+    '新增「每组背诵单词数」选择按钮：5 / 10 / 15 / 20 / 25 / 30 / 全部，开始背诵时从待背单词中随机抽取所选数量',
+    '优化题目推送机制：以 10 个单词为一组，先「看词识义」背完本组，再推送听音选词 / 听音默写',
+    '看词识义翻面（不认识 / 选错）页面新增语音播放按钮，可随时听单词发音',
+    '背诵与复习时点击单词，展开半透明悬浮框显示词性与音标（看词识义卡片未翻转时不触发）'
+  ] },
   { v: '1.3.14', code: 33, date: '2026-12-17', notes: [
     '背诵卡片移除 SSP-MMC+ 记忆模型记录框，界面更简洁',
     '背诵时为单词补全并显示音标（缺失时从本地词典 / 在线词典自动补全）'
@@ -3937,6 +4076,21 @@ function closeImageViewer() {
 }
 
 document.addEventListener('click', function (e) {
+  // 点击背诵/复习中的单词 → 展开「词性 + 音标」半透明悬浮框；看词识义卡片未翻转（单词条）时不触发
+  var swEl = e.target && e.target.closest ? e.target.closest('.study-word') : null;
+  if (swEl) {
+    var fl = swEl.closest('.flashcard');
+    if (fl && !fl.classList.contains('flipped')) return;
+    e.preventDefault();
+    showWordTip(swEl);
+    return;
+  }
+  if (e.target && !(e.target.closest && e.target.closest('#wordTip'))) hideWordTip();
+  // 点击空白处收起「每组单词数」浮动选择列表
+  var studyBatchMenuEl = document.getElementById('studyBatchMenu');
+  if (studyBatchMenuEl && !(e.target && e.target.closest && e.target.closest('.study-batch-wrap'))) {
+    studyBatchMenuEl.classList.add('hidden');
+  }
   // OCR 缩略图 → 全屏预览（共享元素转场）
   var thumbImg = e.target && e.target.closest ? e.target.closest('#imgPreview img') : null;
   if (thumbImg) { e.preventDefault(); openImageViewer(thumbImg); return; }
@@ -3984,6 +4138,18 @@ document.addEventListener('click', function (e) {
   }
   if (a === 'reset-memory-model') { resetMemoryModel(); return; }
   if (a === 'open-study-order') { studyOrderModal(); return; }
+  if (a === 'toggle-study-batch') {
+    var bm = $('#studyBatchMenu');
+    if (bm) bm.classList.toggle('hidden');
+    return;
+  }
+  if (a === 'pick-study-batch') {
+    var bs = t.getAttribute('data-size');
+    var bm2 = $('#studyBatchMenu');
+    if (bm2) bm2.classList.add('hidden');
+    applyStudyBatchSize(bs);
+    return;
+  }
   if (a === 'pick-study-order') {
     var po = t.getAttribute('data-order') || 'def';
     closeModal();
@@ -4916,7 +5082,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 33, APP_VERSION_NAME = '1.3.14';
+var APP_VERSION_CODE = 34, APP_VERSION_NAME = '1.3.15';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {

@@ -520,6 +520,42 @@ h1, h2, h3 { letter-spacing: -0.028em; }
 [data-theme="dark"] .speak-btn { background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05)); }
 .fc-back .back-word { font-size: 26px; font-weight: 650; letter-spacing: -0.03em; }
 .fc-back .back-mean { font-size: 18px; line-height: 1.6; color: var(--text); }
+/* 卡片背面单词行：单词 + 语音播放按钮 */
+.back-word-row { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; }
+.fc-back .back-word-row .back-word { margin-bottom: 0; }
+.back-speak {
+  width: 34px; height: 34px; border-radius: 50%; flex: none;
+  border: 1px solid var(--glass-border); background: var(--chip); color: var(--accent);
+  display: grid; place-items: center;
+  transition: transform .16s ease, background .2s ease;
+}
+.back-speak:active { transform: scale(.92); }
+.back-speak svg { width: 16px; height: 16px; }
+/* 背诵/复习：点击单词展开的词性 + 音标半透明悬浮框（pointer-events:none 不阻挡页面操作） */
+.study-word { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.word-tip {
+  position: fixed; z-index: 95; pointer-events: none;
+  padding: 9px 14px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 10px 30px rgba(20, 40, 90, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  color: var(--text); text-align: center;
+  font-size: 12.5px; line-height: 1.45; white-space: nowrap; max-width: 86vw;
+  opacity: 0; transform: scale(.9) translateY(4px);
+  transition: opacity .18s ease, transform .2s cubic-bezier(.2, .8, .3, 1);
+  will-change: opacity, transform;
+}
+[data-theme="dark"] .word-tip {
+  background: rgba(22, 28, 50, 0.62);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.word-tip.show { opacity: 1; transform: scale(1) translateY(0); }
+.word-tip.hidden { display: none !important; }
+.word-tip .wt-pos { font-weight: 700; color: var(--accent); letter-spacing: .02em; }
+.word-tip .wt-ph { margin-top: 1px; color: var(--text-soft); font-weight: 500; }
 .fc-eg { border-radius: 18px; background: rgba(255, 255, 255, 0.26); border: 1px solid var(--line); }
 [data-theme="dark"] .fc-eg { background: rgba(255, 255, 255, 0.05); }
 
@@ -1034,6 +1070,34 @@ h1, h2, h3 { letter-spacing: -0.028em; }
 }
 .study-order-btn svg { width: 13px; height: 13px; opacity: .78; flex: none; }
 .study-order-btn:active { transform: scale(.95); }
+/* 每组背诵单词数选择：顶部按钮 + 可滚动的小列浮动选项 */
+.study-batch-wrap { position: relative; flex: none; }
+.study-batch-btn { gap: 0; }
+.study-batch-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 70;
+  display: flex; flex-direction: column; gap: 3px;
+  min-width: 82px; max-height: 232px; overflow-y: auto;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  padding: 6px; border-radius: 14px;
+  background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 32px rgba(18, 28, 58, .2);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  animation: batchMenuIn .16s ease both;
+}
+.sbm-item {
+  appearance: none; border: 0; background: transparent; color: var(--text);
+  font-size: 12.5px; font-weight: 600; line-height: 1;
+  padding: 8px 10px; border-radius: 9px; cursor: pointer;
+  white-space: nowrap; text-align: center;
+  transition: background .15s ease, transform .12s ease;
+}
+.sbm-item:active { transform: scale(.95); }
+.sbm-item.active { background: var(--accent); color: #fff; }
+@keyframes batchMenuIn {
+  from { opacity: 0; transform: translateY(-4px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 .freq-tag {
   display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 7px;
   margin: -6px auto 10px; padding: 4px 10px; max-width: 94%;
