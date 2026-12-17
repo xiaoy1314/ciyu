@@ -1,0 +1,30 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+*.iml
+
+# 依赖与构建产物
+node_modules/
+build/
+build-test/
+dist/
+oh_modules/
+.hvigor/
+*.apk
+*.aab
+*.idsig
+*.ipa
+*.hap
+*.zip
+*.log
+
+# 签名与密钥（切勿提交）
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+keystore.properties

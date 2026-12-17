@@ -1,0 +1,3857 @@
+﻿【六级词汇 · 完整版 3853 词】
+格式：单词|音标|释义|例句|例句翻译
+来源：内置词库 + KyleBing/english-vocabulary 开源词表 + ECDICT 词典（已去重，已补全音标词性）
+
+abolish|/əˈbɒlɪʃ/|v. 废除；取消|The law was abolished last year.|这项法律去年被废除了。
+abrupt|/əˈbrʌpt/|adj. 突然的；唐突的|He made an abrupt decision.|他做了一个突然的决定。
+absurd|/əbˈsɜːd/|adj. 荒谬的；可笑的|That idea is absurd.|那个想法很荒谬。
+abundant|/əˈbʌndənt/|adj. 丰富的；充裕的|The region has abundant rainfall.|这个地区雨量充沛。
+accelerate|/əkˈseləreɪt/|v. 加速；促进|The car accelerated quickly.|汽车迅速加速。
+accessible|/əkˈsesəbl/|adj. 可接近的；易得到的|The information is accessible online.|这些信息可在网上获取。
+accommodate|/əˈkɒmədeɪt/|v. 容纳；为…提供住宿|The hotel can accommodate 200 guests.|这家酒店可容纳200位客人。
+acknowledge|/əkˈnɒlɪdʒ/|v. 承认；致谢|He acknowledged his error.|他承认了自己的错误。
+adhere|/ədˈhɪə/|v. 坚持；粘附|We must adhere to the rules.|我们必须遵守规则。
+adjacent|/əˈdʒeɪsnt/|adj. 相邻的；毗连的|They live in adjacent rooms.|他们住在相邻的房间。
+administer|/ədˈmɪnɪstə/|v. 管理；实施|The fund is administered by a committee.|该基金由委员会管理。
+adolescent|/ˌædəˈlesnt/|n. 青少年 adj. 青春期的|Adolescents need guidance.|青少年需要引导。
+advocate|/ˈædvəkeɪt/|v. 提倡 n. 拥护者|She advocates equal rights.|她提倡平等权利。
+aesthetic|/iːsˈθetɪk/|adj. 美的；审美的|The building has aesthetic value.|这座建筑有美学价值。
+affiliate|/əˈfɪlieɪt/|v. 使隶属 n. 分支机构|The school is affiliated with the university.|这所学校隶属于该大学。
+alert|/əˈlɜːt/|adj. 警觉的 v. 提醒|Be alert for danger.|要警惕危险。
+allocate|/ˈæləkeɪt/|v. 分配；拨给|The government allocated funds to education.|政府拨款给教育。
+ambiguous|/æmˈbɪɡjuəs/|adj. 模棱两可的|His answer was ambiguous.|他的回答模棱两可。
+amend|/əˈmend/|v. 修改；修订|The law was amended recently.|这项法律最近被修订了。
+analogy|/əˈnælədʒi/|n. 类比；比喻|He drew an analogy between the two.|他在两者之间作了类比。
+anonymous|/əˈnɒnɪməs/|adj. 匿名的|The letter was anonymous.|这封信是匿名的。
+anticipate|/ænˈtɪsɪpeɪt/|v. 预期；预料|We anticipate a busy season.|我们预计会有一个繁忙的季节。
+apparatus|/ˌæpəˈreɪtəs/|n. 器械；装置|The lab has new apparatus.|实验室有新设备。
+appliance|/əˈplaɪəns/|n. 器具；家电|Kitchen appliances are on sale.|厨房电器正在打折。
+articulate|/ɑːˈtɪkjuleɪt/|v. 清晰表达 adj. 表达清晰的|She articulated her ideas well.|她把想法表达得很清楚。
+ascend|/əˈsend/|v. 上升；攀登|The balloon ascended slowly.|气球缓缓上升。
+aspire|/əˈspaɪə/|v. 渴望；追求|He aspires to become a doctor.|他渴望成为一名医生。
+assert|/əˈsɜːt/|v. 断言；维护|She asserted her innocence.|她坚称自己无辜。
+asset|/ˈæset/|n. 资产；财富|Education is a valuable asset.|教育是一笔宝贵的财富。
+attain|/əˈteɪn/|v. 达到；获得|He attained his goal at last.|他最终达到了目标。
+attribute|/əˈtrɪbjuːt/|v. 归因于 n. 属性|She attributes her success to hard work.|她把成功归功于努力。
+authentic|/ɔːˈθentɪk/|adj. 真实的；正宗的|This is an authentic antique.|这是一件正宗的古董。
+authorize|/ˈɔːθəraɪz/|v. 授权；批准|Who authorized this payment?|谁批准了这笔付款？
+automatic|/ˌɔːtəˈmætɪk/|adj. 自动的|The door has an automatic closer.|这扇门有自动闭门器。
+benevolent|/bəˈnevələnt/|adj. 仁慈的；乐善好施的|He is a benevolent old man.|他是一位仁慈的老人。
+bewilder|/bɪˈwɪldə/|v. 使迷惑；使不知所措|The question bewildered me.|这个问题把我弄糊涂了。
+bias|/ˈbaɪəs/|n. 偏见；倾向|The report shows a clear bias.|这份报告显示出明显的偏见。
+blunder|/ˈblʌndə/|n. 大错 v. 犯大错|It was a serious blunder.|这是个严重的错误。
+boost|/buːst/|v./n. 促进；提高|The policy boosted the economy.|这项政策促进了经济。
+bureaucracy|/bjʊəˈrɒkrəsi/|n. 官僚机构；官僚主义|The company suffers from bureaucracy.|这家公司苦于官僚主义。
+candid|/ˈkændɪd/|adj. 坦率的；直言不讳的|She was candid about her mistakes.|她坦诚地谈了自己的错误。
+cease|/siːs/|v. 停止；终止|The fighting ceased at dawn.|战斗在黎明时停止了。
+coherent|/kəʊˈhɪərənt/|adj. 连贯的；一致的|He gave a coherent explanation.|他作了一个连贯的解释。
+coincide|/ˌkəʊɪnˈsaɪd/|v. 同时发生；一致|The two events coincide.|这两件事同时发生。
+commence|/kəˈmens/|v. 开始；着手|The meeting will commence at nine.|会议将于九点开始。
+commodity|/kəˈmɒdəti/|n. 商品；日用品|Prices of commodities are rising.|商品价格正在上涨。
+compensate|/ˈkɒmpenseɪt/|v. 补偿；赔偿|The company compensated him for the loss.|公司赔偿了他的损失。
+competent|/ˈkɒmpɪtənt/|adj. 有能力的；胜任的|She is a competent teacher.|她是一位称职的老师。
+comprehensive|/ˌkɒmprɪˈhensɪv/|adj. 全面的；综合的|This is a comprehensive report.|这是一份全面的报告。
+compromise|/ˈkɒmprəmaɪz/|n./v. 妥协；折中|We reached a compromise.|我们达成了妥协。
+abnormal|/æbˈnɒːməl/|adj. 异常的；不正常的||
+absence|/ˈæbsəns/|n. 缺席；缺乏||
+absorption|/əbˈsɒːpʃən/|n. 吸收；全神贯注||
+accessibility|/ək.sesəˈbiliti/|n. 可访问性；易接近||
+accordance|/əˈkɒːdəns/|n. 一致；依照||
+acute|/əˈkjuːt/|adj. 敏锐的；急性的||
+adjustment|/əˈdʒʌstmənt/|n. 调整；调节||
+administration|/əd.miniˈstreiʃən/|n. 管理；行政部门||
+affection|/əˈfekʃən/|n. 喜爱；感情||
+ailment|/ˈeilmənt/|n. 小病；不适||
+allege|/əˈledʒ/|v. 断言；宣称||
+alliance|/əˈlaiəns/|n. 联盟；同盟||
+allowance|/əˈlauəns/|n. 津贴；允许||
+ambition|/æmˈbiʃən/|n. 雄心；野心||
+analysis|/əˈnæləsis/|n. 分析||
+animate|/ˈænimeit/|adj. 有生命的 v. 使活跃||
+annex|/əˈneks/|v. 兼并；附加||
+antenna|/ænˈtenə/|n. 天线；触角||
+append|/əˈpend/|v. 附加；增补||
+appraise|/əˈpreiz/|v. 评估；鉴定||
+apprehend|/ˌæpriˈhend/|v. 理解；逮捕；忧虑||
+apt|/æpt/|adj. 恰当的；易于…的||
+arbitrary|/ˈɑːbitrəri/|adj. 任意的；专断的||
+arena|/əˈriːnə/|n. 竞技场；舞台||
+argument|/ˈɑːgjumənt/|n. 争论；论点||
+armament|/ˈɑːməmənt/|n. 军备；武器||
+arouse|/əˈrauz/|v. 唤起；引起||
+array|/əˈrei/|n. 排列；一系列||
+arrogance|/ˈærəgəns/|n. 傲慢；自大||
+ascertain|/ˌæsəˈtein/|v. 查明；确定||
+assimilation|/ə.simiˈleiʃən/|n. 同化；吸收||
+assurance|/əˈʃuərəns/|n. 保证；确信||
+astonish|/əˈstɒniʃ/|v. 使惊讶||
+auction|/ˈɒːkʃən/|n./v. 拍卖||
+audit|/ˈɒːdit/|n./v. 审计；审核||
+augment|/ɒːgˈment/|v. 增加；增强||
+authority|/ɒːˈθɒriti/|n. 权威；当局||
+autonomy|/ɒːˈtɒnəmi/|n. 自治；自主||
+avail|/əˈveil/|v. 有利；利用||
+avenue|/ˈævənjuː/|n. 途径；大道||
+aviation|/ˌeiviˈeiʃən/|n. 航空||
+baseline|/ˈbeislain/|n. 基准；基线||
+benchmark||n. 基准；标杆||
+bilateral|/baiˈlætərəl/|adj. 双边的||
+blatant|/ˈbleitənt/|adj. 公然的；明显的||
+bleak|/bliːk/|adj. 荒凉的；黯淡的||
+blunt|/blʌnt/|adj. 钝的；直率的||
+boundary|/ˈbaundri/|n. 边界；界限||
+bracket|/ˈbrækit/|n. 括号；支架||
+breadth|/bredθ/|n. 宽度；广度||
+breakdown|/ˈbreikdaun/|n. 崩溃；故障；细分||
+breakthrough|/ˈbreikθruː/|n. 突破||
+brisk|/brisk/|adj. 轻快的；兴隆的||
+brittle|/ˈbritl/|adj. 易碎的；脆弱的||
+bulk|/bʌlk/|n. 大部分；体积||
+buoyant|/ˈbɒiənt/|adj. 有浮力的；乐观的||
+calibrate|/ˈkælibreit/|v. 校准||
+capability|/ˌkeipəˈbiliti/|n. 能力；性能||
+capacity|/kəˈpæsiti/|n. 容量；能力||
+caption|/ˈkæpʃən/|n. 标题；字幕||
+captive|/ˈkæptiv/|n. 俘虏 adj. 被俘的||
+casual|/ˈkæʒjuəl/|adj. 随意的；偶然的||
+casualty|/ˈkæʒjuəlti/|n. 伤亡人员||
+catalyst|/ˈkætəlist/|n. 催化剂；促进因素||
+caveat|/ˈkeiviæt/|n. 警告；注意事项||
+census|/ˈsensəs/|n. 人口普查||
+certainty|/ˈsəːtənti/|n. 确定性；必然||
+certify|/ˈsəːtifai/|v. 证明；认证||
+channel|/ˈtʃænəl/|n. 频道；渠道 v. 引导||
+chaos|/ˈkeiɒs/|n. 混乱；无序||
+characterize|/ˈkærəktəraiz/|v. 描述…的特征||
+charitable|/ˈtʃæritəbl/|adj. 慈善的；宽容的||
+chronic|/ˈkrɒnik/|adj. 慢性的；积习难改的||
+circulation|/ˌsəːkjuˈleiʃən/|n. 流通；发行量||
+circumstance|/ˈsəːkəmstəns/|n. 环境；情况||
+cite|/sait/|v. 引用；引证||
+civil|/ˈsivəl/|adj. 公民的；文明的||
+claim|/kleim/|v./n. 声称；索赔||
+clash|/klæʃ/|v./n. 冲突；撞击||
+classic|/ˈklæsik/|adj. 经典的 n. 杰作||
+clause|/klɒːz/|n. 子句；条款||
+client|/ˈklaiənt/|n. 客户；委托人||
+climate|/ˈklaimit/|n. 气候；氛围||
+climax|/ˈklaimæks/|n. 高潮；顶点||
+cluster|/ˈklʌstə/|n. 群；簇 v. 聚集||
+collaborate|/kəˈlæbəreit/|v. 合作；协作||
+collapse|/kəˈlæps/|v./n. 倒塌；崩溃||
+colleague|/ˈkɒliːg/|n. 同事||
+collide|/kəˈlaid/|v. 碰撞；冲突||
+colony|/ˈkɒləni/|n. 殖民地；群体||
+combine|/kəmˈbain/|v. 结合；联合||
+commentary|/ˈkɒməntəri/|n. 评论；解说||
+commit|/kəˈmit/|v. 犯（罪）；承诺||
+communicate|/kəˈmjuːnikeit/|v. 交流；传达||
+community|/kəˈmjuːniti/|n. 社区；群体||
+commute|/kəˈmjuːt/|v. 通勤||
+compact|/kəmˈpækt/|adj. 紧凑的 v. 压缩||
+comparable|/ˈkɒmpərəbl/|adj. 可比较的||
+compatible|/kəmˈpætəbl/|adj. 兼容的；合得来的||
+compel|/kəmˈpel/|v. 强迫；迫使||
+complex|/kəmˈpleks/|adj. 复杂的 n. 综合体||
+complicate|/ˈkɒmplikeit/|v. 使复杂化||
+compliment|/ˈkɒmplimənt/|n./v. 赞美||
+comply|/kəmˈplai/|v. 遵守；顺从||
+component|/kəmˈpəunənt/|n. 组成部分；部件||
+compound|/kəmˈpaund/|n. 化合物 adj. 复合的||
+comprehend|/ˌkɒmpriˈhend/|v. 理解；包含||
+conceal|/kənˈsiːl/|v. 隐藏；隐瞒||
+concede|/kənˈsiːd/|v. 承认；让步||
+concise|/kənˈsais/|adj. 简明的||
+confer|/kənˈfəː/|v. 商议；授予||
+confine|/kənˈfain/|v. 限制；禁闭||
+conform|/kənˈfɒːm/|v. 遵守；符合||
+confront|/kənˈfrʌnt/|v. 面对；对抗||
+consent|/kənˈsent/|n./v. 同意；准许||
+conserve|/kənˈsəːv/|v. 保护；节约||
+considerable|/kənˈsidərəbl/|adj. 相当大的||
+consolidate|/kənˈsɒlideit/|v. 巩固；合并||
+conspicuous|/kənˈspikjuəs/|adj. 显眼的；突出的||
+constant|/ˈkɒnstənt/|adj. 不断的；恒定的||
+constraint|/kənˈstreint/|n. 约束；限制||
+consult|/kənˈsʌlt/|v. 咨询；查阅||
+consume|/kənˈsjuːm/|v. 消耗；消费||
+contemplate|/ˈkɒntempleit/|v. 沉思；考虑||
+contemporary|/kənˈtempərəri/|adj. 当代的；同时代的||
+contempt|/kənˈtempt/|n. 轻视；蔑视||
+contend|/kənˈtend/|v. 竞争；主张||
+contest|/ˈkɒntest/|n./v. 比赛；争夺||
+context|/ˈkɒntekst/|n. 上下文；背景||
+continual|/kənˈtinjuəl/|adj. 不断的；频繁的||
+contract|/ˈkɒntrækt/|n. 合同 v. 收缩||
+contradict|/ˌkɒntrəˈdikt/|v. 反驳；与…矛盾||
+contrary|/ˈkɒntrəri/|adj. 相反的||
+contrast|/kənˈtræst/|n./v. 对比；对照||
+contribute|/kənˈtribjuːt/|v. 贡献；促成||
+contrive|/kənˈtraiv/|v. 设法做到；策划||
+controversial|/ˌkɒntrəˈvəːʃəl/|adj. 有争议的||
+convenience|/kəˈviːnjəns/|n. 方便；便利||
+converge|/kənˈvəːdʒ/|v. 汇聚；趋同||
+convert|/kənˈvəːt/|v. 转换；改变信仰||
+convey|/kənˈvei/|v. 传达；运送||
+convince|/kənˈvins/|v. 说服；使确信||
+cooperate|/kəuˈɒpəreit/|v. 合作||
+coordinate|/kəuˈɒːdineit/|v. 协调 n. 坐标||
+cope|/kəup/|v. 应对；处理||
+corporate|/ˈkɒːpərit/|adj. 公司的；法人的||
+correlate|/ˈkɒrəleit/|v. 关联；相关||
+correspond|/ˌkɒriˈspɒnd/|v. 符合；通信||
+corrupt|/kəˈrʌpt/|adj. 腐败的 v. 腐蚀||
+credible|/ˈkredəbl/|adj. 可信的||
+crucial|/ˈkruːʃəl/|adj. 至关重要的||
+crude|/kruːd/|adj. 粗糙的；原油的||
+cruel|/ˈkruːəl/|adj. 残忍的||
+crush|/krʌʃ/|v. 压碎；使失望||
+crust|/krʌst/|n. 外壳；地壳||
+consistent|/kənˈsistənt/|adj. 一致的||
+preserve|/priˈzəːv/|v. 保存，保护||
+possession|/pəˈzeʃən/|n. 拥有||
+proximately|/ˈprɒksɪmeɪtlɪ/|adv. 近似，接近||
+wildfire|/ˈwaildfaiə/|n. 野火||
+defy|/diˈfai/|v. 违背，违抗||
+absolutely|/ˈæbsəluːtli/|adv. 当然||
+filter|/ˈfiltə/|v. 过滤||
+server|/ˈsəːvə/|n. 服务器||
+spoil|/spɒil/|v. 溺爱||
+rustle|/ˈrʌsl/|v. 发出沙沙声||
+diversion|/daiˈvəːʒən/|n. 转移；娱乐||
+complaint|/kəmˈpleint/|n. 抱怨，投诉||
+merge|/məːdʒ/|v. 合并||
+priceless|/ˈpraislis/|adj. 无价的，难以用价格衡量的||
+honorary|/ˈɒnərəri/|adj. 荣誉的||
+extracurricular|/ˌekstrəkəˈrikjulə/|adj. 课外的||
+lobby|/ˈlɒbi/|n. 游说||
+inexhaustible|/ˌinigˈzɒːstəbl/|adj. 用不完的，无穷无尽的||
+inevitable|/inˈevitəbl/|adj. 不可避免的||
+contamination|/kən.tæmiˈneiʃən/|n. 污染||
+suspend|/səˈspend/|v. 暂停||
+imminent|/ˈiminənt/|adj. 即将来临的||
+obesity|/əuˈbiːsiti/|n. 肥胖||
+aid|/eid/|v. 援助，有助于||
+solution|/səˈluːʃən/|n. 解决，解决方法；溶液||
+tuition|/tjuːˈiʃən/|n. 学费||
+esteem|/iˈstiːm/|v. 尊重||
+purchase|/ˈpəːtʃəs/|n. 购买||
+incorporate|/inˈkɒːpəreit/|v. 合并||
+prevail|/priˈveil/|v. 流行，普遍||
+irrational|/iˈræʃənəl/|adj. 不合理的，不理性的||
+inherent|/inˈhiərənt/|adj. 固有的||
+overexcited|/ˌəʊvərɪkˈsaɪtɪd/|adj. 过于激烈的||
+preference|/ˈprefərəns/|n. 偏爱||
+evolution|/ˌiːvəˈluːʃən/|n. 演变；发展；进化||
+exotic|/igˈzɒtik/|adj. 异域的，外国的||
+stockbroker|/ˈstɒk.brəukə/|n. 股票经理人||
+misinterpret|/ˌmisinˈtəːprit/|v. 误解||
+prosperity|/prɒsˈperiti/|n. 繁荣||
+tank|/tæŋk/|n. 水箱||
+outdated|/ˌautˈdeitid/|adj. 过时的||
+outnumber|/ˌautˈnʌmbə/|v. 超过||
+supervisor|/ˌsjuːpəˈvaizə/|n. 督导||
+fluctuate|/ˈflʌktʃueit/|v. 波动||
+substance|/ˈsʌbstəns/|n. 物质||
+profitable|/ˈprɒfitəbl/|adj. 有利可图的，有利益的||
+markedly|/ˈmɑːkidli/|adv. 显著地||
+ineffective|/ˌiniˈfektiv/|adj. 无效的||
+optimistic|/ˌɒptiˈmistik/|adj. 乐观的||
+ultimate|/ˈʌltimit/|adj. 最终的||
+consumption|/kənˈsʌmpʃən/|n. 消耗；消费||
+foster|/ˈfɒstə/|v. 促进；培养||
+receipt|/riˈsiːt/|n. 发票||
+harsh|/hɑːʃ/|adj. 严酷的，严峻的||
+misfortune|/misˈfɒːtʃən/|n. 不幸；灾祸，灾难||
+citation|/saiˈteiʃən/|n. 引文||
+rape|/reip/|n. 强奸||
+ecological|/ˌiːkəˈlɒdʒikəl/|adj. 生态学的||
+lag|/læg/|v. 落后||
+controversy|/ˈkɒntrəvəːsi/|n. 争议||
+cornerstone|/ˈkɔːnəstəjn/|n. 基石||
+erect|/iˈrekt/|v. 建立||
+prematurely|/ˈpremətʃə(r)lɪ/|adv. 早熟地，过早地||
+initiative|/iˈniʃiətiv/|n. 主动性||
+dilute|/daiˈljuːt/|v. 稀释，冲淡||
+viewpoint|/ˈvjuːpɒint/|n. 观点||
+typical|/ˈtipikl/|adj. 典型的||
+stray|/strei/|n. 走失[流浪]的动物||
+imbalance|/imˈbæləns/|n. 不平衡||
+counterpart|/ˈkauntəpɑːt/|n. 对等物||
+classify|/ˈklæsifai/|v. 分类||
+demonstration|/ˌdemənˈstreiʃən/|n. 展示；游行||
+outlive|/autˈliv/|v. 比……活的时间长||
+reservation|/ˌrezəˈveiʃən/|n. 预定||
+revolutionize|/ˌrevəˈluːʃənaiz/|v. 革命化||
+outweigh|/ˌautˈwei/|v. 超过||
+cast|/kɑːst. kæst/|v. 投掷，扔||
+uncertain|/ˌʌnˈsəːtn/|adj. 不确定的||
+threat|/θret/|n. 威胁||
+conservative|/kənˈsəːvətiv/|adj. 保守的||
+overestimate|/ˌəuvərˈestimeit/|v. 高估||
+documentary|/ˌdɒkjuˈmentəri/|n. 纪录片||
+relieve|/riˈliːv/|v. 减轻，缓解||
+regardless|/riˈgɑːdlis/|adv. 不管，不顾||
+pause|/pɒːz/|n. 暂停，迟疑||
+launch|/lɒːntʃ/|v. 发布，推出||
+apartment|/əˈpɑːtmənt/|n. 公寓||
+spark|/spɑːk/|n. 火花||
+eliminate|/iˈlimineit/|v. 消除||
+unintentionally|/ˌʌnɪnˈtenʃənəlɪ/|adv. 无意地||
+opposition|/ˌɒpəˈziʃən/|n. 反对||
+polar|/ˈpəulə/|adj. 极地的||
+integral|/ˈintigrəl/|adj. 必需的，不可缺少的||
+guard|/gɑːd/|v. 保护||
+irrigation|/ˌiriˈgeiʃən/|n. 灌溉||
+stove|/stəuv/|n. 炉子||
+memorable|/ˈmemərəbl/|adj. 值得纪念的||
+elimination|/i.limiˈneiʃən/|n. 消除，淘汰||
+revenue|/ˈrevinjuː/|n. 收入||
+decisive|/diˈsaisiv/|adj. 决定性的||
+displace|/disˈpleis/|v. 取代||
+violation|/ˌvaiəˈleiʃən/|n. 违反||
+ideological|/ˌaidiəˈlɒdʒikəl/|adj. 意识形态的||
+neighborhood|/ˈneibəhud/|n. 附近||
+calorie|/ˈkæləri/|n. 卡路里||
+fierce|/fiəs/|adj. 激烈的||
+mention|/ˈmenʃən/|v. 提及||
+extend|/ikˈstend/|v. 延伸；延期||
+column|/ˈkɒləm/|n. 专栏||
+analytical|/ˌænəˈlitikl/|adj. 分析的||
+figure|/ˈfigə/|n. 数字||
+frighten|/ˈfraitn/|v. 使害怕||
+preindustrial|/ˌpriːinˈdʌstriəl/|adj. 工业化以前的||
+furnish|/ˈfəːniʃ/|v. 提供||
+scarcity|/ˈskɑːsiti/|n. 缺乏||
+transform|/trænsˈfɒːm/|v. 转变||
+misled||v. (mislead过去式)误导||
+intervene|/ˌintəˈviːn/|v. 干涉||
+vary|/ˈvєəri/|v. 变化||
+recruiter|/riˈkruːtə/|n. 招聘者||
+pattern|/ˈpætən/|n. 模式||
+necessity|/niˈsesəti/|n. 必须，必要性||
+deny|/diˈnai/|v. 否认||
+drift|/drift/|v. 漂流||
+endorsement|/inˈdɒːsmənt/|n. 支持||
+dare|/dєə/|v. 勇敢，敢于做||
+consultancy||n. 咨询公司||
+deposit|/diˈpɒzit/|v. 存放 n. 存款||
+transmit|/trænsˈmit/|v. 传播，传导||
+undermine|/ˌʌndəˈmain/|v. 削弱||
+resign|/riˈzain/|v. 辞职||
+respective|/riˈspektiv/|adj. 各自的||
+reunion|/riːˈjuːnjən/|n. 团聚||
+premium|/ˈpriːmiəm/|n. 〔尤指每年缴付的〕保险费||
+interpretation|/in.təːpriˈteiʃən/|n. 解释，理解||
+concrete|/ˈkɒnkriːt/|adj. 具体的||
+facility|/fəˈsiliti/|n. 设施||
+prompt|/prɒmpt/|v. 促使||
+weave|/wiːv/|v. 织布，编织||
+conformity|/kənˈfɒːmiti/|n. 一致||
+inaction|/inˈækʃən/|n. 不作为||
+trim|/trim/|v. 修剪||
+irony|/ˈaiərəni/|n. 讽刺||
+monopolize|/məˈnɒpəlaiz/|v. 垄断||
+workload|/ˈwəːkləud/|n. 工作量||
+complicated|/ˈkɒmplikeitid/|adj. 复杂的||
+property|/ˈprɒpəti/|n. 财产||
+underrepresented|/ˈʌndəˌrepriˈzentid/|adj. 未被充分代表的||
+philosophy|/fiˈlɒsəfi/|n. 哲学||
+regime|/reiˈʒiːm/|n. 制度，管理体制||
+bizarre|/biˈzɑː/|adj. 古怪的；奇怪的||
+ruin|/ruin/|v. 毁坏||
+inspire|/inˈspaiə/|v. 鼓励||
+deforestation|/diː.fɒːriˈsteiʃən/|n. 砍伐森林||
+exceptional|/ikˈsepʃənəl/|adj. 例外的||
+hazard|/ˈhæzəd/|n. 危险||
+upgrade|/ˈʌpgreid/|v. 升级||
+abnormally||adv. 不正常地||
+accidentally|/ˌæksiˈdentli/|adv. 偶然地，意外地||
+frontier|/ˈfrʌntjə/|n. 边境||
+legalize|/ˈliːgəlaiz/|v. 合法化||
+dispensable|/disˈpensəbl/|adj. 可有可无的||
+insurer|/inˈʃuərə/|n. 保险公司；承保人||
+overstate|/ˌəuvəˈsteit/|v. 夸张||
+profound|/prəˈfaund/|adj. 深刻的；博学的||
+craft|/kræft/|n. 手艺 v. 精巧地制作||
+obscurity|/əbˈskjuəriti/|n. 默默无闻||
+guarantee|/ˌgærənˈtiː/|v. 保证||
+dolphin|/ˈdɒlfin/|n. 海豚||
+severity|/siˈveriti/|n. 严重性||
+discourage|/disˈkʌridʒ/|v. 阻止；使气馁||
+fault|/fɒːlt/|n. 过失||
+robbery|/ˈrɒbəri/|n. 抢劫||
+inanimate|/inˈænimət/|adj. 无生命的||
+calculation|/ˌkælkjuˈleiʃən/|n. 计算||
+overcharge|/ˌəuvəˈtʃɑːdʒ/|v. 多收钱||
+nap|/næp/|n. 小睡||
+disposal|/disˈpəuzəl/|n. 处理；支配||
+authorities||n. 当局||
+chronicle|/ˈkrɒnikl/|v. 记录||
+shade|/ʃeid/|v. 为…遮阳[挡光]，遮蔽〔光线〕||
+milestone|/ˈmailstəun/|n. 里程碑||
+unstable|/ˌʌnˈsteibl/|adj. 不稳定的||
+strain|/strein/|n. 压力||
+municipal|/mjuːˈnisipl/|adj. 市政府的||
+ideologically||adv. 意识形态上地||
+greedy|/ˈgriːdi/|adj. 贪婪的||
+robust|/rəuˈbʌst/|adj. 强健的||
+diagnose|/ˈdaiəgnəuz/|v. 诊断||
+definite|/ˈdefinit/|adj. 一定的，确切的||
+reserved|/riˈzəːvd/|adj. 保留意见的；矜持的||
+material|/məˈtiəriəl/|n. 材料||
+conduct|/ˈkɔndʌktˌ -dəkt/|v. 进行，实行||
+industrious|/inˈdʌstriəs/|adj. 勤奋的||
+fascinate|/ˈfæsineit/|v. 使着迷||
+prevalence|/ˈprevələns/|n. 流行，普遍||
+exert|/igˈzəːt/|v. 施加||
+minor|/ˈmainə/|adj. 次要的，小的||
+tempting|/ˈtemptiŋ/|adj. 吸引人的||
+injustice|/inˈdʒʌstis/|n. 不公正||
+irrelevant|/iˈreləvənt/|adj. 无关的||
+registration|/ˌredʒiˈstreiʃən/|n. 注册，登记||
+democracy|/diˈmɒkrəsi/|n. 民主||
+grateful|/ˈgreitful/|adj. 感激的||
+offense|/əˈfens/|n. 冒犯||
+rival|/ˈraivl/|n. 对手||
+commitment|/kəˈmitmənt/|n. 承诺||
+furious|/ˈfjuəriəs/|adj. 生气的；激烈的||
+deprivation|/ˌdepriˈveiʃən/|n. 剥夺，匮乏||
+designate|/ˈdezigneit/|v. 指定，委派||
+turtle|/ˈtəːtl/|n. 海龟||
+expertise|/ˌekspəːˈtiːz/|n. 专业知识||
+vessel|/ˈvesl/|n. 血管||
+ventilate|/ˈventileit/|v. 使通风||
+trade-off||n. 权衡，交易||
+endless|/ˈendlis/|adj. 无限的，没完没了的||
+temptation|/tempˈteiʃən/|n. 诱惑||
+legislation|/ˌledʒisˈleiʃən/|n. 立法||
+duplication|/ˌdjuːpliˈkeiʃən/|n. 复制品||
+trick|/trik/|n. 骗局，诡计||
+evaluation|/i.væljuˈeiʃən/|n. 评价||
+abandonment|/əˈbændəmənt/|n. 放弃||
+turbulent|/ˈtəːbjulənt/|adj. 动荡的，骚乱的||
+expel|/ikˈspel/|v. 开除，驱逐||
+carpenter|/ˈkɑːpintə/|n. 木匠||
+hasty|/ˈheisti/|adj. 匆忙的||
+unprecedented|/ˌʌnˈpresidentid/|adj. 史无前例的||
+extreme|/ikˈstriːm/|adj. 极端的||
+outperform|/ˌautpəˈfɔːm/|v. 胜过||
+modernize|/ˈmɒdənaiz/|v. 现代化||
+interactive|/ˌintərˈæktiv/|adj. 〔人与计算机程序、电视系统等〕交互的，互动的；合作的；相互交流的||
+successively||adv. 接连着地，继续地||
+innovation|/ˌinəuˈveiʃən/|n. 创新，革新；新观念；新方法；新发明||
+elaborately|/iˈlæbəreitli/|adv. 复杂地，精心设计地||
+vegetarian|/ˌvedʒiˈtєəriən/|n. 素食主义者||
+faculty|/ˈfækəlti/|n. 〔大学的〕全体教员||
+render|/ˈrendə/|v. 给予||
+portray|/pɒːˈtrei/|v. 描述||
+notion|/ˈnəuʃən/|n. 想法，观点||
+tropical|/ˈtrɒpikl/|adj. 热带的||
+character|/ˈkærəktə/|n. 角色；某物的特色||
+infectious|/inˈfekʃəs/|adj. 感染的，传染的||
+lawn|/lɒːn/|n. 草坪||
+permanent|/ˈpəːmənənt/|adj. 永久的||
+transcend|/trænˈsend/|v. 超越||
+kidnap|/ˈkidnæp/|v. 绑架||
+dominate|/ˈdɒmineit/|v. 主导，主宰||
+stabilize|/ˈsteibilaiz/|v. 使稳固，使安定||
+resume|/riˈzjuːm/|n. 简历||
+migrate|/ˈmaigreit/|v. 移民；迁徙||
+isolation|/ˌaisəˈleiʃən/|n. 隔绝，隔离||
+derive|/diˈraiv/|v. 获得||
+conservation|/ˌkɒnsəˈveiʃən/|n. 保护||
+incidence|/ˈinsidəns/|n. 发生率||
+perpetual|/pəˈpetʃuəl/|adj. 永久的||
+pessimistic|/ˌpesiˈmistik/|adj. 悲观的||
+crew|/kruː/|n. 机组人员||
+mourn|/mɒːn/|v. 哀悼||
+vice|/vais/|n. 恶习||
+shot|/ʃɒt/|n. 照相，照片||
+virus|/ˈvaiərəs/|n. 病毒||
+dorm|/dɒːm/|n. 宿舍||
+erupt|/iˈrʌpt/|v. 爆发；喷出||
+impact|/ˈimpækt/|n. 影响||
+index|/ˈindeks/|n. 指数；标志，指标||
+embrace|/imˈbreis/|v. 采纳，接受||
+enviable|/ˈenviəbl/|adj. 值得羡慕的||
+blouse|/blauz/|n. 女衬衫||
+deliver|/diˈlivə/|v. 递送；发表演讲||
+rhythm|/ˈriðəm/|n. 节奏||
+code|/kəud/|n. 代号，密码||
+monopoly|/məˈnɒpəli/|n. 垄断||
+interfere|/ˌintəˈfiə/|adj. 干涉；妨碍||
+contestant|/kənˈtestənt/|n. 参赛者||
+ridiculous|/riˈdikjuləs/|adj. 滑稽的，可笑的||
+glamorous|/ˈglæmərəs/|adj. 有魅力的，迷人的||
+mall|/mɔːl/|n. 商场||
+chronically|/ˈkrɒnikli/|adv. 慢性地；持久地||
+prolonged|/prəˈlɔŋd/|adj. 长时间的||
+symptom|/ˈsimptəm/|n. 症状||
+compelling|/kəmˈpeliŋ/|adj. 引人注目的||
+immensely|/iˈmensli/|adv. 非常，极大地||
+species|/ˈspiːʃiz/|n. 物种||
+battle|/ˈbætl/|n. 激战，战役||
+conflict|/ˈkɒnflikt/|n. 冲突||
+permeate|/ˈpəːmieit/|v. 渗透||
+erroneous|/iˈrəuniəs/|adj. 错误的||
+compartment|/kəmˈpɑːtmənt/|n. 车厢, 隔间||
+metropolitan|/ˌmetrəˈpɒlitn/|adj. 大都市的||
+grip|/grip/|n. 抓住||
+prior|/ˈpraiə/|adj. 先前的；优先的||
+formula|/ˈfɒːmjulə/|n. 公式||
+inescapable|/ˌiniˈskeipəbl/|adj. 不可避免的||
+skeptical|/ˈskeptikəl/|adj. 怀疑的||
+harness|/ˈhɑːnis/|v. 利用，控制||
+destination|/ˌdestiˈneiʃən/|n. 目的地||
+vocational|/vəuˈkeiʃənl/|adj. 职业的||
+density|/ˈdensiti/|n. 密度||
+variance|/ˈvєəriəns/|n. 不同||
+landmark|/ˈlændmɑːk/|n. 地标||
+linger|/ˈliŋgə/|v. 逗留，徘徊||
+luxurious|/lʌgˈzjuəriəs/|adj. 奢侈的，豪华的||
+astronomical|/ˌæstrəˈnɒmikl/|adj. 天文数字的||
+coordination|/kəu.ɒːdiˈneiʃən/|n. 协调；（肌肉的）协调||
+currency|/ˈkʌrənsi/|n. 货币||
+dismiss|/disˈmis/|v. 解雇||
+testify|/ˈtestifai/|v. 作证；证明，检验||
+qualify|/ˈkwɒlifai/|v. 使有资格||
+inquire|/inˈkwaiə/|v. 询问||
+emphasize|/ˈemfəsaiz/|v. 强调||
+overwhelming|/ˌəuvəˈhwelmiŋ/|adj. 压倒性的||
+flame|/fleim/|n. 火焰||
+imitate|/ˈimiteit/|v. 模仿||
+handle|/hændl/|n. 把手||
+drought|/draut/|n. 干旱||
+drummer|/ˈdrʌmə/|n. 鼓手||
+revive|/riˈvaiv/|v. 复兴；复苏||
+vulnerable|/ˈvʌlnərəbl/|adj. 脆弱的, 易受影响的||
+spot|/spɒt/|n. 点；地点，处所 v. 发现||
+suppress|/səˈpres/|v. 镇压，压制||
+diminish|/diˈminiʃ/|v. 减少||
+reconcile|/ˈrekənsail/|v. 使一致；使和解，调解||
+athletic|/æθˈletik/|adj. 强壮的；擅长运动的；运动的，运动员的||
+confrontational|/ˌkɒnfrʌnˈteɪʃnl/|adj. 对抗的，有敌意的||
+row|/rəu. rau/|v. 划船||
+navigate|/ˈnævigeit/|v. 航行，驾驶||
+panic|/ˈpænik/|n. 惊慌||
+hostile|/ˈhɒstail/|adj. 有敌意的||
+console|/kənˈsəul/|v. 安慰||
+endanger|/inˈdeindʒə/|v. 使……危险||
+prospect|/ˈprɒspekt/|n. 前景||
+discern|/diˈzəːn/|v. 识别||
+judicial|/dʒuːˈdiʃəl/|adj. 司法的||
+impair|/imˈpєə/|v. 损害||
+motel|/məuˈtel/|n. 汽车旅馆||
+signal|/ˈsignl/|v. 标志||
+therapy|/ˈθerəpi/|n. 疗法||
+diverse|/daiˈvəːs/|adj. 各种各样的||
+resist|/riˈzist/|v. 抵制||
+payroll|/ˈpeirəul/|n. 工资总额||
+unified|/ˈjuːnifaid/|adj. 统一的||
+hasten|/ˈheisn/|v. 加速||
+intertwine|/ˌintəˈtwain/|v. 交织，纠缠||
+prescribe|/prisˈkraib/|v. 开处方||
+construction|/kənˈstrʌkʃən/|n. 建筑||
+endure|/inˈdjuə/|v. 忍受||
+election|/iˈlekʃən/|n. 选举||
+jury|/ˈdʒuəri/|n. 陪审团||
+glory|/ˈglɒːri/|n. 光荣，荣誉||
+sew|/səu/|v. 缝上，缝纫||
+sector|/ˈsektə/|n. 部门||
+hazardous|/ˈhæzədəs/|adj. 危险的||
+deprive|/diˈpraiv/|v. 剥夺||
+generous|/ˈdʒenərəs/|adj. 慷慨的||
+constrain|/kənˈstrein/|v. 限制||
+phenomenon|/fiˈnɒminən/|n. 现象||
+conscientious|/ˌkɒnʃiˈenʃəs/|adj. 有良心的，认真负责的||
+concession|/kənˈseʃən/|n. 妥协||
+suspect|/səˈspekt/|v. 怀疑 n. 嫌疑犯||
+sample|/ˈsæmpl/|n. 样本，样品||
+penalty|/ˈpenəlti/|n. 惩罚||
+representative|/ˌrepriˈzentətiv/|n. 代表||
+soothe|/suːð/|v. 安慰，减轻||
+entail|/inˈteil/|v. 使需要，使必须||
+objective|/əbˈdʒektiv/|n. 目标，目的||
+submit|/səbˈmit/|v. 提交||
+identify|/aiˈdentifai/|v. 认出，识别||
+infect|/inˈfekt/|v. 感染||
+burial|/ˈberiəl/|n. 埋葬||
+genius|/ˈdʒiːnjəs/|n. 天才||
+submerge|/səbˈməːdʒ/|v. 淹没||
+stereotype|/ˈstiəriətaip/|n. 刻板印象，固有印象||
+clarify|/ˈklærifai/|v. 澄清，明确||
+conversion|/kənˈvəːʃən/|n. 转变||
+resident|/ˈrezidənt/|n. 居民||
+decent|/ˈdiːsənt/|adj. 像样的；正派的，规矩的||
+fixture|/ˈfikstʃə/|n. 固定装置||
+institution|/ˌinstiˈtjuːʃən/|n. 机构||
+scent|/sent/|n. 香味||
+welfare|/ˈwelfєə/|n. 幸福；福利||
+subsidy|/ˈsʌbsidi/|n. 补助||
+superficial|/ˌsjuːpəˈfiʃəl/|adj. 表面的||
+private|/ˈpraivit/|adj. 私人的||
+conventional|/kənˈvenʃənl/|adj. 传统的||
+wonder|/ˈwʌndə/|v. 想知道，好奇||
+tedious|/ˈtiːdiəs/|adj. 冗长的||
+subordinate|/səˈbɒːdnit/|adj. 从属的；次要的||
+frame|/freim/|v. 制定，拟定〔计划、体制等〕||
+smuggle|/ˈsmʌgl/|v. 走私||
+reimbursement|/ˌriːimˈbəːsmənt/|n. 返还费用||
+disappear|/ˌdisəˈpiə/|v. 消失||
+inhale|/inˈheil/|v. 吸入||
+majority|/məˈdʒɒriti/|n. 大多数||
+memorize|/ˈmeməraiz/|v. 熟记||
+cumulative|/ˈkjuːmjulətiv/|adj. 积累的||
+trap|/træp/|v. 捕捉||
+lofty|/ˈlɒfti/|adj. 高耸的；崇高的||
+clarity|/ˈklærəti/|n. 清晰，清楚||
+interact|/ˌintərˈækt/|v. 互动||
+refine|/riˈfain/|v. 提炼；改进，完善||
+commentator|/ˈkɔmenteitə/|n. 评论员||
+keen|/kiːn/|adj. 敏锐的；浓厚的||
+enforce|/inˈfɒːs/|v. 强迫，迫使||
+grocery|/ˈgrəusəri/|n. 杂货店||
+spread|/spred/|v. 传播，扩散||
+recruit|/riˈkruːt/|v. 招聘||
+justified||adj. 正当的||
+eccentric|/ikˈsentrik/|adj. 古怪的||
+bridge|/bridʒ/|v. 架桥于…之上；缩小||
+neglect|/niˈglekt/|v. 疏忽；忽视||
+principle|/ˈprinsipl/|n. 道德原则；原则||
+stain|/stein/|n. 污渍，污点||
+encourage|/inˈkʌridʒ/|v. 鼓励||
+convincing|/kənˈvinsiŋ/|adj. 令人信服的||
+indiscriminately|/ˌɪndɪˈskrɪmɪnətlɪ/|adv. 不加选择地，不加区分地||
+resolute|/ˈrezəluːt/|adj. 坚定的||
+indicative|/inˈdikətiv/|adj. 指示的||
+perish|/ˈperiʃ/|v. 死亡||
+philosopher|/fiˈlɒsəfə/|n. 哲学家||
+recipe|/ˈresipi/|n. 食谱；秘诀||
+excessive|/ikˈsesiv/|adj. 过度的||
+rigor|/ˈrigə/|n. 严格，严谨||
+deficient|/diˈfiʃənt/|adj. 不足的，缺乏的||
+incompetence|/inˈkɔmpitəns/|n. 无能||
+entitle|/inˈtaitl/|v. 使具有资格||
+adventurer|/ədˈventʃərə/|n. 冒险者||
+quicken|/ˈkwikən/|v. 加快||
+divert|/daiˈvəːt/|v. 使转向；转移注意力||
+recommend|/ˌrekəˈmend/|v. 推荐||
+incalculable|/inˈkælkjuləbl/|adj. 不可估量的，无法计算的||
+outcome|/ˈautkʌm/|n. 结果||
+scaffolding|/ˈskæfəldiŋ/|n. 脚手架||
+garage|/gəˈrɑːʒ. ˈgærɑːʒ/|n. 车库||
+domestic|/dəuˈmestik/|adj. 国内的||
+cultivate|/ˈkʌltiveit/|v. 培养||
+formulate|/ˈfɒːmjuleit/|v. 制定，规划||
+shed|/ʃed/|v. 洒 (热血)||
+worldwide|/ˈwəːldwaid/|adv. 世界范围地，全世界||
+fuss|/fʌs/|n. 小题大做||
+contention|/kənˈteinʃən/|n. 争论||
+hijack|/ˈhaidʒæk/|v. 劫持||
+dweller|/ˈdwelə/|n. 居住者||
+buck|/bʌk/|v. 反对 n. 美元||
+view|/vjuː/|v. 看待||
+pronoun|/ˈprəunaun/|n. 代词||
+contribution|/ˌkɒntriˈbjuːʃən/|n. 贡献||
+undecided|/ˌʌndiˈsaidid/|adj. 不确定的||
+restrict|/riˈstrikt/|v. 限制||
+reverse|/riˈvəːs/|adj. 相反的||
+grasp|/græsp/|v. 理解；抓住||
+provoke|/prəˈvəuk/|v. 激怒||
+texture|/ˈtekstʃə/|n. 质地||
+publicity|/pʌbˈlisiti/|n. 宣传||
+format|/ˈfɒːmæt/|n. 形式||
+indifferent|/inˈdifərənt/|adj. 冷漠的||
+incentive|/inˈsentiv/|n. 刺激||
+prejudice|/ˈpredʒudis/|n. 偏见||
+habitual|/həˈhitʃuəl/|adj. 习惯的||
+sculpture|/ˈskʌlptʃə/|n. 雕塑||
+responsibility|/ri.spɒnsəˈbiliti/|n. 责任||
+manuscript|/ˈmænjuskript/|n. 手稿||
+duplicate|/ˈdjuːplikeit/|n. 副本，复制品||
+ecosystem|/ˈiːkəu.sistəm/|n. 生态系统||
+humorous|/ˈhjuːmərəs/|adj. 幽默的||
+contaminate|/kənˈtæmineit/|v. 污染，弄脏||
+orbit|/ˈɒːbit/|n. 轨道||
+evolve|/iˈvɒlv/|v. 进化||
+skyrocket|/ˈskai.rɒkit/|v. 猛增||
+portion|/ˈpɒːʃən/|n. 部分||
+cautious|/ˈkɒːʃəs/|adj. 谨慎的||
+narrow|/ˈnærəu/|v. 变窄，缩小||
+botanical|/bəˈtænikəl/|adj. 植物学的||
+conquer|/ˈkɒŋkə/|v. 征服||
+regain|/riˈgein/|v. 重新获得||
+composition|/kɒmpəˈziʃən/|n. 作文||
+stress|/stres/|v. 强调||
+yield|/jiːld/|v. 产生||
+spectacle|/ˈspektəkl/|n. 景象||
+host|/həust/|v. 主持||
+release|/riˈliːs/|v. 释放；发布||
+malicious|/məˈliʃəs/|adj. 恶毒的||
+prevailing|/priˈveiliŋ/|adj. 流行的||
+gratitude|/ˈgrætitjuːd/|n. 感激||
+mobility|/məuˈbiliti/|n. 流动性；活动性||
+fake|/feik/|n. 假货||
+inflation|/inˈfleiʃən/|n. 通货膨胀||
+plot|/plɒt/|n. 情节||
+manufacture|/ˌmænjuˈfæktʃə/|v. 生产，制造||
+criticism|/ˈkritisizm/|n. 批评||
+outsource|/autˈsɔːs/|v. 外包||
+obstacle|/ˈɒbstəkl/|n. 阻碍||
+appreciative|/əˈpriːʃiətiv/|adj. 表示赞赏的，感谢的||
+predominantly||adv. 占主导地位地||
+invasion|/inˈveiʒən/|n. 入侵||
+detect|/diˈtekt/|v. 发现||
+addict|/əˈdikt/|n. 吸毒上瘾者；对…着迷的人||
+slash|/slæʃ/|v. 猛削，劈，砍；削减||
+cognitive|/ˈkɒgnitiv/|adj. 认知的||
+extinguish|/ikˈstiŋgwiʃ/|v. 熄灭；使消亡||
+disadvantage|/ˌdisədˈvɑːntidʒ/|n. 缺点，不利条件||
+alien|/ˈeiljən/|adj. 陌生的||
+barely|/ˈbєəli/|adv. 几乎不，仅仅||
+simulate|/ˈsimjuleit/|v. 模拟，模仿||
+prospective|/prəsˈpektiv/|adj. 预期的；未来的||
+interaction|/ˌintərˈækʃən/|n. 相互影响，相互作用；互动||
+materialize|/məˈtiəriəlaiz/|v. 实现||
+dishonest|/disˈɒnist/|adj. 不诚实的||
+intelligent|/inˈtelidʒənt/|adj. 聪明的||
+spacious|/ˈspeiʃəs/|adj. 宽敞的||
+fatal|/ˈfeitəl/|adj. 致命的||
+counselor|/ˈkaunsələ/|n. 咨询顾问||
+potential|/pəˈtenʃəl/|adj. 潜在的 n. 潜力||
+assimilate|/əˈsimileit/|v. 同化||
+cropland|/ˈkrɔplænd/|n. 农田||
+relieved|/riˈliːvd/|adj. 轻松的，缓解的||
+program|/ˈprəugræm/|v. 计划，安排||
+orient|/ˈɒːriənt/|v. 使确定方向；使适应||
+undertaking|/ˌʌndəˈteikiŋ/|n. 任务，事情||
+shift|/ʃift/|v. 转移注意力；转变||
+liberation|/ˌlibəˈreiʃən/|n. 解放||
+utterly|/ˈʌtəli/|adv. 完全地，彻底地||
+immense|/iˈmens/|adj. 巨大的||
+inferior|/inˈfiəriə/|adj. 比……差||
+genuine|/ˈdʒenjuin/|adj. 真的；由衷的||
+nominate|/ˈnɒmineit/|v. 提名||
+distinctive|/diˈstiŋktiv/|adj. 与众不同的||
+mismanagement||n. 管理不当||
+reckon|/ˈrekən/|v. 认为，评价||
+mask|/mæsk/|n. 面具 v. 掩饰，掩盖||
+forge|/fɒːdʒ/|v. 伪造；锻造||
+identical|/aiˈdentikəl/|adj. 相同的||
+imperial|/imˈpiəriəl/|adj. 帝国的||
+target|/ˈtɑːgit/|n. 目标 v. 把…作为目标||
+disconnect|/ˌdiskəˈnekt/|v. 断开||
+immigrant|/ˈimigrənt/|n. 移民||
+unqualified|/ˌʌnˈkwɒlifaid/|adj. 不合格的，不胜任的||
+edit|/ˈedit/|v. 编校；编辑；剪辑||
+govern|/ˈgʌvən/|v. 管理||
+breezy|/ˈbriːzi/|adj. 轻松愉快的||
+hesitate|/ˈheziteit/|v. 犹豫||
+presidency|/ˈprezidənsi/|n. 总统任期||
+quota|/ˈkwəutə/|n. 配额||
+dropout|/ˈdrɒpaut/|n. 辍学学生||
+capture|/ˈkæptʃə/|v. 逮捕；捕捉||
+integrity|/inˈtegriti/|n. 正直||
+flee|/fliː/|v. 离开||
+certification|/ˌsəːtifiˈkeiʃən/|n. 证书||
+instant|/ˈinstənt/|adj. 立即的||
+criminal|/ˈkriminəl/|adj. 犯罪的 n. 罪犯||
+clue|/kluː/|n. 线索||
+elevate|/ˈeliveit/|v. 提升；举起||
+expansion|/ikˈspænʃən/|n. 扩张；扩大||
+publicize|/ˈpʌblisaiz/|v. 宣传||
+reflective|/riˈflektiv/|adj. 反映的，反射的；深思熟虑的||
+quantity|/ˈkwɒntəti/|n. 数量||
+acutely|/əˈkjuːtli/|adv. 强烈地||
+isolate|/ˈaisəleit/|v. 使隔离||
+vigorous|/ˈvigərəs/|adj. 积极的；精力充沛的||
+counsel|/ˈkaunsəl/|v. 建议，忠告||
+vivid|/ˈvivid/|adj. 生动的||
+hostility|/hɒsˈtiliti/|n. 敌意||
+consultation|/ˌkɒnsəlˈteiʃən/|n. 商议||
+transition|/trænˈziʃən/|n. 过渡||
+deteriorate|/diˈtiəriəreit/|v. 恶化||
+pasture|/ˈpæstʃə/|n. 牧场||
+eyewitness|/aiˈwitnis/|n. 目击者||
+trait|/treit/|n. 特点||
+numerous|/ˈnjuːmərəs/|adj. 无数的||
+combination|/ˌkɒmbiˈneiʃən/|n. 组合，结合||
+slightly|/ˈslaitli/|adv. 轻微地||
+dividend|/ˈdividend/|n. 分红，红利||
+minimal|/ˈminiml/|adj. 最低的，最小限度的||
+derail|/diˈreil/|v. 脱轨||
+ingenuity|/ˌindʒiˈnjuːiti/|n. 创造力||
+bribe|/braib/|v. 贿赂||
+guesstimate|/ˈ^estimit/|n. 大概估计，瞎猜估计||
+negotiation|/ni.gəuʃiˈeiʃən/|n. 协商||
+hardship|/ˈhɑːdʃip/|n. 艰难||
+badge|/bædʒ/|n. 标记, 徽章||
+excess|/ikˈses/|n. 过量，过度||
+descendant|/diˈsendənt/|n. 子孙后代||
+fulfill|/fulˈfil/|v. 实现||
+collective|/kəˈleiktiv/|adj. 共同的||
+tangled||adj. 纠缠的；复杂的||
+qualification|/ˌkwɒlifiˈkeiʃən/|n. 资格||
+recall|/riˈkɒːl/|v. 回忆起，想起||
+tasteless|/ˈteistlis/|adj. 没有味道的||
+drown|/draun/|v. 溺水||
+tragedy|/ˈtrædʒidi/|n. 悲剧||
+grand|/grænd/|adj. 壮丽的，极好的||
+inadequate|/inˈædikwət/|adj. 不足的||
+household|/ˈhaushəuld/|n. 家庭，一家人||
+descriptive|/diˈskriptiv/|adj. 描写的，描述的||
+trace|/treis/|v. 追踪||
+bloom|/bluːm/|v. 开花，茂盛||
+evaluate|/iˈvæljueit/|v. 评价||
+humanistic|/ˌhjuːməˈnistik/|adj. 人文的||
+cozy|/ˈkəuzi/|adj. 舒适的||
+plough|/plau/|n. 犁||
+melt|/melt/|v. 融化||
+lest|/lest/|conj. 以免||
+ready|/ˈredi/|adj. 乐意的，愿意的||
+formidable|/ˈfɒːmidəbl/|adj. 可怕的；令人敬畏的，令人惊叹的||
+feasible|/ˈfiːzəbl/|adj. 可行的||
+regarding|/riˈgɑːdiŋ/|prep. 关于||
+needle|/ˈniːdl/|n. 指针；针||
+dimension|/daiˈmenʃən/|n. 尺寸；维||
+specialize|/ˈspeʃəlaiz/|v. 专业从事||
+overturn|/ˌəuvəˈtəːn/|v. 推翻||
+shrank|/ˈʃræŋk/|v. 收缩(shrink过去式)||
+adversely||adv. 不利地||
+check|/tʃek/|v. 检查；阻止||
+testimony|/ˈtestiməni/|n. 证词||
+rigorous|/ˈrigərəs/|adj. 严格的||
+privileged|/ˈprivilidʒd/|adj. 有特权的||
+expectation|/ˌekspekˈteiʃən/|n. 期望||
+lawsuit|/ˈlɒːsjuːt/|n. 诉讼||
+eloquent|/ˈeləkwənt/|adj. 口才好的，雄辩的||
+shrink|/ʃriŋk/|v. 缩减，缩小||
+regulation|/ˌregjuˈleiʃən/|n. 规则；管理||
+moist|/mɒist/|adj. 潮湿的||
+surpass|/səˈpɑːs/|v. 超过||
+fabric|/ˈfæbrik/|n. 布料||
+distinction|/disˈtiŋkʃən/|n. 区分||
+eradicate|/iˈrædikeit/|v. 根除||
+brilliant|/ˈbriljənt/|adj. 才华横溢的；极好的||
+redefine|/ˌriːdiˈfain/|v. 重新定义||
+arm|/ɑːm/|v. 装备，武装||
+intensely|/ɪnˈtenslɪ/|adv. 强烈地||
+desperate|/ˈdespərət/|adj. 绝望的，不顾一切的||
+sexism|/ˈseksizm/|n. 性别歧视||
+bruise|/bruːz/|v. 使碰伤，擦伤||
+prominent|/ˈprɒminənt/|adj. 卓越的；突出的||
+forecast|/ˈfɒːkɑːst/|n. 预报，预测||
+specification|/ˌspesifiˈkeiʃən/|n. 说明||
+layout|/ˈleiaut/|n. 布局，设计||
+rally|/ˈræli/|n. 集会||
+romantic|/rəuˈmæntik/|adj. 爱情的||
+deviate|/ˈdiːvieit/|v. 偏离||
+insufficient|/ˌinsəˈfiʃənt/|adj. 不足的||
+scandal|/ˈskændəl/|n. 丑闻||
+significant|/sigˈnifikənt/|adj. 重要的||
+fresh|/freʃ/|adj. 新颖的，新奇的||
+indulge|/inˈdʌldʒ/|v. 放纵||
+instinctively||adv. 本能地||
+complement|/ˈkɒmplimənt/|n. 补充||
+content|/kənˈtent/|adj. 满意的||
+squalor|/ˈskwɒlə/|n. 肮脏||
+fatigue|/fəˈtiːg/|n. 疲惫||
+awesome|/ˈɒːsəm/|adj. 令人敬畏的,令人赞叹的；极好的||
+responsive|/riˈspɒnsiv/|adj. 灵敏的，反应的||
+echo|/ˈekəu/|v. 随声附和，发出回声||
+division|/diˈviʒən/|n. 分歧||
+gender|/ˈdʒendə/|n. 性别||
+correlation|/ˌkɒrəˈleiʃən/|n. 相关，关联||
+subtle|/ˈsʌtl/|adj. 微妙的||
+critical|/ˈkritikəl/|adj. 批评的；关键的||
+alternatively|/ɒːlˈtəːnətivli/|adv. 二选一地；非此即彼||
+intimate|/ˈintimət/|adj. 亲密的||
+disengagement|/ˌdisinˈgeidʒmənt/|n. 分离||
+lounge|/laundʒ/|n. 休息室||
+gesture|/ˈdʒestʃə/|n. 姿势，手势||
+script|/skript/|n. 脚本，剧本||
+prestige|/preˈstiːʒ/|n. 名声，声望||
+entrepreneur|/ˌɒntrəprəˈnəː/|n. 企业家||
+thrive|/θraiv/|v. 繁荣，兴旺||
+enrich|/inˈritʃ/|v. 丰富，使富裕||
+chew|/tʃuː/|v. 咀嚼；深思||
+vehicle|/ˈviːikl/|n. 车辆||
+intriguing|/inˈtriːgiŋ/|adj. 有趣的||
+segregation|/ˌsegriˈgeiʃən/|n. 隔离||
+hurl|/həːl/|v. 猛投||
+hatch|/hætʃ/|v. 孵化||
+disservice|/disˈsəːvis/|n. 危害||
+variation|/ˌvєəriˈeiʃən/|n. 变化||
+enormous|/iˈnɒːməs/|adj. 巨大的||
+scare|/skєə/|n. 恐吓，惊恐||
+alphabetical|/ˌælfəˈbetikəl/|adj. 按字母表顺序的||
+conclusive|/kənˈkluːsiv/|adj. 得出结论的||
+epidemic|/ˌepiˈdemik/|n. 流行病||
+solid|/ˈsɒlid/|adj. 坚实的；稳固的||
+dispatch|/disˈpætʃ/|v. 发送，派遣||
+shrug|/ʃrʌg/|v. 耸肩||
+redundant|/riˈdʌndənt/|adj. 失业的，被解雇的；过剩的||
+deficit|/ˈdefisit/|n. 赤字||
+restructure|/riːˈstrʌktʃə/|v. 调整，重建||
+tap|/ˈtæp/|v. 轻敲||
+simultaneous|/ˌsiməlˈteinjəs/|adj. 同步的||
+wildlife|/ˈwaildlaif/|n. 野生动物||
+overwhelm|/ˌəuvəˈhwelm/|v. 压倒，战胜||
+motivation|/ˌməutiˈveiʃən/|n. 动力，积极性||
+delicate|/ˈdelikət/|adj. 细微的；精细的||
+remarkable|/riˈmɑːkəbl/|adj. 显著的，杰出的||
+slavery|/ˈsleivəri/|n. 奴隶制度||
+untreated|/ˈʌnˈtriːtid/|adj. 未经处理的||
+suspicious|/səˈspiʃəs/|adj. 怀疑的||
+distort|/disˈtɒːt/|v. 歪曲；扭曲||
+skip|/skip/|v. 跳过||
+wishful|/ˈwiʃful/|adj. 一厢情愿的||
+entrepreneurship|/ˌɑntrəprəˈnɝʃɪp/|n. 企业管理||
+bride|/braid/|n. 新娘||
+unfold|/ˌʌnˈfəuld/|v. 展开||
+interference|/ˌintəˈfiərəns/|n. 干涉||
+shareholder|/ˈʃєə.həuldə/|n. 股东||
+footnote|/ˈfutnəut/|n. 注脚||
+inherit|/inˈherit/|v. 继承||
+facilitate|/fəˈsiliteit/|v. 使便利；促进||
+manifest|/ˈmænifest/|v. 表明||
+fiscal|/ˈfiskəl/|adj. 财政的||
+gown|/gaun/|n. 长袍||
+rate|/reit/|n. 费用||
+mortality|/mɒːˈtæləti/|n. 死亡率||
+decline|/diˈklain/|v. 拒绝||
+mournful|/ˈmɒːnful/|adj. 悲哀的；令人惋惜的||
+paradox|/ˈpærədɒks/|n. 悖论||
+simultaneously|/siməlˈteiniəsly; (?@) saim-/|adv. 同步地，同时地||
+strategy|/ˈstrætidʒi/|n. 策略||
+literacy|/ˈlitərəsi/|n. 识字， 有文化||
+boom|/buːm/|n. 繁荣||
+oblige|/əˈblaidʒ/|v. 迫使||
+incompatibility|/ˈinkəmˌpætəˈbiliti/|n. 不兼容||
+commerce|/ˈkɒməːs/|n. 商业||
+cafeteria|/ˌkæfiˈtiəriə/|n. 自助餐厅||
+cripple|/ˈkripl/|n. 残疾，跛子||
+shuttle|/ˈʃʌtl/|n. 航天飞机||
+nightmare|/ˈnaitmєə/|n. 噩梦||
+startle|/ˈstɑːtl/|v. 使惊讶||
+debris|/ˈdeibriː/|n. 残骸，碎片||
+perception|/pəˈsepʃən/|n. 看法；意识||
+coastal|/ˈkəustəl/|adj. 海滨的||
+desert|/ˈdezət. diˈsəːt/|v. 放弃，抛弃||
+peer|/piə/|n. 同龄人||
+embody|/imˈbɒdi/|v. 体现||
+sympathetic|/ˌsimpəˈθetik/|adj. 同情的||
+backup|/ˈbækʌp/|n. 后补，援助||
+notably|/ˈnəjtbəli/|adv. 显著地，尤其||
+exploit|/ˈeksplɒit/|v. 开发，开采||
+poetry|/ˈpəuitri/|n. 诗歌||
+discriminate|/disˈkrimineit/|v. 歧视；区别||
+readjust|/ˌriːəˈdʒʌst/|v. 重新调整，再调整||
+slight|/slait/|adj. 轻微的||
+strip|/strip/|n. 狭长的一块||
+tackle|/ˈtækl/|v. 解决，处理||
+steady|/ˈstedi/|adj. 稳定的||
+minority|/maiˈnɒriti/|n. 少数，少数民族||
+aspirational|/ˌæspəˈreɪʃənl/|adj. 渴望成功的的||
+discipline|/ˈdisiplin/|n. 训练，管教||
+threshold|/ˈθreʃəuld/|n. 门槛||
+soar|/sɒː/|v. 高飞||
+uneven|/ˌʌnˈiːvən/|adj. 不均衡的||
+athletics|/æθˈletiks/|n. 体育运动||
+needy|/ˈniːdi/|adj. 贫穷的||
+enthusiastic|/in.θjuːziˈæstik/|adj. 热情的||
+trigger|/ˈtrigə/|v. 引发，引起||
+essential|/iˈsenʃəl/|adj. 必须的；本质的||
+owe|/əu/|v. 欠钱||
+justice|/ˈdʒʌstis/|n. 公平||
+donor|/ˈdəunə/|n. 捐赠者||
+convict|/kənˈvikt/|v. 证明……有罪||
+underestimate|/ˌʌndərˈestimeit/|v. 低估||
+flat|/flæt/|adj. 平的 n. 公寓||
+confidential|/ˌkɒnfiˈdenʃəl/|adj. 机密的||
+unexpected|/ˌʌnikˈspektid/|adj. 意想不到的||
+vitamin|/ˈvaitəmin/|n. 维他命||
+jeopardize|/ˈdʒepədaiz/|v. 危害，危及||
+disproportionately||adv. 比例不均地，不成比例地||
+bacteria|/bækˈtiəriə/|n. 细菌||
+bump|/bʌmp/|v. 颠簸||
+existence|/igˈzistəns/|n. 存在；生存||
+sweep|/swiːp/|v. 扫除，清除||
+shrewd|/ʃruːd/|adj. 精明的||
+illuminate|/iˈljuːmineit/|v. 阐释，阐明||
+realm|/relm/|n. 领域，方面||
+blueprint|/ˈbluːˈprint/|n. 蓝图，设计图||
+pension|/ˈpenʃən/|n. 养老金||
+track|/træk/|v. 追踪 n. 轨迹，踪迹||
+ponder|/ˈpɒndə/|v. 仔细考虑||
+paradise|/ˈpærədais/|n. 天堂||
+ethnic|/ˈeθnik/|adj. 种族的||
+bitter|/ˈbitə/|adj. 痛苦的||
+confess|/kənˈfes/|v. 承认||
+extent|/ikˈstent/|n. 程度||
+accountant|/əˈkauntənt/|n. 会计||
+sheer|/ʃiə/|adj. 纯粹的||
+deliberate|/diˈlibərət/|adj. 故意的||
+pave|/peiv/|v. 铺路||
+measure|/ˈmeʒə/|n. 措施||
+potentially|/pəˈtenʃəli/|adv. 潜在地||
+remove|/riˈmuːv/|v. 消除，移除；更新||
+allergic|/əˈləːdʒik/|adj. 过敏的||
+initial|/iˈniʃəl/|adj. 初步的，最初的||
+consensus|/kənˈsensəs/|n. 共识，一致||
+opponent|/əˈpəunənt/|n. 反对者||
+modify|/ˈmɒdifai/|v. 改变||
+signify|/ˈsignifai/|v. 表明，象征||
+mining|/ˈmainiŋ/|n. 采矿业||
+violent|/ˈvaiələnt/|adj. 暴力的||
+adversity|/ədˈvəːsəti/|n. 逆境||
+dynamics|/daiˈnæmiks/|n. 动力学||
+persistent|/pəˈsistənt/|adj. 持续的；坚持不懈的||
+ritual|/ˈritʃuəl/|n. 仪式||
+criteria|/kraiˈtiəriə/|n. 标准||
+impose|/imˈpəuz/|v. 强加于||
+untiring|/ˌʌnˈtaiəriŋ/|adj. 不知疲倦的||
+nutritious|/njuːˈtriʃəs/|adj. 有营养的||
+rewarding|/riˈwɒːdiŋ/|adj. 有意义的||
+straightforward|/streitˈfɒːwəd/|adj. 直接的||
+descent|/diˈsent/|n. 血统, 后裔||
+hospitality|/ˌhɒspiˈtæliti/|n. 友好||
+stuff|/stʌf/|n. 材料，东西||
+reflect|/riˈflekt/|v. 反映；反射；思考||
+carpentry|/ˈkɑːpintri/|n. 木工活||
+decode|/diːˈkəud/|v. 解码||
+flaw|/flɒː/|n. 缺点，瑕疵||
+reveal|/riˈviːl/|v. 揭露||
+tutor|/ˈtjuːtə/|v. 辅导||
+accustom|/əˈkʌstəm/|v. 使习惯||
+distribution|/ˌdistrəˈbjuːʃən/|n. 分布，分配||
+trend|/trend/|n. 趋势||
+irritate|/ˈiriteit/|v. 激怒||
+intrinsic|/inˈtrinsik/|adj. 本质的，固有的||
+deem|/diːm/|v. 认为||
+suburban|/səˈbəːbən/|adj. 郊区的||
+pursue|/pəˈsjuː/|v. 追求||
+ideology|/ˌaidiˈɒlədʒi/|n. 意识形态||
+layman|/ˈleimən/|n. 门外汉||
+instantaneous|/ˌinstənˈteinjəs/|adj. 即时的，瞬间的||
+seasick|/ˈsiːsik/|adj. 晕船的||
+lack|/læk/|v. 缺少||
+exaggerate|/igˈzædʒəreit/|v. 夸张||
+magnify|/ˈmægnifai/|v. 放大||
+utilization|/ˌjuːtilaiˈzeiʃən/|n. 利用||
+twist|/twist/|v. 扭曲||
+expedition|/ˌekspiˈdiʃən/|n. 探险，远征||
+switch|/switʃ/|v. 转换||
+inheritance|/inˈheritəns/|n. 继承；遗产||
+sponsor|/ˈspɒnsə/|v. 赞助 n. 赞助商||
+deterioration|/di.tiəriəˈreiʃən/|n. 恶化，退化||
+ongoing|/ˈɒngəuiŋ/|adj. 持续的，不间断的||
+refreshing|/riˈfreʃiŋ/|adj. 新鲜的||
+incidentally|/ˌinsiˈdentəli/|adv. 顺便地，附带||
+imprison|/imˈprizn/|v. 监禁||
+present|/ˈpreznt/|v. 呈现，给予||
+uninformed|/ˈʌninˈfɔːmd/|adj. 无知的，未受过教育的||
+overlap|/ˌəuvəˈlæp/|v. 重叠||
+slim|/slim/|adj. 苗条的||
+urban|/ˈəːbən/|adj. 城市的，都市的||
+rank|/ræŋk/|v. 排列；分级||
+untrustworthy|/ˌʌnˈtrʌstwəːði/|adj. 不值得信任的，怀疑的||
+Automatically|/ˌɒːtəˈmætikli/|adv. 自动地；不经思考地||
+collaborative|/kəˈlæbəreitiv/|adj. 合作的||
+practice|/ˈpræktis/|n. 做法||
+diligence|/ˈdilidʒəns/|n. 勤奋||
+victim|/ˈviktim/|n. 受害者||
+urge|/əːdʒ/|v. 催促||
+fertility|/fəˈtiliti/|n. 多产，肥沃||
+foundation|/faunˈdeiʃən/|n. 基金会||
+reception|/riˈsepʃən/|n. 接待||
+elite|/eiˈliːt/|n. 精英||
+suicide|/ˈsjuisaid/|n. 自杀||
+incompetent|/inˈkɒmpitənt/|adj. 无能力的，不胜任的||
+tremendous|/triˈmendəs/|adj. 巨大的||
+recyclable|/ˌriːˈsaɪkləbl/|adj. 可回收利用的||
+visualize|/ˈviʒuəlaiz/|v. 想象||
+exertion|/igˈzəːʃən/|n. 运用||
+slack|/slæk/|adj. 疲软的，萧条的||
+rigid|/ˈridʒid/|adj. 严格的||
+organic|/ɒːˈgænik/|adj. 有机的||
+reproduction|/ˌriːprəˈdʌkʃən/|n. 繁殖||
+strap|/stræp/|v. 用带绑住||
+precision|/priˈsiʒən/|n. 精确性||
+standardize|/ˈstændədaiz/|v. 标准化||
+aptly|/ˈæptli/|adv. 适当地||
+promotion|/prəuˈməuʃən/|n. 促销||
+paralyze|/ˈpærəlaiz/|v. 瘫痪，麻痹||
+degeneration|/di.dʒenəˈreiʃən/|n. 退化，变质||
+refrain|/riˈfrein/|v. 抑制，避免||
+flavor|/ˈfleivə/|n. 口味||
+adventure|/ədˈventʃə/|n. 冒险||
+agonize|/ˈægənaiz/|v. 使痛苦||
+mount|/maunt/|v. 增加||
+oppose|/əˈpəuz/|v. 反对||
+justifiable|/ˈdʒʌstifaiəbl/|adj. 理所应当的||
+promote|/prəuˈməut/|v. 促进||
+renewable|/riˈnju(ː)əbl/|adj. 可再生的||
+hypothesis|/haiˈpɒθəsis/|n. 假设，假说||
+presentation|/ˌprezənˈteiʃən/|n. 展示；讲话||
+cater|/ˈkeitə/|v. 迎合||
+unbiased|/ˌʌnˈbaiəst/|adj. 公正的||
+immersive|/ɪˈmɜːsɪv/|adj. 沉浸的，身临其境的||
+domain|/dəuˈmein/|n. 领域||
+primitive|/ˈprimitiv/|adj. 原始的；简单的||
+urgent|/ˈəːdʒənt/|adj. 急迫的||
+threaten|/ˈθretn/|v. 威胁||
+throne|/ˈθrəun/|n. 王位||
+underfunded|/ˌʌndəˈfʌndɪd/|adj. 资金不足的||
+jail|/dʒeil/|n. 监狱||
+frustrate|/ˈfrʌstreit/|v. 使挫败，使沮丧||
+abolition|/ˌæbəuˈliʃən/|n. 废除||
+detective|/diˈtektiv/|n. 侦探||
+skyscraper|/ˈskaiskreipə/|n. 摩天大楼||
+corruption|/kəˈrʌpʃən/|n. 腐败||
+intolerant|/inˈtɔlərənt/|adj. 无法容忍的||
+pierce|/piəs/|v. 刺穿||
+gap|/gæp/|n. 差距||
+worship|/ˈwəːʃip/|v. 崇拜，喜爱||
+gallery|/ˈgæləri/|n. 美术馆||
+coach|/kəutʃ/|n. 教练||
+strike|/straik/|n. 罢工||
+rebellion|/riˈbeljən/|n. 叛逆||
+distract|/disˈtrækt/|v. 分心，分散注意||
+imperative|/imˈperətiv/|adj. 必须的,必要的||
+geology|/dʒiˈɒlədʒi/|n. 地质学||
+sway|/swei/|v. 影响||
+costume|/ˈkɒstjuːm/|n. 服装||
+manual|/ˈmænjuəl/|adj. 手工的；体力的||
+quantifiable|/ˈkwɒntifaiəbl/|adj. 可量化的||
+expenditure|/ikˈspenditʃə/|n. 费用，花销||
+breed|/briːd/|v. 繁殖；导致||
+emerge|/iˈməːdʒ/|v. 出现||
+noted|/ˈnəutid/|adj. 著名的||
+position|/pəˈziʃən/|v. 安放 n. 位置；职位||
+extinction|/ikˈstiŋkʃən/|n. 灭绝||
+receptionist|/riˈsepʃənist/|n. 接待员||
+reckless|/ˈreklis/|adj. 鲁莽的||
+abuse|/əˈbjuːs.əˈbjuːz/|n. 虐待 v. 滥用||
+biochemistry|/ˌbaiəuˈkemistri/|n. 生物化学||
+optimism|/ˈɒptimizm/|n. 乐观||
+predict|/priˈdikt/|v. 预测||
+notoriously||adv. 臭名昭著地||
+pose|/pəuz/|v. 形成||
+memorandum|/ˌmeməˈrændəm/|n. 备忘录||
+puzzling|/ˈpʌzliŋ/|adj. 迷惑的，困扰的||
+reliable|/riˈlaiəbl/|adj. 可靠的||
+replacement|/riˈpleismənt/|n. 代替||
+reinforce|/ˌriːinˈfɒːs/|v. 增强，强化||
+impart|/imˈpɑːt/|v. 传授，教授||
+diversity|/daiˈvəːsiti/|n. 多样性||
+occupation|/ˌɒkjuˈpeiʃən/|n. 职业||
+intense|/inˈtens/|adj. 激烈的，强烈的||
+dramatically|/drəˈmætikli/|adv. 大幅度地；戏剧性地||
+awareness|/əˈweənis/|n. 意识||
+virtually|/ˈvəːtʃuəli/|adv. 几乎||
+maturity|/məˈtjuəriti/|n. 成熟||
+rare|/rєə/|adj. 罕见的，稀少的||
+curb|/kəːb/|v. 限制，控制||
+favor|/ˈfeivə/|v. 恩惠；善意的行为||
+productivity|/ˌprəudʌkˈtiviti/|n. 生产力||
+mechanism|/ˈmekənizm/|n. 机制||
+helicopter|/ˈhelikɒptə/|n. 直升飞机||
+validity|/vəˈliditi/|n. 有效性；真实性||
+relevant|/ˈrelivənt/|adj. 相关的||
+miracle|/ˈmirəkl/|n. 奇迹||
+fertilizer|/ˈfəːtilaizə/|n. 肥料||
+shady|/ˈʃeidi/|adj. 阴凉的||
+poll|/pəul/|n. 民意测验||
+countermeasure|/ˈkauntə.meʒə/|n. 对策||
+worldly|/ˈwəːldli/|adj. 世间的，尘世的||
+legislator|/ˈledʒisleitə/|n. 立法者||
+odds|/ɒdz/|n. 可能性||
+shepherd|/ˈʃepəd/|v. 引导，带领||
+schedule|/ˈskedʒuəl/|n. 计划表||
+owl|/aul/|n. 猫头鹰||
+interpret|/inˈtəːprit/|v. 口译；解释||
+intervention|/ˌintəˈvenʃən/|n. 干涉||
+bemoan|/biˈməun/|v. 抱怨；惋惜||
+determine|/diˈtəːmin/|v. 决定||
+incur|/inˈkəː/|v. 引起，导致||
+literal|/ˈlitərəl/|adj. 字面的||
+proposition|/ˌprɒpəˈziʃən/|n. 提议，主题||
+feasibility|/ˌfiːzəˈbiliti/|n. 可行||
+destructive|/diˈstrʌktiv/|adj. 破坏性的，毁灭性的||
+denationalize|/diːˈnæʃnəlaiz/|v. 使非国有化||
+resort|/riˈzɒːt/|n. 度假胜地||
+engage|/inˈgeidʒ/|v. 忙于，从事；雇佣||
+disarm|/disˈɑːm/|v. 解除，消除||
+approximately|/əˈprɒksimətli/|adv. 大约||
+cover|/ˈkʌvə/|v. 遮盖，遮蔽||
+validation|/ˌvæliˈdeiʃən/|n. 证实||
+widespread|/ˈwaidspred/|adj. 广泛传播的||
+unethical||adj. 不道德的||
+withdraw|/wiðˈdrɒː/|v. 撤销，撤退||
+relay|/ˈriːlei/|v. 接替，转播||
+fluently||adv. 流利地||
+mysteriously|/mɪˈstɪərɪəslɪ/|adv. 神秘地||
+hinder|/ˈhində/|v. 阻碍||
+session|/ˈseʃən/|n. 会议；学年||
+postdoctoral|/pəustˈdɒktərəl/|adj. 博士后的||
+prioritize|/ˈpraiəritaiz/|v. 优先||
+bipartisan|/baiˌpɑːtiˈzæn/|adj. 两党的||
+reluctance|/riˈlʌktəns/|n. 勉强，不情愿||
+intuitive|/inˈtjuːitiv/|adj. 直觉的||
+quote|/kwəut/|v. 引用||
+pragmatic|/præ^ˈmætik/|adj. 务实的，讲求实际的||
+underlying|/ˌʌndəˈlaiiŋ/|adj. 潜在的，基础的||
+generate|/ˈdʒenəreit/|v. 产生||
+dysfunction|/disˈfʌŋkʃən/|n. 失常||
+invasive|/inˈveisiv/|adj. 入侵的||
+ignore|/igˈnɒː/|v. 忽视||
+specific|/spiˈsifik/|adj. 具体的||
+elegant|/ˈeligənt/|adj. 高雅的，雅致的||
+indicate|/ˈindikeit/|v. 表明||
+eligible|/ˈelidʒəbl/|adj. 适合的；胜任的||
+procedure|/prəˈsiːdʒə/|n. 程序||
+unrealistic|/ˌʌnriəˈlistik/|adj. 不现实的||
+occur|/əˈkəː/|v. 发生||
+frankly|/ˈfræŋkli/|adv. 坦率地||
+thrilling|/ˈθriliŋ/|adj. 令人兴奋的||
+irreversible|/ˌiriˈvəːsəblˌ-sib-/|adj. 不可逆的；不可取消的||
+marine|/məˈriːn/|adj. 海洋的||
+interracial|/ˌintəˈreiʃjəl/|adj. 种族间的||
+grave|/greiv/|adj. 严重的||
+undocumented|/ˌʌnˈdɔkjjmentid/|adj. 无证明的||
+rhetorical|/riˈtɒːrikl/|adj. 修辞的||
+momentum|/məuˈmentəm/|n. 动力，势头||
+deserve|/diˈzəːv/|v. 值得||
+drastically|/ˈdræstikəli/|adv. 激烈地，猛烈地||
+particle|/ˈpɑːtikl/|n. 粒子，微粒||
+miniature|/ˈminiətʃə/|adj. 微型的||
+merit|/ˈmerit/|v. 值得 n. 优点||
+liability|/laiəˈbiliti/|n. 责任；债务||
+hack|/hæk/|v. 黑客攻击||
+matter|/ˈmætə/|v. 重要；要紧||
+brutal|/ˈbruːtəl/|adj. 残酷的||
+biodiversity||n. 生物多样性||
+subsequently|/ˈsʌbsikwəntli/|adv. 随后||
+subconscious|/ˌsʌbˈkɒnʃəs/|adj. 下意识的，潜意识的||
+genetic|/dʒiˈnetik/|adj. 基因的||
+recurrence|/riˈkʌrəns/|n. 再次发生||
+defect|/diˈfekt/|n. 缺点||
+retailer|/ˈriːteilə/|n. 零售商||
+memo|/ˈmeməu/|n. 备忘录||
+executive|/igˈzekjutiv/|n. 执行官||
+ballet|/ˈbælei/|n. 芭蕾||
+enrollment|/inˈrəulmənt/|n. 入学人数||
+propose|/prəˈpəuz/|v. 提出||
+frantic|/ˈfræntik/|adj. 疯狂的||
+allegedly|/əˈledʒidli/|adv. 据说||
+manipulate|/məˈnipjuleit/|v. 操纵||
+coverage|/ˈkʌvəridʒ/|n. 报道||
+novel|/ˈnɒvl/|adj. 新颖的||
+previous|/ˈpriːviəs/|adj. 之前的||
+neutrality|/njuːˈtræliti/|n. 中立||
+underscore|/ˌʌndəˈskɒː/|v. 强调||
+indispensable|/ˌindisˈpensəbl/|adj. 必不可少的||
+puzzle|/ˈpʌzl/|v. 迷惑||
+illustrate|/ˈiləstreit/|v. 阐明，说明||
+sanitation|/sæniˈteiʃən/|n. 卫生环境，卫生设备||
+defensive|/diˈfensiv/|adj. 防守的，防御的||
+perspective|/pəˈspektiv/|n. 视角，观点||
+migration|/maiˈgreiʃən/|n. 迁徙，移居||
+float|/fləut/|v. 漂浮||
+flexible|/ˈfleksəbl/|adj. 灵活的||
+practical|/ˈpræktikl/|adj. 实践的；实用的||
+territory|/ˈteritəri/|n. 领域，领土||
+urbanization|/ˌəːbənaiˈzeiʃən/|n. 城市化||
+privilege|/ˈprivilidʒ/|n. 特权||
+forthcoming|/ˈfɒːθˈkʌmɑŋ/|adj. 即将来临的||
+widen|/ˈwaidn/|v. 拓宽，变宽||
+deduction|/diˈdʌkʃən/|n. 扣款||
+virtual|/ˈvəːtʃuəl/|adj. 虚拟的；事实上的||
+monetary|/ˈmʌnitəri/|adj. 货币的||
+dim|/dim/|adj. 暗淡的；愚蠢的||
+sensible|/ˈsensəbl/|adj. 理智的||
+infant|/ˈinfənt/|n. 婴儿||
+precedent|/ˈpresidənt/|n. 先例||
+activate|/ˈæktiveit/|v. 激活||
+immigration|/ˌimiˈgreiʃən/|n. 移民||
+pessimist|/ˈpesimist/|n. 悲观主义者||
+toxic|/ˈtɒksik/|adj. 有毒的||
+ruling|/ˈruːliŋ/|n. 裁定||
+prolong|/prəuˈlɒŋ/|v. 延长||
+tension|/ˈtenʃən/|n. 紧张||
+specialist|/ˈspeiʃəlist/|n. 专家||
+encounter|/inˈkauntə/|v. 遭遇||
+reap|/riːp/|v. 收割，收获||
+institute|/ˈinstitjuːt/|n. 研究所，学会，学院||
+maintenance|/ˈmeintənəns/|n. 维修||
+legend|/ˈledʒənd/|n. 传奇||
+groundless|/ˈ^aundlis/|adj. 无理由的，无根据的||
+undertake|/ˌʌndəˈteik/|v. 承担；着手，开始||
+stimulate|/ˈstimjuleit/|v. 刺激；激励||
+tough|/tʌf/|adj. 困难的，粗暴的||
+vital|/ˈvaitl/|adj. 重要的||
+ankle|/ˈæŋkl/|n. 脚踝||
+surgical|/ˈsəːdʒikl/|adj. 手术的||
+peculiar|/piˈkjuːljə/|adj. 奇怪的；特有的||
+fade|/feid/|v. 褪色||
+pursuit|/pəˈsjuːt/|n. 追求||
+sophisticated|/səˈfistikeitid/|adj. 复杂的，精密的；老于世故的||
+lobbyist|/ˈlɔbiist/|n. 游说者||
+lessen|/ˈlesn/|v. 减少||
+handgun|/ˈhændgʌn/|n. 手枪||
+influential|/ˌinfuˈenʃəl/|adj. 有影响力的||
+detached|/diˈtætʃt/|adj. 冷静的，超然的||
+biography|/baiˈɒgrəfi/|n. 传记||
+curriculum|/kəˈrikjuləm/|n. 课程||
+margin|/ˈmɑːdʒin/|n. 利润||
+fearlessly|/ˈfɪələslɪ/|adv. 无畏地，大胆地||
+randomly||adv. 随机地||
+discrimination|/dis.krimiˈneiʃən/|n. 歧视||
+stimulus|/ˈstimjuləs/|n. 刺激||
+competence|/ˈkɒmpitəns/|n. 能力||
+sneak|/sniːk/|v. 溜走||
+exceed|/ikˈsiːd/|v. 超过||
+turbulence|/ˈtəːbjuləns/|n. 气流；骚乱||
+trade|/treid/|v. 做买卖；交换||
+deal|/diːl/|v. 买卖毒品||
+hike|/haik/|v. 作长途徒步旅行||
+action|/ˈækʃən/|n. 行动||
+resultant|/riˈzʌltənt/|adj. 作为结果而发生的||
+consequent|/ˈkɒnsikwənt/|adj. 作为结果的；必然的||
+composer|/kəmˈpəuzə/|n. 作曲家||
+slave|/sleiv/|v. 作苦工；奴役||
+grunt|/grʌnt/|v. 作呼噜声；咕哝||
+abide|/əˈbaid/|v. 忍受；遵守||
+value|/ˈvæljuː/|v. 尊重，重视；估价||
+dignity|/ˈdigniti/|n. 庄重；尊严；体面||
+outermost|/ˈautəməust/|adj. 最外面的，最远的||
+optimum|/ˈɒptiməm/|adj. 最优的，最适宜的||
+initially|/iˈniʃəli/|adv. 最初，开始||
+makeup|/ˈmeikʌp/|n. 化妆品；性格；构造；组成||
+damn|/dæm/|v. 谴责||
+suffice|/səˈfais/|v. 足够||
+lease|/liːs/|n. 租约，契约，租契||
+charter|/ˈtʃɑːtə/|v. 包租（飞机、船等）||
+headquarters|/hedˈkwɒːtəz/|n. 总部||
+main|/mein/|n. 总管道，干线||
+overall|/ˈəuvərɒːl/|adj. 总的||
+conceit|/kənˈsiːt/|n. 自负，自高自大||
+ultraviolet|/ˌʌltrəˈvaiəlit/|adj. 紫外（线）的||
+endow|/inˈdau/|v. 资助；赋予||
+datum|/ˈdeitəm/|n. 资料；数据；已知数||
+woodpecker|/ˈwudpekə/|n. 啄木鸟||
+crash|/kræʃ/|v. （发出巨响的） 猛撞||
+way|/wei/|n. （特定的）状态，状况||
+superb|/sjuˈpəːb/|adj. 壮丽的；超等的||
+ornament|/ˈɒːnəmənt/|n. 装饰物||
+decorative|/ˈdekəreitiv/|adj. 装饰的；可作装饰的||
+ornamental|/ˌɒːnəˈmentl/|adj. 装饰的||
+shipment|/ˈʃipmənt/|n. 装载的货物；装货||
+can|/kæn/|v. 装罐头||
+torque|/tɒːk/|n. 转（力）矩，扭（力）矩||
+box|/bɒks/|n. （法庭的）专席||
+workshop|/ˈwəːkʃɒp/|n. 专题讨论会||
+patent|/ˈpætnt. ˈpeitnt/|adj. 专利的 n. 专利||
+clutch|/klʌtʃ/|v. 抓住，掌握，攫||
+nest|/nest/|v. 筑巢，为…筑巢||
+coin|/kɒin/|v. 铸造（硬币）||
+watchful|/ˈwɒtʃful/|adj. 注意的，警惕的||
+inject|/inˈdʒekt/|v. 注射；注满；喷射||
+storage|/ˈstɒːridʒ/|n. 贮藏；保管||
+principally|/ˈprinsəpəli/|adv. 主要，大抵||
+stalk|/stɒːk/|n. 主茎，叶柄||
+preside|/priˈzaid/|v. 主持；主奏||
+eject|/iˈdʒekt/|v. 逐出，排斥；喷射||
+bamboo|/bæmˈbuː/|n. 竹；竹杆，竹棍||
+jewellery|/ˈdʒuːəlri/|n. 珠宝，珠宝饰物||
+wrinkle|/ˈriŋkl/|n. 皱纹 vt. 使起皱纹||
+axial|/ˈæksiəl/|adj. 轴的；轴向的||
+axis|/ˈæksis/|n. 轴，轴线||
+ambient|/ˈæmbiənt/|adj. 周围的，包围着的||
+periodic|/ˌpiəriˈɒdik/|adj. 周期的；一定时期的||
+anniversary|/æniˈvəːsəri/|n. 周年纪念日||
+peripheral|/pəˈrifərəl/|adj. 外围的的；末梢的||
+perimeter|/pəˈrimitə/|n. 周（边）；周长||
+anybody|/ˈenibɒdi/|n. 重要人物||
+responsible|/riˈspɒnsəbl/|adj. 可靠的；责任重大的||
+consequence|/ˈkɒnsikwəns/|n. 重要（性），重大意义||
+hearty|/ˈhɑːti/|adj. 热情友好的；丰盛的||
+neutron|/ˈnjuːtrɒn/|n. 中子||
+intermediate|/ˌintəˈmiːdiət/|n. 中间体；调解人||
+proton|/ˈprəutɒn/|n. 质子，氕核||
+qualitative|/ˈkwɒlitətiv/|adj. 质的；定性的||
+fabricate|/ˈfæbrikeit/|v. 捏造；制作||
+fabrication|/ˌfæbriˈkeiʃən/|n. 捏造；制作||
+volunteer|/ˌvɒlənˈtiə/|n. 志愿者 v. 志愿||
+rebuke|/riˈbjuːk/|v. 指责，非难，斥责||
+denote|/diˈnəut/|v. 指示，意味着||
+instructor|/inˈstrʌktə/|n. 指导者，教员||
+colonial|/kəˈləunjəl/|adj. 殖民地的，殖民的||
+vocation|/vəuˈkeiʃən/|n. 职业，行业||
+notable|/ˈnəutəbl/|adj. 值得注意的；著名的||
+weaver|/ˈwiːvə/|n. 织布工，编织者||
+brace|/breis/|n. 支柱 v. 拉紧，撑牢||
+second|/ˈsekənd/|v. 支持||
+bearing|/ˈbєəriŋ/|n. 方位；（机器的）承座；轴承；忍受||
+politics|/ˈpɒlitiks/|n. 政纲，政见，策略||
+platform|/ˈplætfɒːm/|n. 政纲，党纲，宣言||
+confirmation|/ˌkɒnfəˈmeiʃən/|n. 证实，确定；确认||
+correctly|/kəˈrektli/|adv. 正确地，恰当地||
+positive|/ˈpɒzitiv/|adj. 正的，阳性的；正的，正极的，阳性的；正的，正数的||
+normalization|/ˌnɒːməlaiˈzeiʃən/|n. 正常化，标准化||
+sign|/sain/|n. 征兆，迹象，病症||
+conqueror|/ˈkɒŋkərə/|n. 征服者，胜利者||
+gust|/gʌst/|n. 阵风，一阵狂风||
+clinic|/ˈklinik/|n. 诊所，医务室；会诊；会诊时间；门诊时间||
+sincerity|/sinˈserəti/|n. 真诚，诚意；真实||
+cherish|/ˈtʃeriʃ/|v. 珍爱；怀有（感情）||
+underline|/ˈʌndəlain/|v. 着重；强调 n. 预告||
+grind|/graind/|v. 磨碎，碾碎，把...磨成粉||
+discount|/ˈdiskaunt/|n. 折扣 v. 打折扣卖||
+literally|/ˈlitərəli/|adv. 照字义，逐字地||
+summon|/ˈsʌmən/|v. 召唤；鼓起（勇气）||
+marsh|/mɑːʃ/|n. 沼泽地，湿地||
+entertainment|/ˌentəˈteinmənt/|n. 招待，招待会||
+hindrance|/ˈhindrəns/|n. 障碍，妨碍||
+hose|/həuz/|n. 软管；袜类（包括连裤袜、长筒袜、短袜）||
+sofa|/ˈsəufə/|n. 长沙发，沙发||
+tensile|/ˈtensail/|adj. 张力的；能伸长的||
+warfare|/ˈwɒːfєə/|n. 战争，战争状态||
+predominant|/priˈdɒminənt/|adj. 占优势的；主要的||
+cling|/kliŋ/|v. 粘住；依附；坚持||
+viscous|/ˈviskəs/|adj. 粘滞的，粘性的||
+glue|/gluː/|v. 粘牢||
+cement|/siˈment/|v. 粘结||
+grasshopper|/ˈgræshɒpə/|n. 蚱蜢，蝗虫，蚂蚱||
+wink|/wiŋk/|v. 眨眼；使眼色||
+further|/ˈfəːðə/|v. 增进||
+multiplication|/ˌmʌltipliˈkeiʃən/|n. 乘法；增加||
+shipbuilding|/ˈʃipbildiŋ/|n. 造船（业），造船学||
+mint|/mint/|n. 造币厂；巨额钱财||
+hollow|/ˈhɒləu/|v. 凿空，挖空||
+hymn|/him/|n. 赞美诗，圣歌；赞歌||
+glorify|/ˈglɒːrifai/|v. 赞美；颂扬（上帝）||
+fore|/fɒː/|adv. 在（或向）船头；在（或向）飞行器头部||
+therein|/ˌðєərˈin/|adv. 在那里||
+overseas|/ˈəuvəˈsiːz/|adv. 在海外，（向）国外||
+outside|/ˈautˈsaid/|prep. 在…外，向…外||
+alongside|/əˈlɒŋˈsaid/|prep. 在…旁边||
+roam|/rəum/|v. 在…漫步，漫游||
+over|/ˈəuvə/|prep. 在（做）…时||
+disastrous|/diˈzɑːstrəs/|adj. 灾难性的；悲惨的||
+operation|/ˌɒpəˈreiʃən/|n. 运算||
+freight|/ˈfreit/|n. 货运；运费||
+locomotive|/ˌləukəˈməutiv/|adj. 运动的；机动||
+lunar|/ˈluːnə/|adj. 月亮的||
+dome|/dəum/|n. 圆屋顶，拱顶||
+cylinder|/ˈsilində/|n. 圆筒；柱（面）；汽缸||
+satisfactorily|/ˌsætisˈfæktərili/|adv. 圆满地||
+nucleus|/ˈnjuːkliəs/|n. 原子核，细胞核||
+prototype|/ˈprəutətaip/|n. 原型；典型，范例||
+vowel|/ˈvauəl/|n. 元音；元音字母||
+marshal|/ˈmɑːʃəl/|n. 元帅；陆军元帅||
+subscription|/səbˈskripʃən/|n. 订阅（费）；用户费（的缴纳）||
+prophet|/ˈprɒfit/|n. 预言家，先知||
+prophecy|/ˈprɒfəsi/|n. 预言；预言能力||
+prediction|/priˈdikʃən/|n. 预言，预告；预报||
+preset|/priːˈset/|v. 预先装置||
+beforehand|/biˈfɒːhænd/|adv. 预先；提前地||
+foresee|/fɒːˈsiː/|v. 预见，预知，看穿||
+prevention|/priˈvenʃən/|n. 预防，阻止，妨碍||
+tulip|/ˈtjuːlip/|n. 郁金香||
+intonation|/ˌintəuˈneiʃən/|n. 语调，声调；发声||
+cosmic|/ˈkɒzmik/|adj. 宇宙的；广大无边的，极大的||
+cosmos|/ˈkɔzmɔs/|n. 宇宙||
+excuse|/ikˈskjuːz/|v. 为…辩解；使免除||
+senseless|/ˈsenslis/|adj. 愚蠢的，无意义的||
+amusement|/əˈmjuːzmənt/|n. 乐趣；娱乐，消遣||
+torpedo|/tɒːˈpiːdəu/|n. 鱼雷，水雷||
+roundabout|/ˈraundə.baut/|adj. 转弯抹角的；迂回的||
+guilt|/gilt/|n. 内疚；有罪，犯罪||
+shadowy|/ˈʃædəui/|adj. 有影的；幽暗的||
+finite|/ˈfainait/|adj. 有限的；有尽的||
+magnet|/ˈmægnit/|n. 有吸引力的人（或物）||
+advantageous|/ˌædvənˈteidʒəs/|adj. 有利的，有助的||
+courteous|/ˈkəːtjəs/|adj. 有礼貌的，谦恭的||
+bead|/biːd/|n. 有孔小珠；水珠；露珠||
+commonsense|/ˌkɔmənˈsens/|adj. 有常识的||
+liable|/ˈlaiəbl/|adj. 有（法律）责任的||
+yacht|/jɒt/|n. 游艇，快艇||
+uranium|/juˈreiniəm/|n. 铀||
+tanker|/ˈtæŋkə/|n. 油船；空中加油飞机||
+postal|/ˈpəustl/|adj. 邮政的，邮局的||
+superiority|/sjuː.piəriˈɒriti/|n. 优越（性），优势||
+elbow|/ˈelbəu/|v. 用肘挤，挤进||
+paper|/ˈpeipə/|v. 贴壁纸||
+cutter|/ˈkʌtə/|n. 用于切割的器械||
+net|/net/|v. 用网捕；用网覆盖||
+head|/hed/|v. 用头顶（球）；朝...行进||
+tug|/tʌg/|v. 用力拖 n. 猛拉，拖||
+hook|/huk/|v. （使）钩住，挂住||
+sniff|/snif/|v. 用鼻子吸，嗅||
+courageous|/kəˈreidʒəs/|adj. 勇敢的，无畏的||
+emigrate|/ˈemigreit/|v. 永久移居国外||
+everlasting|/ˌevəˈlæstiŋ/|adj. 永久的；持久的||
+eternal|/iˈtəːnl/|adj. 永久的；不朽的||
+stiffness|/ˈstifnis/|n. 硬度||
+salute|/səˈluːt/|v. （向…）行军礼，（向…）致敬||
+press|/pres/|n. 出版社；印刷所；印刷机||
+printer|/ˈprintə/|n. 印刷工；印花工||
+harbour|/ˈhɑːbə/|v. 怀着（不好的想法、恐惧或希望）；包含，藏有；窝藏||
+diet|/ˈdaiət/|n. 日常饮食，日常食物||
+tempt|/tempt/|v. 引诱，诱惑，劝诱||
+ignite|/igˈnait/|v. 引燃，着火||
+derivation|/ˌderiˈveiʃən/|n. 引出；起源；衍生||
+banker|/ˈbæŋkə/|n. 银行家||
+obscure|/əbˈskjuə/|adj. 无名的；鲜为人知的||
+inasmuch|/ˌinəzˈmʌtʃ/|adv. 因为，由于||
+through|/θruː/|prep. 因为，由于||
+consciousness|/ˈkɒnʃəsnis/|n. 意识；知觉||
+observation|/ˌɒbzəːˈveiʃən/|n. 意见，短评，按语||
+cross|/krɒs/|adj. 恼怒的||
+restrain|/riˈstrein/|v. 制止；抑制||
+singular|/ˈsiŋgjulə/|adj. 异常的，奇异的||
+house|/haus/|n. 议院，会议厅||
+obligation|/ˌɒbliˈgeiʃən/|n. 义务，职责，责任||
+formerly|/ˈfɒːməli/|adv. 以前，从前||
+veil|/veil/|v. 以面纱遮掩；遮盖||
+forsake|/fəˈseik/|v. 遗弃，抛弃；摒绝，摒弃||
+transmission|/trænsˈmiʃən/|n. 传播，传染||
+displacement|/disˈpleismənt/|n. 移置；免职；置换||
+colonist|/ˈkɒlənist/|n. 移民；殖民地居民||
+instrumental|/ˌinstruˈmentəl/|adj. 器乐的；有帮助的||
+wardrobe|/ˈwɒːdrəub/|n. 衣柜，衣橱，藏衣室||
+garment|/ˈgɑːmənt/|n. 衣服；服装，衣着||
+Islam|/ˈizlɑːm/|n. 伊斯兰教，回教||
+evenly|/ˈiːvənli/|adv. 一致地；平静地||
+stitch|/stitʃ/|n. 一针，缝线 v. 缝||
+troop|/truːp/|n. 一群，一队，大量||
+concert|/ˈkɒnsət/|n. 一齐，一致，协作||
+chop|/tʃɒp/|n. 一块排骨，肉块||
+baby|/ˈbeibi/|n. 一家中年龄最小的人||
+episode|/ˈepisəud/|n. （人生的）一段经历；（小说的）片段，插曲||
+generalization|/ˌdʒenərəlaiˈzeiʃən/|n. 一般化；概括，综合||
+burglar|/ˈbəːglə/|n. 夜盗，窃贼||
+amateur|/ˈæmətə/|adj. 业余的 n. 业余爱好者||
+metallurgy|/ˈmetələːdʒi/|n. 冶金学，冶金术||
+Jesus|/ˈdʒiːzəs/|n. 耶稣||
+fort|/fɒːt/|n. 要塞，堡垒||
+postulate|/ˈpɒstjuleit/|v. 假定，假设||
+prescription|/priˈskripʃən/|n. 药方，处方；处方药||
+cradle|/ˈkreidl/|n. 摇篮；发源地||
+waver|/ˈweivə/|v. 犹豫不决；摇摆||
+wag|/wæg/|v. （狗） 摇摆 （尾巴）；摇晃 （手指）||
+oxide|/ˈɒksaid/|n. 氧化物||
+oxidize|/ˈɒksidaiz/|v. 氧化，使生锈||
+balcony|/ˈbælkəni/|n. 阳台；楼厅，楼座||
+anode|/ˈænəud/|n. 阳极，正极，板极||
+proverb|/ˈprɒvəːb/|n. 谚语，格言，箴言||
+banquet|/ˈbæŋkwit/|n. 宴会，盛会，酒席||
+scope|/skəup/|n. （学科、活动、书籍等的）范围；（发挥能力的）机会，施展余地；眼界||
+cloak|/kləuk/|v. 掩盖，掩饰；覆盖，笼罩||
+sharply|/ˈʃɑːpli/|adv. 严厉地，苛刻地||
+retard|/riˈtɑːd/|v. 阻碍；减缓；放慢||
+pickle|/ˈpikl/|n. 腌制食品，泡菜||
+dentist|/ˈdentist/|n. 牙科医生||
+opium|/ˈəupjəm/|n. 鸦片；麻醉剂||
+squeeze|/skwiːz/|v. 压榨；榨取||
+compression|/kəmˈpreʃən/|n. 压缩，压紧，浓缩||
+squash|/skwɒʃ/|v. 压碎 n. 果汁饮料||
+velocity|/viˈlɒsəti/|n. 迅速，快速||
+patrol|/pəˈtrəul/|n. 巡逻，巡查||
+cruise|/kruːz/|v. 巡航，巡航于…||
+quest|/kwest/|v. 寻找，追求||
+cigar|/siˈgɑː/|n. 雪茄烟，叶卷烟||
+scholarship|/ˈskɒləʃip/|n. 奖学金；学问，学识||
+radiant|/ˈreidiənt/|adj. 容光焕发的；灿烂的||
+gorgeous|/ˈgɒːdʒəs/|adj. 极其漂亮的，极其吸引人的；绚丽的，华丽的||
+option|/ˈɒpʃən/|n. 选择，取舍||
+cock|/kɒk/|n. 公鸡||
+melody|/ˈmelədi/|n. 旋律，曲调；歌曲||
+overhang|/ˌəuvəˈhæŋ/|v. 悬于…之上，悬垂||
+propaganda|/ˌprɒpəˈgændə/|n. 宣传||
+declaration|/ˌdekləˈreiʃən/|n. 宣布，宣言||
+narration|/nəˈreiʃən/|n. 叙述；故事；叙述法||
+sequence|/ˈsiːkwəns/|n. 序列，顺序||
+warrant|/ˈwɒːrənt/|n. （法院授权警方采取行动的）令状；许可证||
+requisite|/ˈrekwizit/|adj. 需要的，必要的 n. 必需品||
+embroidery|/imˈbrɒidəri/|n. 绣花，刺绣；绣制品||
+nun|/nʌn/|n. 修女，尼姑||
+eloquence|/ˈeləkwəns/|n. 雄辩；口才，修辞||
+wind|/wind/|n. 风||
+directory|/diˈrektəri/|n. 姓名地址录||
+pacific|/pəˈsifik/|adj. 性情温和的||
+survival|/səˈvaivəl/|n. 幸存；残存；幸存者||
+flush|/flʌʃ/|n. 脸红；一阵强烈情感；（流露出的）一阵激情||
+formal|/ˈfɒːməl/|adj. 正规的；庄重的||
+constituent|/kənˈstitjuənt/|adj. 构成的 n. 选民||
+scarlet|/ˈskɑːlit/|n. 猩红色 adj. 猩红的||
+religion|/riˈlidʒən/|n. 宗教||
+novelty|/ˈnɒvəlti/|n. 新颖；新奇的事物||
+regenerative|/riˈdʒenəreitiv/|adj. 回授的；再生的||
+bridegroom|/ˈbraidgrum/|n. 新郎||
+zinc|/ziŋk/|n. 锌 v. 在…上镀锌||
+appreciation|/ə.priːʃiˈeiʃən/|n. 欣赏；感激||
+psychology|/saiˈkɒlədʒi/|n. 心理学；心理||
+crab|/kræb/|n. 蟹；蟹肉 v. 捕蟹||
+subscript|/ˈsʌbskript/|adj. 写在下方的 n. 下标||
+sideways|/ˈsaidweiz/|adv. 斜向一边地||
+jean|/dʒiːn/|n. 斜纹布；牛仔裤||
+gradient|/ˈgreidiənt/|n. 斜坡||
+vicious|/ˈviʃəs/|adj. 邪恶的；恶性的||
+evil|/ˈiːvl/|n. 邪恶，罪恶；祸害||
+team|/tiːm/|v. 协作，合作||
+coefficient|/kəuiˈfiʃənt/|n. 协同因素；系数，率||
+wedge|/wedʒ/|n. 楔 v. 楔入；挤入||
+calibration|/ˌkæliˈbreiʃən/|n. 校准；标定，刻度||
+paragraph|/ˈpærəgrɑːf/|n. （文章的）段，段落||
+suitcase|/ˈsjuːtkeis/|n. 手提箱，衣箱||
+decimal|/ˈdesiməl/|adj. 小数的，十进制的||
+footpath|/ˈfutpæθ/|n. 小路，人行道||
+puppy|/ˈpʌpi/|n. 小狗；幼小的动物||
+closet|/ˈklɒzit/|n. 小房间；壁碗橱||
+pamphlet|/ˈpæmflit/|n. 小册子||
+disappearance|/ˌdisəˈpiərəns/|n. 消失，消散；失踪||
+recreation|/ˌrekriˈeiʃən/|n. 消遣，娱乐活动||
+consumer|/kənˈsjuːmə/|n. 消费者，用户||
+depression|/diˈpreʃən/|n. 消沉；不景气萧条期||
+token|/ˈtəukən/|n. 辅币；象征||
+ivory|/ˈaivəri/|n. 象牙（质）；乳白色||
+forward|/ˈfɒːwəd/|adv. 向前；向将来 v. 转递||
+southwards|/ˈsajθwədz/|adv. 向南方||
+orientation|/ˌɒːrienˈteiʃən/|n. 定位；方向||
+hail|/heil/|v. 向…欢呼，招呼||
+yearn|/jəːn/|v. 渴望，向往||
+spice|/spais/|n. 香料，调味品||
+pilgrim|/ˈpilgrim/|n. 香客，朝圣者||
+fragrant|/ˈfreigrənt/|adj. 香的，芬芳的||
+incense|/ˈinseins/|n. 香，熏香；香气||
+uniformly|/ˈjuːnifɔːmli/|adv. 相同地；一贯||
+resemblance|/riˈzembləns/|n. 相似，相似性||
+reciprocal|/riˈsiprəkl/|adj. 相互的；互利的||
+inversely||adv. 相反地||
+devotion|/diˈvəuʃən/|n. 献身，热诚，专心||
+linear|/ˈliniə/|adj. 线的；长度的||
+realistic|/riəˈlistik/|adj. 现实的；现实主义的||
+striking|/ˈstraikiŋ/|adj. 显著的，惊人的||
+microscopic|/maikrəˈskɔpik/|adj. 显微镜的；微观的，极小的||
+distinctly|/disˈtiŋktli/|adv. 显然，清楚地||
+bacon|/ˈbeikən/|n. 咸猪肉，熏猪肉||
+gossip|/ˈgɒsip/|n. 闲谈；碎嘴子；漫笔||
+ramble|/ˈræmbl/|v. 闲逛，漫步；漫谈，闲聊||
+precede|/ˌpriːˈsiːd/|v. 先于…，领先||
+priority|/praiˈɒriti/|n. 先，前；优先，重点||
+shower|/ˈʃauə/|v. 下阵雨，使湿透||
+taper|/ˈteipə/|n. 细小的蜡烛；微光||
+petty|/ˈpeti/|adj. 细小的；器量小的||
+nice|/nais/|adj. 细微的，微妙的||
+filament|/ˈfiləmənt/|n. 细丝；长丝；灯丝||
+bacterium|/bækˈtiəriəm/|n. 细菌||
+germ|/dʒəːm/|n. 细菌，病原菌；幼芽||
+systematically|/ˌsistiˈmætikli/|adv. 系统地，有规则地||
+spectrum|/ˈspektrəm/|n. 系列，范围；波谱||
+lace|/leis/|v. 系带，用带子束紧||
+tape|/teip/|v. 系，捆||
+drama|/ˈdrɑːmə/|n. 戏剧性事件；戏剧性||
+theatre||n. 剧场，戏院||
+comedy|/ˈkɒmidi/|n. 喜剧；喜剧场面||
+usage|/ˈjuːsidʒ/|n. 习惯用法||
+quench|/kwentʃ/|v. 熄灭，扑灭；压制||
+intake|/ˈinteik/|n. 吸入；输入能量||
+physically|/ˈfizikli/|adv. 身体上；体格上||
+substantial|/səbˈstænʃəl/|adj. 大而坚固的||
+body|/ˈbɒdi/|n. 物体||
+luncheon|/ˈlʌntʃən/|n. 午宴，午餐，便宴||
+ignorance|/ˈignərəns/|n. 无知，无学，愚昧||
+insignificant|/ˌinsigˈnifikənt/|adj. 无意义的；低微的||
+doubtless|/ˈdautlis/|adv. 无疑地；很可能||
+indefinite|/inˈdefinit/|adj. 无限期的||
+infinitely|/ˈinfinitli/|adv. 无限地，无边地||
+unlimited|/ˌʌnˈlimitid/|adj. 无限的；不定的||
+infinite|/ˈinfinit/|n. 无限；无穷（大）||
+fearless|/ˈfiəlis/|adj. 无畏的，大胆的||
+innumerable|/iˈnjuːmərəbl/|adj. 无数的，数不清的||
+inorganic|/ˌinɒːˈgænik/|adj. 无生物的；无机的||
+ruthless|/ˈruːθlis/|adj. 无情的，冷酷的||
+incapable|/inˈkeipəbl/|adj. 无能力的；无资格的||
+unique|/juːˈniːk/|adj. 无可匹敌的；极好的||
+faultless|/ˈfɒːltlis/|adj. 无过失的；无缺点的||
+foreign|/ˈfɒːrin/|adj. 外国的，国外的||
+nought|/nɒːt/|n. 无，零||
+filth|/filθ/|n. 污秽，污物；淫猥；淫猥||
+snail|/sneil/|n. 蜗牛；行动缓慢的人||
+hum|/hʌm/|n. 嗡嗡声 v. 哼曲子||
+question|/ˈkwestʃən/|v. 问，询问，讯问||
+illiterate|/iˈlitərət/|adj. 文盲的 n. 文盲||
+stationery|/ˈsteiʃənəri/|n. 信笺，信纸；文具||
+plague|/pleig/|n. 瘟疫；鼠疫（尤指腺鼠疫）||
+softness|/ˈsɒftnis/|n. 温和，柔和；软弱||
+graze|/greiz/|v. 喂草；放牧（牲畜）||
+locality|/ləuˈkæliti/|n. 位置，地点，发生地||
+situated|/ˈsitjueitid/|adj. 位于…的||
+bachelor|/ˈbætʃələ/|n. 未婚男子；学士||
+unpaid|/ˌʌnˈpeid/|adj. 未付的；无偿的||
+stern|/stəːn/|n. 艉，船尾；臀部||
+commission|/kəˈmiʃən/|n. 委托，委任；委托状||
+latitude|/ˈlætitjuːd/|n. 纬度；黄纬||
+Venus|/ˈviːnəs/|n. 维纳斯；美人||
+idealism|/aiˈdiəlizm/|n. 唯心主义；理想主义||
+mast|/mɑːst/|n. 桅杆||
+enclosure|/inˈkləuʒə/|n. 围场，围栏；围绕||
+violate|/ˈvaiəleit/|v. 违犯，违背；侵犯||
+towards|/təˈwɔːdz/|prep. 用于，有助于||
+plead|/pliːd/|v. 为…辩护，抗辩||
+catalogue|/ˈkætəlɒg/|v. 为…编目录||
+microprocessor|/ˌmaikrəuˈprəusesə/|n. 微信息处理机||
+atom|/ˈætəm/|n. 原子||
+calculus|/ˈkælkjuləs/|n. 微积分；结石||
+gleam|/gliːm/|n. 微光 v. 发微光||
+negligible|/ˈneglidʒəbl/|adj. 微不足道的||
+microwave|/ˈmaikrəuweiv/|n. 微波||
+awful|/ˈɒːful/|adj. 威严的；令人崇敬的||
+majesty|/ˈmædʒəsti/|n. 雄伟，威严，庄严；陛下||
+crisis|/ˈkraisis/|n. 危机；转折点||
+peril|/ˈperil/|n. 危机；危险的事物||
+fro|/frəu/|adv. 往，去，回，向后||
+mesh|/meʃ/|n. 网眼，筛孔，网络||
+network|/ˈnetwəːk/|n. 网络；广播网||
+web|/web/|n. 网，网状物||
+stubborn|/ˈstʌbən/|adj. 顽固的；顽强的||
+trifle|/ˈtraifl/|v. 玩忽；闲混；嬉耍||
+completion|/kəmˈpliːʃən/|n. 完成，结束，完满||
+crooked|/ˈkrukid/|adj. 弯的，歪的；畸形的||
+hull|/hʌl/|n. 外壳，豆荚；薄膜||
+diplomatic|/ˌdipləˈmætik/|adj. 外交的；有策略的||
+strange|/streindʒ/|adj. 陌生的，不熟悉的||
+tile|/tail/|n. 瓷砖；贴砖；瓦片||
+watt|/wɒt/|n. 瓦（特）||
+elliptical|/iˈliptikəl/|adj. 椭圆的；省略的||
+haul|/hɒːl/|v. 拖曳；拖运||
+hip|/hip/|n. 臀部，髋||
+devour|/diˈvauə/|v. 吞食；吞灭，毁灭||
+retirement|/riˈtaiəmənt/|n. 退休，引退；退隐||
+drawback|/ˈdrɒːbæk/|n. 妨碍；弊端||
+inference|/ˈinfərəns/|n. 推论；推断的结果||
+rational|/ˈræʃənl/|adj. 合理的；适度的||
+propulsion|/prəˈpʌlʃən/|n. 推进，推进力||
+propel|/prəuˈpel/|v. 推进，推动||
+recommendation|/ˌrekəmenˈdeiʃən/|n. 推荐，介绍；建议||
+overthrow|/ˌəuvəˈθrəu/|v. 推翻 n. 推翻，瓦解||
+impulse|/ˈimpʌls/|n. 冲动；推动||
+presumably|/priˈzuːməbli/|adv. 推测起来，大概||
+gather|/ˈgæðə/|v. 推测，推断||
+shove|/ʃʌv/|v. 推，（使劲）推||
+solidarity|/ˌsɒliˈdæriti/|n. 团结；休戚相关||
+regiment|/ˈredʒimənt/|n. 团，军团；一大群||
+bandit|/ˈbændit/|n. 土匪，盗匪，歹徒||
+lever|/ˈlevə/|n. 途径，工具，手段||
+overtake|/ˌəuvəˈteik/|v. 突然发生；压倒||
+nose|/nəuz/|n. 突出部分（如船头等）||
+bald|/bɒːld/|adj. 秃头的；无毛的||
+projector|/prəˈdʒektə/|n. 投影仪；探照灯||
+dizzy|/ˈdizi/|adj. 头晕眼花的，眩晕的||
+steal|/stiːl/|v. 偷偷地做，窃取||
+misery|/ˈmizəri/|n. 痛苦，悲惨，不幸||
+torment|/ˈtɒːment/|n. 痛苦 v. 折磨||
+thrash|/θræʃ/|v. 痛打，鞭打，打||
+dominant|/ˈdɒminənt/|adj. 统治的 n. 主因||
+statistics|/stəˈtistiks/|n. 统计，统计数字||
+even|/ˈiːvən/|adj. 平稳的，均匀的||
+likeness|/ˈlaiknis/|n. 同样；类似，相似||
+homogeneous|/ˌhəuməˈdʒiːniəs/|adj. 同类的||
+whilst|/wailst/|conj. 同时；然而||
+notify|/ˈnəutifai/|v. 通知，告知；报告||
+correspondence|/ˌkɒriˈspɒndəns/|n. 通信；相关；相似||
+popularity|/ˌpɒpjuˈlæriti/|n. 通俗性；普及，流行||
+entry|/ˈentri/|n. 入口，通道；条目||
+customary|/ˈkʌstəməri/|adj. 通常的；照惯例的||
+ordinarily|/ˈɒːdinərili/|adv. 通常，大概||
+hydrocarbon|/ˌhaidrəuˈkɑːbən/|n. 烃，碳氢化合物||
+resignation|/ˌrezigˈneiʃən/|n. 听从，屈从，顺从||
+blacksmith|/ˈblæksmiθ/|n. 铁匠，锻工||
+ferrous|/ˈferəs/|adj. 铁的；亚铁的||
+adjoin|/əˈdʒɒin/|v. 贴近，毗连；靠近||
+hop|/hɒp/|v. （人）单足跳||
+overlook|/ˌəuvəˈluk/|v. 眺望；看漏；宽容||
+regulate|/ˈregjuleit/|v. 调整，调节，校准||
+modulate|/ˈmɒdjuleit/|v. 调整，调节（声音）||
+settlement|/ˈsetlmənt/|n. 调停；（尤指拓荒者居住的）定居点，村落||
+mischief|/ˈmistʃif/|n. 调皮，捣蛋，胡闹||
+questionnaire|/kwestʃəˈnєə/|n. 调查表，征求意见表||
+sweetness|/ˈswiːtnis/|n. 甜蜜，芬芳；愉悦，美好||
+dessert|/diˈzəːt/|n. 甜点心||
+Catholic|/ˈkæθəlik/|adj. 天主教的 n. 天主教徒||
+theme|/θiːm/|n. 题目；主题；主旋律；（句子的）主位；词干||
+finance|/faiˈnæns/|v. 提供资金||
+nourish|/ˈnəːriʃ/|v. 提供养分，养育||
+enhance|/inˈhæns/|v. 提高，增加；改进||
+purify|/ˈpjuərifai/|v. 提纯，精炼（金属）||
+raise|/reiz/|v. 提出，发起，发出||
+introduce|/ˌintrəˈdjuːs/|v. 提出（议案等）||
+peculiarity|/pi.kjuːliˈæriti/|n. 特性，独特性；怪癖||
+individual|/ˌindiˈvidʒuəl/|adj. 特殊的||
+earthenware|/ˈəːθənweə/|n. 陶器||
+outlaw|/ˈautlɒː/|n. 逃犯，歹徒||
+wade|/weid/|v. 趟（河），跋涉||
+probe|/prəub/|n. 探针 v. 用探针探查||
+charcoal|/ˈtʃɑːkəul/|n. 炭，木炭；生物炭||
+plain|/plein/|adj. 坦白的；普通的||
+negotiate|/niˈgəuʃieit/|v. 谈判，交涉，议定||
+greed|/griːd/|n. 贪心，贪婪||
+moss|/mɒs/|n. 苔藓，地衣||
+pedal|/ˈpedl/|n. （自行车的）踏脚，踏板，脚蹬；（汽车或机器的）踏板||
+thereof|/ˌðєərˈɒv/|adv. 它的，其；由此||
+trivial|/ˈtiviəl/|adj. 琐碎的；平常的||
+detail|/ˈdiːteil/|n. 琐碎，小事||
+concern|/kənˈsəːn/|n. 所关切的事；商行||
+what|/hwɒt/|adj. 所…的||
+hurt|/həːt/|n. （对感情造成的）伤害，创伤||
+deform|/diˈfɒːm/|v. 损坏…的形状||
+deformation|/ˌdiːfɒːˈmeiʃən/|n. 损坏；变形；畸形||
+fringe|/frindʒ/|n. 穗，毛边；边缘||
+scrap|/skræp/|n. 碎片；废料 v. 废弃||
+random|/ˈrændəm/|n. 随机 adj. 随机的||
+garlic|/ˈgɑːlik/|n. 蒜，大蒜||
+plastic|/ˈplæstik/|adj. 塑料的；塑性的||
+shorthand|/ˈʃɒːthænd/|n. 速记，速记法||
+scout|/skaut/|v. 搜索，侦察||
+laundry|/ˈlɒːndri/|n. 送洗衣店去洗的东西||
+replace|/riˈpleis/|v. 把...放回原处||
+loosely|/ˈluːsli/|adv. 松松地，松散地||
+rear|/riə/|v. 饲养，培植；抚养||
+hiss|/his/|n. 嘶嘶声 v. 嘶嘶作声||
+rip|/rip/|v. 撕，扯破，划破||
+speculate|/ˈspekjuleit/|v. 猜测，推测；投机||
+confidence|/ˈkɒnfidəns/|n. 私房话，秘密，机密||
+velvet|/ˈvelvit/|adj. 丝绒制的；柔软光滑的||
+treasurer|/ˈtreʒərə/|n. 司库，财务主管||
+exposition|/ˌekspəˈziʃən/|n. 说明，解释；展览会，博览会||
+preach|/priːtʃ/|v. 说教，布道；鼓吹||
+observe|/əbˈzəːv/|v. 说，评述，评论||
+momentary|/ˈməuməntəri/|adj. 瞬息间的，片刻的||
+couch|/kautʃ/|n. 睡椅，长沙发椅||
+slumber|/ˈslʌmbə/|n. 睡眠；沉睡状态||
+buffalo|/ˈbʌfələu/|n. 水牛；水陆坦克||
+hydraulic|/haiˈdrɒːlik/|adj. 水力的；水力学的||
+watery|/ˈwɒːtəri/|adj. 充满水的；与水有关的；湿的；（食物、饮料等）味淡的||
+rinse|/rins/|v. 冲洗；嗽（口）||
+wrestle|/ˈresl/|n. 摔交；斗争，搏斗||
+numerical|/njuːˈmerikl/|adj. 数字的，数值的||
+harp|/hɑːp/|n. 竖琴；天琴座||
+terminology|/ˌtəːmiˈnɒlədʒi/|n. 术语学，术语||
+proficient|/prəˈfiʃənt/|adj. 熟练的，精通的||
+proficiency|/prəˈfiʃəns/|n. 熟练，精通||
+input|/ˈinput/|v. 输入 n. 输入||
+grant|/grænt/|n. 拨款||
+dependant|/diˈpendənt/|n. 受赡养者||
+miser|/ˈmaizə/|n. 守财奴，吝啬鬼||
+trolley|/ˈtrɒli/|n. 手推车；有轨电车||
+handbook|/ˈhændˌbuk/|n. 手册，便览，指南||
+oath|/əuθ/|n. 誓言，誓约，宣誓||
+vow|/vau/|n. 誓言，誓约，许愿||
+pledge|/pledʒ/|n. 誓言 v. 使发誓||
+indoor|/ˈindɒː/|adj. 室内的；室内进行的||
+wholesome|/ˈhəulsəm/|adj. 对健康有益的||
+moderately|/ˈmɒdərətli/|adv. 适度地，适中||
+fitting|/ˈfitiŋ/|adj. 适当的 n. 配件||
+fitness|/ˈfitnis/|n. 适当，恰当；健康||
+vision|/ˈviʒən/|n. 视力；眼力，想象力||
+occurrence|/əˈkʌrəns/|n. 发生的事||
+snob|/snɒb/|n. 势利小人||
+snobbish|/ˈsnɒbiʃ/|adj. 势利的，谄上欺下的||
+influence|/ˈinfluəns/|n. 势力，权势||
+automate|/ˈɔːtəmeit/|v. 使自动化||
+lengthen|/ˈleŋθən/|v. 使延长，变长||
+shame|/ʃeim/|v. 使羞愧；玷辱||
+freshen|/ˈfreʃn/|v. 使显得新鲜||
+distinguish|/disˈtiŋgwiʃ/|v. 使显出特色，使杰出||
+evaporate|/iˈvæpəreit/|v. 使脱水，发散蒸气||
+moor|/muə/|v. 使停泊；使固定||
+perfect|/ˈpəːfikt/|v. 使熟练，使改善||
+lubricate|/ˈluːbrikeit/|v. 使润滑，加润滑油||
+soften|/ˈsɒftn/|v. 使软化，变温和||
+tiresome|/ˈtaiəsəm/|adj. 使人厌倦的，讨厌的||
+sorrowful|/ˈsɒrəuful/|adj. 使人伤心的；悲伤的||
+blaze|/bleiz/|v. 使燃烧，燃烧||
+subdue|/səbˈdjuː/|v. 使屈服，征服||
+bend|/bend/|v. 使屈从，屈从||
+suit|/sjuːt. suːt/|v. 使配合，彼此协调||
+paralyse|/ˈpærəlais/|v. 使麻痹，使瘫痪||
+deafen|/ˈdefən/|v. 使聋||
+subject|/ˈsʌbdʒekt/|v. 使隶属||
+terrify|/ˈterifai/|v. 使恐怖，使惊吓||
+insulate|/ˈinsjuleit/|v. 使绝缘，使绝热||
+integrate|/ˈintigreit/|v. 使结合，使并入||
+alternate|/ˈɒːltənət/|v. 使交替 adj. 交替的||
+degrade|/diˈgreid/|v. 使降低；使堕落||
+minimize|/ˈminimaiz/|v. 使减到最小||
+mingle|/ˈmiŋgl/|vt. 使混合，混合起来||
+interconnect|/ˌintəkəˈnekt/|v. 使互相联系||
+embarrass|/imˈbærəs/|v. 使…陷入困境||
+decay|/diˈkei/|v. 使腐朽，使腐烂||
+mature|/məˈtjuə/|v. 使成熟，成熟||
+ice|/ais/|v. 使成冰，结冰||
+overload|/ˌəuvəˈləud/|v. 使超载||
+tangle|/ˈtæŋgl/|v. 使缠结，使纠缠||
+sweeten|/ˈswiːtn/|v. 使变甜，变甜||
+thicken|/ˈθikən/|v. 使变厚（或粗、密）||
+establish|/iˈstæbliʃ/|v. 使…被接受||
+develop|/diˈveləp/|v. 使（底片）显影||
+jog|/dʒɒg/|v. 慢跑（尤作为锻炼）||
+vector|/ˈvektə/|n. 矢量；飞机航线||
+nourishment|/ˈnəːriʃmənt/|n. 食物；营养（情况）||
+pantry|/ˈpæntri/|n. 食品柜，餐具室||
+experimentally|/ik.speriˈmentli/|adv. 实验上，实验性地||
+experimentation|/eksˌperimenˈteiʃən/|n. 实验；试验||
+execution|/ˌeksiˈkjuːʃən/|n. 实行，执行；处死刑||
+quartz|/kwɒːts/|n. 石英||
+graphite|/ˈgræfait/|n. 石墨，石墨电极||
+whitewash|/ˈhwaitwɒʃ/|n. 石灰水 v. 粉饰||
+limestone|/ˈlaimstəun/|n. 石灰石||
+humidity|/hjuːˈmiditi/|n. 湿气；湿度||
+handout|/ˈhændaut/|n. 施舍物，救济品||
+verse|/vəːs/|n. 诗，韵文；诗节||
+unemployment|/ˌʌnimˈplɒimənt/|n. 失业；失业人数||
+disgrace|/disˈgreis/|n. 失宠，耻辱，丢脸||
+residual|/ˈrezidjuːl/|adj. 剩余的；残余的||
+remainder|/riˈmeində/|n. 剩余（物）；余数||
+excel|/ikˈsel/|v. 胜过，杰出||
+stiff|/stif/|adj. 生硬的||
+ecology|/iːˈkɒlədʒi/|n. 生态学；个体生态学||
+hide|/haid/|n. 生皮，兽皮，皮革||
+producer|/prəˈdjuːsə/|n. 生产者；舞台监督||
+productive|/prəˈdʌktiv/|adj. 生产的；出产…的||
+hoist|/hɒist/|v. 升起，扯起来||
+kidney|/ˈkidni/|n. 肾，腰子||
+deliberately|/diˈlibərətli/|adv. 故意地；审慎地||
+censor|/ˈsensə/|v. 审查，检查||
+mystery|/ˈmistəri/|n. 神秘小说，侦探小说||
+shrine|/ʃrain/|n. 神殿，神龛，圣祠||
+divine|/diˈvain/|adj. 神的；敬神的||
+trench|/trentʃ/|n. 深沟；壕沟，战壕||
+photography|/fəˈtɒgrəfi/|n. 摄影术||
+editorial|/ˌediˈtɒːriəl/|n. 社论，期刊的社论||
+sociology|/ˌsəusiˈɒlədʒi/|n. 社会学||
+conceive|/kənˈsiːv/|v. 设想，以为；怀孕||
+reject|/riˈdʒekt/|v. 舍弃，抛弃；排斥||
+serpent|/ˈsəːpənt/|n. 蛇（尤指大蛇或毒蛇）||
+extravagant|/ikˈstrævgənt/|adj. 奢侈的；过度的||
+maid|/meid/|n. 少女；处女||
+maiden|/ˈmeidn/|n. 少女，未婚女子||
+scorch|/skɒːtʃ/|v. 烧焦；枯萎||
+Heaven|/ˈhevn/|n. 上帝，神||
+tradesman|/ˈtreidzmən/|n. 商人，店主；手艺人||
+trader|/ˈtreidə/|n. 商人||
+dealer|/ˈdiːlə/|n. 商人；毒品贩；发牌者||
+ware|/wєə/|n. 物品；商品，货物||
+merchandise|/ˈməːtʃəndaiz/|n. 商品，货物||
+blue|/bluː/|adj. 伤心的；下流的||
+goodness|/ˈgudnis/|n. 善良，善行，美德||
+underwear|/ˈʌndəwєə/|n. 衫衣，内衣，贴身衣||
+sift|/sift/|v. 筛，过滤||
+shark|/ʃɑːk/|n. 鲨鱼；诈骗钱财者||
+gravel|/ˈgrævəl/|n. 砂跞；砂砾层；结石||
+sardine|/sɑːˈdiːn/|n. 沙丁鱼||
+tone|/təun/|n. 色调，光度||
+scan|/skæn/|n. 扫描||
+uproar|/ˈʌprɒː/|n. 骚动，扰乱；喧嚣||
+prose|/prəuz/|n. 散文||
+emission|/iˈmiʃən/|n. 散发；传播；发出物||
+stroll|/strəul/|n. 散步，溜达，闲逛||
+triangular|/traiˈæŋgjulə/|adj. 三角的；三者间的||
+mute|/mjuːt/|n. 弱音器||
+choice|/tʃɒis/|n. 入选者 adj. 优等的||
+tolerant|/ˈtɒlərənt/|adj. 容忍的；有耐力的||
+routine|/ruːˈtiːn/|adj. 日常的 n. 常规||
+recognition|/ˌrekəgˈniʃən/|n. 认出，识别||
+identification|/ai.dentifiˈkeiʃən/|n. 身份证；认出，鉴定||
+merciful|/ˈməːsiful/|adj. 仁慈的，宽大的||
+hostage|/ˈhɒstidʒ/|n. 人质||
+pitch|/pitʃ/|n. 沥青||
+personnel|/ˌpəːsəˈnel/|n. 人事部门||
+humanity|/hjuːˈmæniti/|n. 人类；人性，人情||
+personality|/ˌpəːsəˈnæliti/|n. 人格，个性；名人||
+thermal|/ˈθəːml/|adj. 热的；温热的||
+tropic|/ˈtrɒpik/|n. 回归线；热带地区||
+combustion|/kəmˈbʌstʃən/|n. 燃烧||
+whisker|/ˈhwiskə/|n. 髯，连鬓胡子||
+flock|/flɒk/|v. 群集，聚集||
+conviction|/kənˈvikʃən/|n. 确信，信服，深信||
+positively||adv. 确定的，断然||
+quantify|/ˈkwɒntifai/|v. 确定…的数量||
+deficiency|/diˈfiʃənsi/|n. 缺乏；不足||
+induce|/inˈdjuːs/|v. 劝诱；引起||
+persuasion|/pəˈsweiʒən/|n. 劝说，说服||
+late|/leit/|adj. 去世不久的||
+extract|/ikˈstrækt/|v. 取出；提取 n. 摘录||
+crank|/kræŋk/|n. 曲柄 v. 用曲柄转动||
+dissipate|/ˈdisipeit/|v. 驱散；消散；浪费||
+spherical|/ˈsferikl/|adj. 球形的，球面的||
+global|/ˈgləubl/|adj. 全球的||
+Jupiter|/ˈdʒuːpitə/|n. 木星；丘庇特||
+plea|/pliː/|n. 请愿，请求，恳求||
+petition|/piˈtiʃən/|n. 请愿 v. 向…请愿||
+sight|/sait/|n. 景象；名胜，风景||
+mistress|/ˈmistris/|n. 情妇，情人||
+mosque|/mɒsk/|n. 清真寺||
+cleanliness|/ˈklenlinis/|n. 清洁||
+inclination|/ˌinkliˈneiʃən/|n. 倾斜，点头；斜坡||
+rap|/ræp/|n. 轻敲击声 v. 敲击||
+rash|/ræʃ/|adj. 轻率的；鲁莽的||
+bronze|/brɒnz/|n. 青铜色||
+admiration|/ˌædməˈreiʃən/|n. 钦佩；赞美，羡慕||
+agreeable|/əˈgriəbl/|adj. 惬意的；同意的||
+section|/ˈsekʃən/|n. 部分||
+segment|/ˈsegmənt/|n. 切片，部分；段，节||
+slit|/slit/|v. 切开 n. 狭长的切口||
+hardy|/ˈhɑːdi/|adj. 强壮的，耐劳的||
+compulsory|/kəmˈpʌlsəri/|adj. 强迫的，义务的||
+mighty|/ˈmaiti/|adj. 强大的；巨大的||
+thoughtless|/ˈθɒːtlis/|adj. 欠考虑的；自私的||
+denounce|/diˈnauns/|v. 谴责，声讨；告发||
+pious|/ˈpaiəs/|adj. 虔诚的；虔奉宗教的||
+predecessor|/ˌprediˈsesə/|n. 前辈，前任者||
+visa|/ˈviːzə/|n. 签证||
+modesty|/ˈmɒdisti/|n. 谦逊；端庄||
+gracious|/ˈgreiʃəs/|adj. 谦和的||
+kilowatt|/ˈkiləwɒt/|n. 千瓦（特）||
+pertinent|/ˈpəːtinənt/|adj. 恰当的；有关的||
+utensil|/juːˈtensl/|n. 器皿，用具||
+maple|/ˈmeipl/|n. 槭树，枫树||
+follower|/ˈfɒləuə/|n. 信徒，追随者||
+siren|/ˈsaiərin/|n. 汽笛，警报器||
+motorway|/ˈməutəwei/|n. 汽车道，快车路||
+hitherto|/ˌhiðəˈtuː/|adv. 迄今，到目前为止||
+pant|/pænt/|v. 气喘||
+jack|/dʒæk/|n. 起重器；传动装置||
+scratch|/skrætʃ/|n. （某人皮肤上的）划痕，划伤||
+count|/kaunt/|n. 起拆理由，罪状||
+message|/ˈmesidʒ/|n. 启示，要旨，教训||
+enlighten|/inˈlaitn/|v. 启发，开导；启蒙||
+implore|/imˈplɒː/|v. 乞求，恳求，哀求||
+knight|/nait/|n. 骑士，武士；爵士||
+marvel|/ˈmɑːvl/|n. 奇迹；惊奇 v. 惊奇||
+cheat|/tʃiːt/|n. 欺诈；骗取||
+periodical|/ˌpiəriˈɒdikl/|n. 期刊，杂志||
+currently|/ˈkʌrəntli/|adv. 当前||
+universally|/juːniˈv\\\\ːsəli/|adv. 普遍地，一般地||
+bushel|/ˈbuʃəl/|n. 蒲式耳（容量单位）||
+raisin|/ˈreizn/|n. 葡萄干||
+fracture|/ˈfræktʃə/|n. 破裂；裂痕 v. 破裂||
+bankrupt|/ˈbæŋkrʌpt/|adj. 破产的 v. 使破产||
+persecute|/ˈpəːsikjuːt/|v. 迫害，残害||
+incline|/inˈklain/|n. 坡度||
+flask|/flæsk/|n. 瓶||
+tack|/tæk/|n. 平头钉 v. 钉住||
+terrace|/ˈterəs/|n. 平台，阳台，露台||
+civilian|/siˈviljən/|n. 平民 adj. 平民的||
+tranquil|/ˈtræŋkwil/|adj. 平静的；稳定的||
+equation|/iˈkweiʃən/|n. 平衡；反应式||
+equilibrium|/ˌiːkwiˈlibriəm/|n. 平衡，均衡；均衡论||
+commonplace|/ˈkɒmənpleis/|adj. 平凡的 n. 平常话||
+frequency|/ˈfriːkwənsi/|n. 频繁，屡次；频率||
+barren|/ˈbærən/|adj. 贫瘠的；不孕的||
+bleach|/bliːtʃ/|v. 漂白，变白||
+flake|/fleik/|n. 片，薄片||
+deflection|/diˈflekʃən/|n. 偏斜，歪斜；偏差||
+cape|/keip/|n. 披肩，斗篷；海角||
+ingredient|/inˈgriːdiənt/|n. 配料，成分||
+shell|/ʃel/|n. 炮弹，猎枪子弹||
+foam|/fəum/|n. 泡沫塑料；泡沫||
+bypass|/ˈbaipɑːs/|n. 旁通管 v. 绕过||
+limp|/limp/|v. 蹒跚，跛行 n. 跛行||
+stagger|/ˈstægə/|v. 蹒跚，使摇晃||
+faction|/ˈfækʃən/|n. 派别，宗派，小集团||
+hover|/ˈhʌvə/|v. 徘徊；傍徨；翱翔；盘旋||
+drainage|/ˈdreinidʒ/|n. 排水；下水道||
+range|/ˈreindʒ/|v. 排列||
+clap|/klæp/|n. 拍手喝采声；霹雳声||
+reptile|/ˈreptail/|n. 爬行动物||
+overhear|/ˌəuvəˈhiə/|v. 偶然听到；偷听||
+ohm|/əum/|n. 欧姆||
+hostess|/ˈhəustis/|n. 女主人；旅馆女老板||
+feminine|/ˈfeminin/|adj. 女性的；女子气的||
+waitress|/ˈweitris/|n. 女侍者，女服务员||
+goddess|/ˈgɒdis/|n. 女神||
+coward|/ˈkauəd/|adj. 懦怯的，胆小的||
+radiator|/ˈreidieitə/|n. 暖气片；散热器||
+strive|/straiv/|v. 努力，奋斗，力求||
+mess|/mes/|v. 弄脏，弄乱，搞糟||
+distortion|/disˈtɒːʃən/|n. 歪曲；畸变||
+shorten|/ˈʃɒːtn/|v. 弄短，缩小，减少||
+Saturn|/ˈsætən/|n. 土星||
+milky|/ˈmilki/|adj. 牛奶的；乳白色的||
+wrench|/ˈrentʃ/|v. 拧，扭伤 n. 拧||
+wring|/riŋ/|v. 拧，挤，扭，榨||
+nickel|/ˈnikl/|n. 镍；镍币||
+junior|/ˈdʒuːnjə/|n. 年少者；晚辈||
+annually|/ˈænjuəli/|adv. 年年，每年||
+practicable|/ˈpræktikəbl/|adj. 能实行的；适用的||
+basin|/ˈbeisn/|n. 内海；盆地；流域||
+interior|/inˈtiəriə/|n. 内部 adj. 内部的||
+tickle|/ˈtikl/|v. 挠，胳肢；逗乐||
+incredible|/inˈkredəbl/|adj. 难以置信的，惊人的||
+difficult|/ˈdifikəlt/|adj. 难以满足的||
+refugee|/ˌrefjuˈdʒiː/|n. 难民，流亡者||
+pumpkin|/ˈpʌmpkin/|n. 南瓜||
+masculine|/ˈmæskjulin/|adj. 男性的||
+baron|/ˈbærən/|n. 男爵；贵族；巨商||
+endurance|/inˈdjuərəns/|n. 耐久力，持久力||
+sodium|/ˈsəudiəm/|n. 钠||
+intent|/inˈtent/|adj. 目不转睛的，热切的||
+end|/end/|n. 目标，目的||
+oyster|/ˈɒistə/|n. 牡蛎||
+magician|/məˈdʒiʃən/|n. 魔法师；变戏法的人||
+module|/ˈmɒdjuːl/|n. 模块；组件||
+feel|/fiːl/|v. 摸起来||
+destiny|/ˈdestini/|n. 命运，天数||
+doom|/duːm/|n. 厄运，毁灭 v. 注定||
+bid|/bid/|v. 报价；命令||
+destine|/ˈdestin/|v. 命定，注定；预定||
+explicit|/ikˈsplisit/|adj. 明晰的；直率的||
+decidedly|/diˈsaididli/|adv. 明确地，坚决地||
+formulation|/ˌfɒːmjuˈleiʃən/|n. 表述方式||
+brightness|/ˈbraitnis/|n. 明亮，辉煌，聪明||
+promptly|/ˈprɒmptli/|adv. 敏捷地，迅速地||
+sensitivity|/ˌsensəˈtiviti/|n. 敏感（性）；灵敏性||
+representation|/ˌreprizenˈteiʃən/|n. 描写；陈述；代表||
+nursery|/ˈnəːsəri/|n. 苗圃||
+deposition|/ˌdepəˈziʃən/|n. 免职，罢免||
+enchant|/inˈtʃænt/|v. 迷住；用魔法迷惑||
+superstition|/ˌsjuːpəˈstiʃən/|n. 迷信，迷信行为||
+perplex|/pəˈpleks/|v. 迷惑，困惑，难住||
+snap|/snæp/|v. 猛咬；突然折断||
+jerk|/dʒəːk/|v. 猛地一拉，急拉||
+ally|/ˈælai. əˈlai/|n. 盟国；同盟者，伙伴||
+charm|/tʃɑːm/|n. 魅力；妩媚 v. 迷人||
+fair|/fєə/|adj. 美丽的||
+offensive|/əˈfensiv/|adj. 冒犯的；进攻的||
+pore|/pɒː/|n. 毛孔，气孔，细孔||
+cartoon|/kɑːˈtuːn/|n. 动画片；漫画||
+vine|/vain/|n. 蔓，藤，藤本植物||
+expire|/ikˈspaiə/|v. 满期，到期；断气||
+bull|/bul/|n. 买空的证券投机商||
+wharf|/hwɒːf/|n. 码头，停泊所||
+circus|/ˈsəːkəs/|n. 马戏；马戏团||
+ass|/æs/|n. 傻瓜，蠢笨的人；驴||
+propeller|/prəˈpelə/|n. 螺旋桨，推进器||
+spiral|/ˈspairəl/|adj. 螺旋（形）的，盘旋的||
+nut|/nʌt/|n. 螺帽，螺母||
+Roman|/ˈrəumən/|n. 古罗马人；罗马人||
+thesis|/ˈθiːsis/|n. 论文；论题，论点||
+forum|/ˈfɒːrəm/|n. 论坛，讨论会||
+oval|/ˈəuvəl/|adj. 卵形的 n. 卵形||
+video|/ˈvidiəu/|adj. 录像的||
+reed|/riːd/|n. 芦笛，牧笛||
+leakage|/ˈliːkidʒ/|n. 漏，泄漏；漏出物||
+hug|/hʌg/|v. 搂 n. 紧紧拥抱||
+stairway|/ˈstєəwei/|n. 楼梯||
+bridle|/ˈbraidl/|n. 马笼头；马勒 v. 束缚；抑制||
+willow|/ˈwiləu/|n. 柳树，柳木||
+streamline|/ˈstriːmlain/|n. 流线；流线型||
+rascal|/ˈræskl/|n. 流氓，恶棍，无赖||
+prevalent|/ˈprevələnt/|adj. 流行的；盛行的||
+exile|/ˈeksail/|v. 流放 n. 被流放者||
+flux|/flʌks/|n. 流；涨潮；流量||
+gramophone|/ˈgræməfəun/|n. 留声机||
+otherwise|/ˈʌðəwaiz/|adv. 另外；在其他方面||
+province|/ˈprɒvins/|n. 领域，范围，职权||
+consul|/ˈkɒnsəl/|n. 领事||
+retail|/ˈriːteil/|n. 零售||
+inspiration|/ˌinspəˈreiʃən/|n. 灵感；妙想；鼓舞||
+grove|/grəuv/|n. 林子，小树林，园林||
+neighbouring|/ˈneibəriŋ/|adj. 邻近的，接壤的||
+vicinity|/viˈsiniti/|n. 邻近；附近地区||
+fission|/ˈfiʃən/|n. 裂开；分裂生殖||
+prey|/prei/|n. 猎物 v. 捕获||
+martyr|/ˈmɑːtə/|n. 烈士，殉难者||
+grin|/grin/|v. 咧着嘴笑||
+expect|/iksˈpekt/|v. 料想，认为||
+quantitative|/ˈkwɒntitətiv/|adj. 量的；定量的||
+allied|/əˈlaid/|adj. 联合的；联姻的||
+ripple|/ˈripl/|n. 涟漪，细浪，波纹||
+mitten|/ˈmitn/|n. 连指手套||
+attachment|/əˈtʃætʃmənt/|n. 爱慕；附件；连接物||
+junction|/ˈdʒʌŋkʃən/|n. 连接点，汇合处||
+chestnut|/ˈtʃesnʌt/|n. 栗子；栗树；栗色||
+solar|/ˈsəulə/|adj. 利用太阳光的||
+stereo|/ˈstiəriəu/|n. 立体声 adj. 立体声的||
+cubic|/ˈkjuːbik/|adj. 立方体的；立方的||
+historian|/hiˈstɒːriən/|n. 历史学家；编史家||
+historic|/hiˈstɒrik/|adj. 历史的；历史性的||
+mechanics|/miˈkæniks/|n. 力学，机械学||
+intellect|/ˈintəlekt/|n. 理智，智力，才智||
+ideally|/aiˈdiəli/|adv. 理想地；理论上||
+slang|/slæŋ/|n. 俚语；行话，黑话||
+courtesy|/ˈkəːtisi/|n. 礼貌，谦恭||
+twilight|/ˈtwailait/|n. 黄昏||
+ion|/ˈaiən/|n. 离子||
+excursion|/ikˈskəːʒən/|n. （尤指集体）远足，短途旅行||
+grim|/grim/|adj. 严厉的||
+prism|/ˈprizm/|n. 棱镜；棱柱（体）||
+troublesome|/ˈtrʌblsəm/|adj. 困难的||
+analogue|/ˈænəlɒg/|n. 类似物||
+similarity|/ˌsimiˈlæriti/|n. 类似，相似；类似点||
+flank|/flæŋk/|n. 肋，肋腹；侧面||
+wasteful|/ˈweistful/|adj. 浪费的||
+idleness|/ˈaidlnis/|n. 懒惰；赋闲无事||
+shabby|/ˈʃæbi/|adj. 破旧的；褴褛的||
+dust|/dʌst/|n. 灰尘||
+flight|/flait/|n. 溃退，逃跑||
+rapture|/ˈræptʃə/|n. 狂喜，欢天喜地||
+fury|/ˈfjuri/|n. 狂怒，暴怒；猛烈||
+satisfaction|/ˌsætisˈfækʃən/|n. 满足，愉快||
+snack|/snæk/|n. 快餐，小吃||
+rapidity|/rəˈpiditi/|n. 快，迅速；陡，险峻||
+parade|/pəˈreid/|v. 夸耀（才能等）||
+pants|/pænts/|n. 裤子；男用短衬裤||
+bitterness|/ˈbitənis/|n. 苦味，辛酸，苦难||
+wither|/ˈwiðə/|v. 枯萎；使衰弱||
+clasp|/klɑːsp/|v. 扣住，扣紧，钩住||
+fastener|/ˈfɑːsənə/|n. 扣件，钮扣，揿钮||
+stammer|/ˈstæmə/|v. 口吃地说 n. 口吃||
+terrorist|/ˈterərist/|n. 恐怖分子||
+peacock|/ˈpiːkɒk/|n. 孔雀||
+fantastic|/fænˈtæstik/|adj. 空想的；奇异的||
+pneumatic|/njuːˈmætik/|adj. 空气的；气动的||
+spatial|/ˈspeiʃəl/|adj. 空间的，占据空间的||
+void|/vɒid/|adj. 无效的；空的||
+gnaw|/nɒː/|v. 啃，咬断，啮||
+longing|/ˈlɒŋiŋ/|n. 渴望 adj. 显示渴望的||
+questionable|/ˈkwestʃənəbl/|adj. 可疑的，不可靠的||
+portable|/ˈpɒːtəbl/|adj. 可移动的||
+adjustable|/əˈdʒʌstəbl/|adj. 可调整的，可校准的||
+frightful|/ˈfraitful/|adj. 可怕的；讨厌的||
+dreadful|/ˈdredful/|adj. 可怕的；令人畏惧的||
+monstrous|/ˈmɒnstrəs/|adj. 极大的；可怕的||
+possibility|/ˌpɒsəˈbiliti/|n. 可能的事||
+likelihood|/ˈlaiklihud/|n. 可能（性）||
+respectable|/riˈspektəbl/|adj. 可敬的；人格高尚的||
+appreciable|/əˈpriːʃiəbl/|adj. 可察觉的||
+shameful|/ˈʃeimful/|adj. 可耻的；不道德的||
+particular|/pəˈtikjulə/|adj. 特称的；苛求的||
+whereby|/(h)weəˈbai/|adv. 靠什么；靠那个||
+exploration|/ˌekspləˈreiʃən/|n. 考察；勘探；探查||
+generosity|/ˌdʒenəˈrɒsiti/|n. 慷慨，宽宏大量||
+fell|/fel/|v. 砍倒（树等）；砍伐||
+carry|/ˈkæri/|v. 刊登||
+inaugurate|/iˈnɒːgjureit/|v. 使就职；开始||
+initiate|/iˈniʃieit/|v. 开始，创始；启蒙||
+reclaim|/riˈkleim/|v. 开垦，开拓；回收||
+start|/stɑːt/|v. 开动，着手；开设||
+unlock|/ˌʌnˈlɒk/|v. 开…的锁；开启||
+sheriff|/ˈʃerif/|n. 郡长||
+monarch|/ˈmɒnək/|n. 君主，最高统治者||
+sovereign|/ˈsɒvrin/|n. 君主 adj. 统治的||
+bugle|/bjuːgl/|n. 军号，喇叭||
+extinct|/ikˈstiŋkt/|adj. 绝种的||
+winding|/ˈwaindiŋ/|n. 蜿蜒曲折的路径 adj. 蜿蜒曲折的||
+curly|/ˈkəːli/|adj. 卷曲的；有卷毛的||
+reel|/riːl/|v. 卷，绕||
+mob|/mɒb/|v. 团团围住（名人等）||
+polymer|/ˈpɒlimə/|n. 聚合物，多聚物||
+hurricane|/ˈhəːrikən/|n. 飓风，十二级风||
+sting|/stiŋ/|n. 剧痛；刺痛 v. 刺||
+repel|/riˈpel/|v. 使厌恶；拒绝||
+gigantic|/dʒaiˈgæntik/|adj. 巨大的；巨人似的||
+uphold|/ʌpˈhəuld/|v. 维护||
+exemplify|/igˈzemplifai/|v. 举例证明（解释）||
+rectangle|/ˈrektæŋgl/|n. 矩形，长方形||
+reside|/riˈzaid/|v. 居住，驻扎；属于||
+dwell|/dwel/|v. 居住；凝思，细想||
+induction|/inˈdʌkʃən/|n. 就职；归纳推理||
+Christ|/kraist/|n. 救世主（耶稣基督）||
+symposium|/simˈpəuziəm/|n. 座谈会||
+whoever|/huˈevə/|pron. 究竟是谁||
+rectify|/ˈrektifai/|v. 纠正；调整||
+vein|/vein/|n. 静脉，血管；矿脉||
+competitor|/kəmˈpetitə/|n. 竞争者，敌手||
+competitive|/kəmˈpetitiv/|adj. 竞争的，比赛的||
+warning|/ˈwɒːniŋ/|n. 警告，告诫，鉴诫||
+whale|/hweil/|n. 鲸||
+selection|/siˈlekʃən/|n. 选择；精选的东西||
+thorough|/ˈθʌrə/|adj. 精心的；详尽的||
+finely|/ˈfainli/|adv. 精细地；美好地||
+literary|/ˈlitərəri/|adj. 文学的||
+refinery|/riˈfainəri/|n. 精炼厂，提炼厂||
+fright|/frait/|n. 惊吓，恐怖||
+dismay|/disˈmei/|n. 惊慌，沮丧，灰心||
+empirical|/emˈpirikəl/|adj. 经验主义的||
+longitude|/ˈlɒndʒitjuːd/|n. 经线，经度||
+support|/səˈpɒːt/|v. 经受，承受||
+economics|/ˌiːkəˈnɒmiks/|n. 经济学；经济||
+prohibition|/ˌprəuhiˈbiʃən/|n. 禁止；禁令，禁律||
+shortcut|/ˈʃɒːtkʌt/|n. 近路；捷径||
+inlet|/ˈinlet/|n. 水湾；进口||
+perfection|/pəˈfekʃən/|n. 尽善尽美；无比精确||
+notwithstanding|/ˌnɒtwiθˈstændiŋ/|prep. 尽管，虽然||
+prudent|/ˈpruːdnt/|adj. 谨慎的；精明的||
+tightly|/ˈtaitli/|adv. 紧地，牢固地||
+metallic|/miˈtælik/|adj. 金属的||
+tuna|/ˈtjuːnə/|n. 金枪鱼||
+henceforth|/hensˈfɒːθ/|adv. 今后，从今以后||
+mustard|/ˈmʌstəd/|n. 芥子，芥末||
+version|/ˈvəːʒən/|n. 解释||
+untie|/ˌʌnˈtai/|v. 解开，松开；解放||
+dissolve|/diˈzɒlv/|v. 解除（婚约等）||
+tuberculosis|/tjuˌbəːkjuˈləusis/|n. 结核病，肺结核||
+economically|/iːkəˈnɔmikəli/|adv. 在经济上；节约地||
+abbreviation|/ə.briːviˈeiʃən/|n. 节略，缩写，缩短||
+thrifty|/ˈθrifti/|adj. 节俭的||
+interview|/ˈintəvjuː/|v. 接见，会见，会谈||
+receiver|/riˈsiːvə/|n. 接待者；收受者||
+yeast|/jiːst/|n. 酵母||
+doctrine|/ˈdɒktrin/|n. 教义，主义；学说||
+disillusion|/ˌdisiˈluːʒən/|v. 觉醒，使觉醒||
+horn|/hɒːn/|n. 角状物；喇叭形物||
+reef|/riːf/|n. 礁，礁石，暗礁||
+coke|/kəuk/|n. 焦炭||
+symphony|/ˈsimfəni/|n. 交响乐；交响乐团||
+intercourse|/ˈintəkɒːs/|n. 交际，往来，交流||
+soy|/sɒi/|n. 大豆，黄豆；酱油||
+parachute|/ˈpærəʃuːt/|n. 降落伞||
+degradation|/ˌdegrəˈdeiʃən/|n. 降级；退化；衰变||
+oar|/ɒː/|n. 桨||
+discourse|/ˈdiskɒːs/|n. 讲话，演说，讲道||
+ginger|/ˈdʒindʒə/|n. 姜，生姜||
+splash|/splæʃ/|v. 溅泼；泼水 n. 溅泼声||
+architect|/ˈɑːkitekt/|n. 建筑师；创造者||
+theory|/ˈθiəri/|n. （未证明的）见解，看法，推测||
+clip|/klip/|v. 剪；剪辑报刊||
+inspector|/inˈspektə/|n. 检查员；巡官||
+reserve|/riˈzəːv/|n. 缄默，自我克制||
+enterprise|/ˈentəpraiz/|n. 艰巨的事业；事业心||
+firmness|/ˈfəːmnis/|n. 坚固，坚定，稳固||
+sturdy|/ˈstəːdi/|adj. 牢固的；坚定的||
+stability|/stəˈbiliti/|n. 稳定||
+insistent|/inˈsistənt/|adj. 坚持的||
+persistence|/pəˈsistəns/|n. 坚持；持续，存留||
+persevere|/ˌpəːsiˈviə/|v. 坚持，不屈不挠||
+shrill|/ʃril/|adj. 尖声的 v. 尖声地叫||
+sham|/ʃæm/|n. 假冒；膺品 v. 假装||
+presume|/priˈzuːm/|v. 假定，假设，揣测||
+beetle|/ˈbiːtl/|n. 甲虫||
+clamp|/klæmp/|v. 夹住，夹紧 n. 夹子||
+sandwich|/ˈsændwitʃ/|v. 夹入，挤进||
+homely|/ˈhəumli/|adj. 家常的||
+fowl|/faul/|n. 家禽；禽肉||
+poultry|/ˈpəultri/|n. 家禽||
+heater|/ˈhiːtə/|n. 加热器||
+deepen|/ˈdipən/|vt. （使色泽等）加浓||
+heighten|/ˈhaitn/|v. 加高，提高；增加||
+line|/lain/|v. 加衬里于||
+stillness|/ˈstilnis/|n. 寂静，无声||
+lodging|/ˈlɒdʒiŋ/|n. 寄宿，住宿；住所||
+successor|/səkˈsesə/|n. 继承人，继任者||
+succession|/səkˈseʃən/|n. 继承（权）||
+quarterly|/ˈkwɔːtəli/|adj. adj&adv. 季度的（地）||
+souvenir|/ˌsuːvəˈniə/|n. 纪念品||
+marginal|/ˈmɑːdʒinəl/|adj. 边缘的；记在页边的||
+terminal|/ˈtəːminəl/|n. 计算机终端；线接头||
+scheme|/skiːm/|v. 计划，搞阴谋||
+geometrical|/ˌdʒiəuˈmetrikl/|adj. 几何学的||
+gathering|/ˈgæðəriŋ/|n. 集会，聚会，聚集||
+set|/set/|n. 集（合）||
+disorder|/disˈɒːdə/|n. 疾病，小病||
+polarity|/pəuˈlæriti/|n. （人、意见或观念的）截然相反，截然对立；极性||
+guitar|/giˈtɑː/|n. 吉他，六弦琴||
+timely|/ˈtaili/|adj. 及时的；适时的||
+drastic|/ˈdræstik/|adj. 激烈的；严厉的||
+severe|/siˈviə/|adj. 艰难的；简朴的||
+Christian|/ˈkristʃən/|adj. 基督教的||
+elemental|/ˌeliˈmentəl/|adj. 基本的；自然力的||
+radical|/ˈrædikl/|adj. 基本的；激进的||
+energetic|/ˌenəˈdʒetik/|adj. 积极的；精力旺盛的||
+muscular|/ˈmʌskjulə/|adj. 肌肉发达的，强健的||
+witty|/ˈwiti/|adj. 机智的；风趣的||
+tact|/tækt/|n. 机敏，圆滑，得体||
+ingenious|/inˈdʒiːnjəs/|adj. 精巧制成的；机灵的||
+framework|/ˈfreimwəːk/|n. 体制||
+fence|/fens/|n. 击剑（术），击剑||
+stall|/stɒːl/|n. 货摊，书摊；马厩||
+fellowship|/ˈfeləuʃip/|n. 伙伴关系；联谊会||
+Mars|/mɑːz/|n. 火星||
+ham|/hæm/|n. 火腿||
+piston|/ˈpistən/|n. 活塞||
+vigour|/ˈvigə/|n. 活力，精力；元气||
+cloudy|/ˈklaudi/|adj. 混浊的；模糊不清的||
+mixer|/ˈmiksə/|n. 搅拌器||
+engagement|/inˈgeidʒdmənt/|n. 婚约；约会||
+response|/riˈspɒns/|n. 回应||
+wield|/wiːld/|v. 挥（剑）；行使||
+locust|/ˈləukəst/|n. 蝗虫||
+wasp|/wɒsp/|n. 黄蜂||
+royalty|/ˈrɒiəlti/|n. 皇家，王族，皇族||
+desolate|/ˈdesələt/|adj. 荒芜的；孤独的||
+illusion|/iˈljuːʒən/|n. 幻想；错觉；假象||
+modification|/ˌmɒdifiˈkeiʃən/|n. 修改||
+environmental|/in.vaiərənˈmentəl/|adj. 环境的，环境产生的||
+pregnant|/ˈpregnənt/|adj. 怀孕的；意义深长的；意义深长的||
+fossil|/ˈfɒsəl/|n. 化石||
+glider|/ˈglaidə/|n. 滑翔机；滑翔导弹||
+pulley|/ˈpuli/|n. 滑轮，滑车，皮带轮||
+slide|/slaid/|n. 滑动，滑行||
+granite|/ˈgrænit/|adj. 花岗岩，花岗石||
+walnut|/ˈwɒːlnət/|n. 核桃；胡桃树||
+arc|/ɑːk/|n. 弧，弓形物；弧光||
+exclamation|/ˌekskləˈmeiʃən/|n. 呼喊，惊叫；感叹||
+ruby|/ˈruːbi/|n. 红宝石||
+hit|/hit/|n. 轰动一时的人（或事）||
+traverse|/ˈtrævəːs/|v. 横越||
+transverse|/trænsˈvəːs/|adj. 横的||
+bed|/bed/|n. 河床，（湖）底||
+harmonious|/hɑːˈməuniəs/|adj. 和谐的，协调的||
+monk|/mʌŋk/|n. 和尚，僧侣，修道士||
+cooperative|/kəuˈɔpərətiv/|adj. 合作的 n. 合作社||
+hinge|/hindʒ/|n. 合页，折叶，铰链||
+proper|/ˈprɒpə/|adj. 合乎体统的，正派的||
+composite|/kəmˈpɒzit/|adj. 合成的 n. 合成物||
+synthesis|/ˈsinθisis/|n. 综合，综合物；（化学或生物学物质的）合成；（用电子方式对声音、语音或音乐的）合成||
+applaud|/əˈplɒːd/|v. 鼓掌；喝彩||
+hurrah|/huˈrɑː/|int. 好哇，万岁，乌拉||
+pal|/pæl/|n. 好朋友；同谋||
+howl|/haul/|n. 嚎叫；哀号；吠||
+log|/lɒg/|n. 航海日志；飞行日志||
+pedestrian|/pəˈdestriən/|n. 行人，步行者||
+move|/muːv/|n. 行动，步骤||
+pest|/pest/|n. 害虫||
+strait|/streit/|n. 海峡||
+custom|/ˈkʌstəm/|n. 海关||
+seaport|/ˈsiːpɒːt/|n. 海港，港口，港市||
+cable|/ˈkeibl/|n. 电缆||
+pirate|/ˈpaiərət/|n. 海盗||
+seaside|/ˈsiːsaid/|n. 海滨（胜地）；海边||
+surplus|/ˈsəːpləs/|n. 过剩，剩余（物资）||
+excessively|/ikˈsesivli/|adv. 过分，极端地||
+orchard|/ˈɒːtʃəd/|n. 果园||
+peel|/piːl/|n. 果皮，蔬菜皮||
+stone|/stəun/|n. 果核，（水果的）硬核||
+slap|/slæp/|v. 掴 n. 巴掌||
+inland|/ˈinlənd/|adj. 国内的；内地的||
+boiler|/ˈbɒilə/|n. 锅炉||
+roller|/ˈrəulə/|n. 滚筒；滚柱||
+valuable|/ˈvæljuəbl/|n. 贵重物品，财宝||
+salmon|/ˈsæmən/|n. 鲑，大马哈鱼||
+silicon|/ˈsilikən/|n. 硅（旧名矽）||
+regularity|/ˌregjuˈlæriti/|n. 规则性；整齐，端正||
+define|/diˈfain/|v. 规定；立（界限）||
+provision|/prəˈviʒən/|n. 规定，条款，条项||
+radial|/ˈreidiəl/|adj. 放射状的||
+photoelectric|/ˌfəutəuiˈlektrik/|adj. 光电的||
+optical|/ˈɒptikl/|adj. 光的；光学的||
+shrub|/ʃrʌb/|n. 灌木，灌木丛||
+inertia|/iˈnəːʃə/|n. 惯性；无力||
+orchestra|/ˈɒːkistrə/|n. 管弦乐队||
+pipe|/paip/|n. 管乐器||
+coffin|/ˈkɒfin/|n. 棺材，灵柩||
+monster|/ˈmɒnstə/|n. 怪物；畸形的动植物||
+obstinate|/ˈɒbstinit/|adj. 固执的；顽强的||
+pluck|/plʌk/|v. 鼓起（勇气），振作||
+skeleton|/ˈskelətn/|n. 骨骼，骷髅；骨架||
+thigh|/θai/|n. 股，大腿||
+cereal|/ˈsiəriəl/|n. 谷类，五谷，禾谷||
+antique|/ænˈtiːk/|adj. 古代的 n. 古物||
+constitute|/kənˈstitjut/|v. 构成，组成||
+hound|/haund/|n. 猎犬||
+gutter|/ˈgʌtə/|n. 沟，边沟；檐槽||
+tribute|/ˈtribjuːt/|n. 献礼；贡物||
+number|/ˈnʌmbə/|v. 共计，达…之数||
+commonwealth|/ˈkɔmənwelθ/|n. 联邦||
+arch|/ɑːtʃ/|n. 拱门 v. （使）拱起||
+vault|/vɒːlt/|n. 拱顶；（教堂的）地下墓室||
+mercury|/ˈməːkjuri/|n. 汞，水银||
+impartial|/imˈpɑːʃəl/|adj. 公正的，无偏见的||
+convention|/kənˈvenʃən/|n. 公约，（换俘等）协定||
+duke|/djuːk/|n. 公爵；君主||
+rooster|/ˈruːstə/|n. 公鸡||
+studio|/ˈstjuːdiəu/|n. 播音室；工作室||
+earnings|/ˈəːniŋ/|n. 工资，收入；收益||
+implement|/ˈimplimənt/|n. 工具 v. 贯彻||
+workpiece|/ˈwəːkpiːs/|n. 工（作）件||
+combat|/ˈkɒmbæt/|v. 跟…战斗，格斗||
+energize|/ˈenədʒaiz/|v. 供给…能量||
+vaccinate|/ˈvæksineit/|v. 给…接种疫苗||
+flavour|/ˈfleivə/|v. 给…调味||
+insulator|/ˈinsjuleitə/|n. 隔离者；绝缘体||
+lattice|/ˈlætis/|n. 格子结构||
+dove|/dʌv/|n. 鸽子，斑鸠||
+plateau|/plæˈtəu/|n. 高原；平稳时期||
+tower|/ˈtauə/|v. 高耸，屹立；翱翔||
+elevation|/ˌeliˈveiʃən/|n. 高度，海拔||
+dry|/drai/|adj. 干巴巴的，枯燥的||
+olive|/ˈɒliv/|n. 橄榄；橄榄树||
+sentiment|/ˈsentimənt/|n. 感情；情绪||
+sensation|/senˈseiʃən/|n. 感觉，知觉；轰动||
+Thanksgiving|/ˈθæŋks.giviŋ/|n. 感恩节||
+chill|/tʃil/|v. 感到寒冷；冷藏||
+outline|/ˈautlain/|v. 概述，概括||
+conception|/kɒnˈsepʃən/|n. 概念，观念，想法||
+summary|/ˈsʌməri/|adj. 概括的；速决的||
+generalize|/ˈdʒenərəlaiz/|v. 概括出||
+impress|/imˈpres/|v. 盖印，在…打记号||
+mend|/mend/|v. 修理；改正||
+complication|/ˌkɒmpliˈkeiʃən/|n. 复杂，混乱；并发症||
+complexity|/kəmˈpleksiti/|n. 复杂（性）||
+satellite|/ˈsætlait/|n. 附属国||
+extra|/ˈekstrə/|n. 附加物；额外的东西||
+charge|/tʃɑːdʒ/|n. 负荷；充电 v. 装满||
+negative|/ˈnegətiv/|adj. 负的；（结果）阴性的||
+corrosion|/kəˈrəuʒən/|n. 腐蚀，侵蚀；锈||
+erosion|/iˈrəuʒən/|n. 腐蚀，侵蚀；糜烂||
+subsidiary|/səbˈsidiəri/|adj. 辅助的，补充的||
+answer|/ˈɑːnsə/|v. 符合，适合||
+obedient|/əˈbiːdjənt/|adj. 服从的，顺从的||
+obedience|/əˈbiːdjəns/|n. 服从，顺从||
+veto|/ˈviːtəu/|n. 否决，否决权；禁止||
+denial|/diˈnaiəl/|n. 否定；拒绝相信||
+Buddhism|/ˈbudizm/|n. 佛教，释教||
+dedicate|/ˈdedikeit/|v. 奉献；献身||
+flatter|/ˈflætə/|v. 奉承，阿谀，谄媚||
+pineapple|/ˈpain.æpl/|n. 凤梨，波萝||
+seam|/siːm/|n. 缝口；接缝；骨缝||
+landscape|/ˈlændskeip/|n. 风景，景色，景致||
+windmill|/ˈwindmil/|n. 风车||
+plump|/plʌmp/|adj. 丰满的||
+indignation|/ˌindigˈneiʃən/|n. 愤怒，愤慨，义愤||
+shatter|/ˈʃætə/|v. 粉碎，破碎；毁坏||
+molecular|/məˈlekjulə/|adj. 分子的；克分子的||
+limb|/lim/|n. 肢；手臂；腿||
+offset|/ˈɒːfset/|v. 抵销||
+fraction|/ˈfrækʃən/|n. 分数||
+installment|/inˈstɒːlmənt/|n. 分期付款||
+split|/split/|n. 分裂，分化，派系||
+detach|/diˈtætʃ/|v. 分开；派遣（军队）||
+partition|/pɑːˈtiʃən/|n. 分开，分割；隔墙||
+interface|/ˈintəfeis/|n. 分界面||
+diverge|/daiˈvəːdʒ/|v. 分岔；分歧||
+litter|/ˈlitə/|n. 废物；杂乱 v. 乱扔||
+gangster|/ˈgæŋstə/|n. 匪徒，歹徒，暴徒||
+extraordinarily|/ikˈstrɔːdθnərili/|adv. 非常地，特别地||
+fly|/flai/|v. 飞跑；逃跑，消失||
+herd|/həːd/|v. 成群；放牧||
+imitation|/ˌimiˈteiʃən/|n. 仿制品，伪制物||
+reproduce|/ˌriːprəˈdjuːs/|v. 仿造||
+estate|/iˈsteit/|n. 财产，产业；房地产||
+hamper|/ˈhæpə/|v. 妨碍，阻碍，牵制||
+handicap|/ˈhændikæp/|v. 妨碍，使不利||
+handy|/ˈhændi/|adj. 方便的；便于使用的||
+offence|/əˈfens/|n. 犯罪，犯规；冒犯||
+mirror|/ˈmirə/|n. 反映，借鉴||
+reactor|/riˈæktə/|n. 反应堆||
+propagation|/ˌprɒpəˈgeiʃən/|n. 繁殖；传播；蔓延||
+propagate|/ˈprɒpəgeit/|v. 传播，普及；繁殖||
+toss|/tɒs/|v. 翻来覆去||
+decree|/diˈkriː/|n. 法令，政令||
+flannel|/ˈflænl/|n. 法兰绒||
+valve|/vælv/|n. 阀，阀门；电子管||
+originate|/əˈridʒineit/|v. 发源；首创||
+spokesman|/ˈspəuksmən/|n. 发言人，代言人||
+outlet|/ˈautlet/|n. 发泄（感情等）的方法||
+invoice|/ˈinvɒis/|n. 发票，发货清单||
+detector|/diˈtektə/|n. 发觉者，探测器||
+luminous|/ˈluːminəs/|adj. 发光的；夜明的||
+beam|/biːm/|v. 发光，发热；开怀大笑||
+motive|/ˈməutiv/|adj. 发动的，运动的||
+dynamo|/ˈdainəməu/|n. 发电机||
+rattle|/ˈrætl/|v. 发出格格声||
+dioxide|/daiˈɒksaid/|n. 二氧化物||
+subsequent|/ˈsʌbsikwənt/|adj. 尔后的||
+whereas|/hwєərˈæz/|conj. 而，却，反之||
+youngster|/ˈjʌŋstə/|n. 儿童，少年，年轻人||
+offspring|/ˈɒːfspriŋ/|n. 儿女，子孙，后代||
+malice|/ˈmælis/|n. 恶意；蓄意犯罪||
+spite|/spait/|n. 恶意，怨恨||
+yoke|/jəuk/|n. 轭，牛轭；枷锁||
+mountainous|/ˈmauntinəs/|adj. 多山的；山一般的||
+windy|/ˈwindi/|adj. 多风的，刮风的||
+versatile|/ˈvəːsətail/|adj. 多方面的；通用的||
+stew|/stjuː/|v. 炖 n. 炖菜||
+mop|/mɒp/|n. 拖把，墩布；洗碗刷||
+halve|/hɑːv/|v. 对分；平摊||
+symmetrical|/siˈmetrikl/|adj. 对称的，匀称的||
+symmetry|/ˈsimitri/|n. 对称（性），匀称||
+resent|/riˈzent/|v. 对…不满，怨恨||
+affirm|/əˈfəːm/|v. 断言，证实||
+shortage|/ˈʃɒːtidʒ/|n. 短缺，不足额||
+ferry|/ˈferi/|n. 渡船 v. 运送||
+jealousy|/ˈdʒeləsi/|n. 妒忌，嫉妒，猜忌||
+cuckoo|/ˈkukuː/|n. 杜鹃，布谷鸟||
+gamble|/ˈgæmbl/|n. 赌博 v. 冒…的险||
+jam|/dʒæm/|n. 堵塞 v. 使…堵塞||
+distinct|/disˈtiŋkt/|adj. 清楚的||
+solo|/ˈsəuləu/|n. 独唱，独奏；独唱曲||
+dictator|/ˈdikteitə/|n. 独裁者，专政者||
+tease|/tiːz/|v. 逗乐，戏弄||
+fighter|/ˈfaitə/|n. 战斗机；斗争者||
+insight|/ˈinsait/|n. 洞察力；洞悉，见识||
+cavity|/ˈkæviti/|n. 洞，穴，空腔||
+jelly|/ˈdʒeli/|n. 冻，果冻；胶状物||
+mobilize|/ˈməubilaiz/|v. 动员，动员起来||
+grease|/griːs/|n. 动物脂，脂肪||
+disturbance|/disˈtəːbəns/|n. 动乱；干扰||
+kinetic|/kaiˈnetik/|adj. 动力（学）的；活动的||
+location|/ləuˈkeiʃən/|n. 定位，测位||
+theorem|/ˈθiərəm/|n. 定理；原理，原则||
+subscribe|/səbˈskraib/|v. 订购；认购；预订||
+summit|/ˈsʌmit/|n. 顶点，最高点；极度||
+electronics|/ˌilekˈtrɒniks/|n. 电子学||
+pressure|/ˈpreʃə/|n. 大气压力||
+capacitor|/kəˈpæsitə/|n. 电容器||
+capacitance|/kəˈpæsitəns/|n. 电容，电容量||
+electrode|/iˈlektrəud/|n. 电极；电焊条||
+electrician|/ˌilekˈtriʃən/|n. 电工，电气技师||
+telex|/ˈteleks/|n. 电传，用户电报||
+kindle|/ˈkindl/|v. 点燃，着火||
+basement|/ˈbeismənt/|n. 地下室；地窖；底层||
+geographical|/dʒiəˈgræfikl/|adj. 地理的；地区（性）的||
+magistrate|/ˈmædʒistreit/|n. 地方法官||
+mortgage|/ˈmɒːgidʒ/|n. 抵押贷款 v. 抵押||
+whisper|/ˈhwispə/|v. 低声地讲；私下说||
+murmur|/ˈməːmə/|n. 低沉连续的声音||
+equivalent|/iˈkwivələnt/|adj. 等面（体）积的||
+enroll|/inˈrəul/|v. 登记，招收，参军||
+burner|/ˈbəːnə/|n. 煤气头||
+triumphant|/traiˈʌmfənt/|adj. 得胜的；得意洋洋的||
+clatter|/ˈklætə/|n. 得得声，卡嗒声||
+morality|/məˈræliti/|n. 道德，美德，品行||
+theft|/θeft/|n. 盗窃，偷窃（行为）||
+between|/biˈtwiːn/|adv. 当中，中间||
+yolk|/jəuk/|n. 蛋黄，卵黄||
+cartridge|/ˈkɑːtridʒ/|n. 弹药筒||
+detain|/diˈtein/|v. 扣押，拘留；耽搁||
+simple|/ˈsimpl/|adj. 单纯的；迟钝的||
+simplicity|/simˈplisiti/|n. 单纯，质朴||
+fill|/fil/|v. 担任（职务）；填补||
+jug|/dʒʌg/|n. 带柄水罐，大壶||
+algebra|/ˈældʒibrə/|n. 代数学||
+deputy|/ˈdepjuti/|n. 代理人 adj. 副的||
+delegate|/ˈdeligeit/|n. 代表，委员，特派员||
+gorilla|/gəˈrilə/|n. 大猩猩||
+magnitude|/ˈmægnitjuːd/|n. 重大；星等||
+massacre|/ˈmæsəkə/|n. 大屠杀，残杀||
+stride|/straid/|v. 大踏步走 n. 大步||
+embassy|/ˈembəsi/|n. 大使馆；大使的职务||
+ambassador|/æmˈbæsədə/|n. 大使，使节||
+mansion|/ˈmænʃən/|n. 大厦，大楼；宅第||
+multitude|/ˈmʌltitjuːd/|n. 大批，大群；大量||
+barley|/ˈbɑːli/|n. 大麦||
+continental|/ˌkɒntiˈnentl/|adj. 大陆的，大陆性的||
+infinity|/inˈfiniti/|n. 无穷大||
+steak|/steik/|n. 大块牛肉；牛排||
+butt|/bʌt/|n. 大酒桶，桶||
+largely|/ˈlɑːdʒli/|adv. 主要地||
+widely|/ˈwaidli/|adv. 大大地||
+prairie|/ˈprєəri/|n. 大草原，牧场||
+smash|/smæʃ/|v. 打碎，打破，粉碎||
+sneeze|/sniːz/|v. 打喷嚏||
+lighter|/ˈlaitə/|n. 打火机，引燃器||
+snore|/snɒː/|v. 打鼾，打呼噜||
+thresh|/θreʃ/|v. 打谷，脱粒||
+passport|/ˈpæspɒːt/|n. 达到目的的手段||
+inaccessible|/ˌinækˈsesəbl/|adj. 达不到的，难接近的||
+latent|/ˈleitnt/|adj. 存在但看不见的||
+frail|/freil/|adj. 脆弱的||
+fragile|/ˈfrædʒail/|adj. 脆弱的；体质弱的||
+crisp|/krisp/|adj. 脆的||
+vulgar|/ˈvʌlgə/|adj. 粗俗的，庸俗的||
+massive|/ˈmæsiv/|adj. 粗大的；大而重的||
+jungle|/ˈdʒʌŋgl/|n. 丛林，密林，莽丛||
+follow|/ˈfɒləu/|v. 从事（职业），经营||
+overflow|/ˌəuvəˈfləu/|v. 从…中溢出||
+smart|/smɑːt/|v. 刺疼，扎疼，剧痛||
+prick|/prik/|v. 刺（穿） n. 刺痛||
+thereafter|/ˌðєərˈæftə/|adv. 此后，以后||
+magnetism|/ˈmægnitizm/|n. 磁；魅力||
+porcelain|/ˈpɒːslin/|n. 瓷 adj. 瓷的，瓷制的||
+glossary|/ˈglɒsəri/|n. 词汇表；术语汇编||
+vocabulary|/vəˈkæbjuləri/|n. 词汇表，词汇汇编||
+stem|/stem/|n. 词干||
+poke|/pəuk/|v. 戳，刺；伸（头等）||
+lipstick|/ˈlipstik/|n. 唇膏，口红||
+stainless|/ˈsteinlis/|adj. 不锈的；纯洁的||
+perpendicular|/ˌpəːpənˈdikjulə/|adj. 垂直的||
+puff|/pʌf/|v. 喘气；喷（烟等）||
+shipwreck|/ˈʃiprek/|n. 船舶失事||
+report|/riˈpɒːt/|n. 传说，议论||
+romance|/rəuˈmæns/|n. 传奇；浪漫文学||
+herald|/ˈherəld/|n. 传令官；通报者||
+missionary|/ˈmiʃənəri/|n. 传教士||
+sensor|/ˈsensə/|n. 传感器，灵敏元件||
+circular|/ˈsəːkjulə/|n. 传单，通报，通函||
+leaflet|/ˈliːflit/|n. 传单||
+penetration|/ˌpeniˈtreiʃən/|n. 穿入；渗透||
+virgin|/ˈvəːdʒin/|n. 处女 adj. 处女的||
+transaction|/trænˈsækʃən/|n. 交易；处理||
+exclusive|/ikˈskluːsiv/|adj. 除外的||
+notorious|/nəuˈtɒːriəs/|adj. 臭名昭著的||
+specimen|/ˈspesimən/|n. 抽样，样品||
+extraction|/ikˈstrækʃən/|n. 抽出；提取法||
+bug|/bʌg/|n. 虫子；臭虫||
+punch|/pʌntʃ/|v. 打孔 n. 冲压机||
+strife|/straif/|n. 冲突，竞争||
+equator|/iˈkweitə/|n. 赤道，天球赤道||
+gear|/giə/|n. 齿轮，传动装置||
+persist|/pəˈsist/|v. 持续，存留||
+breakfast|/ˈbrekfəst/|v. 吃早餐||
+dine|/dain/|v. 吃饭||
+proceeding|/prəuˈsiːdiŋ/|n. 程序，行动，事项||
+length|/leŋθ/|n. 长度||
+shoulder|/ˈʃəuldə/|v. 承担；挑起||
+offer|/ˈɒfə/|v. 出现||
+membership|/ˈmembəʃip/|n. 成员资格；会员人数||
+systematic|/ˌsistiˈmætik/|adj. 成体系的||
+kit|/kit/|n. 成套工具；用具包||
+commend|/kəˈmend/|v. 称赞，表扬；推荐||
+brood|/bruːd/|v. 沉思，郁闭地沉思||
+muse|/mjuːz/|v. 沉思，默想，冥想||
+meditate|/ˈmediteit/|v. 沉思；冥想||
+hush|/hʌʃ/|n. 沉默 int. 嘘！||
+immerse|/iˈməːs/|v. 沉浸；给…施洗礼||
+repeal|/riˈpiːl/|v. 撤销||
+lathe|/leið/|n. 车床 v. 用车床加工||
+mock|/mɒk/|v. 嘲弄，挖苦||
+reign|/rein/|n. （某君主的）统治时期||
+supersonic|/ˌsjuːpəˈsɒnik/|adj. 超声的，超声速的||
+ultrasonic|/ˌʌltrəˈsɒnik/|adj. 超声的 n. 超声波||
+nickname|/ˈnikneim/|n. 绰号，诨号||
+waggon||n. 敞蓬车厢||
+haunt|/hɒːnt/|v. （鬼魂）经常出没||
+visit|/ˈvizit/|v. 拜访||
+frequent|/ˈfriːkwənt/|adj. 常见的；频繁的||
+shovel|/ˈʃʌvl/|n. 铲，铁铲 v. 铲||
+toad|/təud/|n. 蟾蜍，癞蛤蟆||
+diesel|/ˈdiːzəl/|n. 柴油发动机，内燃机||
+errand|/ˈerənd/|n. 差使，差事||
+horizon|/həˈraizən/|n. 地平线||
+tactics|/ˈtæktiks/|n. 战术，兵法||
+grassy|/ˈgræsi/|adj. 草多的||
+herb|/həːb/|n. 草本植物；香草||
+groove|/gruːv/|n. 槽||
+warehouse|/ˈwєəhaus/|n. 仓库，货栈||
+cruelty|/ˈkruːəlti/|n. 残酷；残酷行为||
+napkin|/ˈnæpkin/|n. 餐巾（纸）||
+participate|/pɑːˈtisipeit/|v. 参与||
+senator|/ˈsenətə/|n. 参议员||
+reference|/ˈrefərəns/|n. 参考文献；参照物||
+participant|/pɑːˈtisipənt/|n. 参加者||
+spectator|/spekˈteitə/|n. 参观者，观众||
+parameter|/pəˈræmitə/|n. 参（变）数；参量||
+rule|/ruːl/|v. 裁决，裁定||
+friction|/ˈfrikʃən/|n. 摩擦||
+sermon|/ˈsəːmən/|n. 布道，讲道；说教||
+disagreement|/ˌdisəˈgriːmənt/|n. 争论；不一致||
+immortal|/iˈmɒːtəl/|adj. 不朽的；永生的||
+wretched|/ˈretʃid/|adj. 不幸的||
+incompatible|/ˌinkəmˈpætəbl/|adj. 不相容的||
+instability|/ˌinstəˈbiliti/|n. 不稳定性||
+incomplete|/ˌinkəmˈpliːt/|adj. 不完全的，未完成的||
+stuffy|/ˈstʌfi/|adj. 不透气的，闷热的||
+opaque|/əuˈpeik/|adj. 不透明的||
+improper|/imˈprɒpə/|adj. 不适当的；不合理的||
+dissatisfaction|/ˈdis.sætisˈfækʃən/|n. 不满，不平||
+watertight|/ˈwɒtətait/|adj. 不漏水的，防水的||
+inevitably|/inˈevitəbli/|adv. 不可避免地||
+irrespective|/ˌiriˈspektiv/|adj. 不考虑的，不顾的||
+inaccurate|/inˈækjurit/|adj. 不精密的，不准确的||
+unreasonable|/ˌʌnˈriːznəbl/|adj. 不讲道理的；过高的||
+undesirable|/ˌʌndiˈzaiərəbl/|adj. 不合需要的；讨厌的||
+unfit|/ˌʌnˈfit/|adj. 不合适的；无能力的||
+irregularity|/i.regjuˈlæriti/|n. 不规则；不整齐||
+disregard|/ˌdisriˈgɑːd/|v. 不管，不顾 n. 忽视||
+impurity|/imˈpjuəriti/|n. 杂质；不纯||
+invariably|/inˈvєəriəbli/|adv. 不变地，永恒地||
+uneasy|/ˌʌnˈiːzi/|adj. 不安的；拘束的||
+mammal|/mæməl/|n. 哺乳动物||
+supplement|/ˈsʌplimənt/|n. 补角||
+compensation|/ˌkɒmpenˈseiʃən/|n. 补偿，赔偿，赔偿费||
+humanitarian|/hjuː.mæniˈtєəriən/|adj. 博爱的 n. 慈善家||
+fluctuation|/ˌflʌktʃuˈeiʃən/|n. 波动||
+invalid|/inˈvælid/|n. 病人||
+ward|/wɒːd/|n. 病房，病室；监房||
+strength|/streŋθ/|n. 兵力；强度||
+icy|/ˈaisi/|adj. 冰冷的；冷冰冰的||
+villa|/ˈvilə/|n. 别墅||
+seemingly|/ˈsiːmiŋli/|adv. 表面上，外表上||
+criterion|/kraiˈtiəriən/|n. 标准，准则，尺度||
+norm|/nɒːm/|n. 标准，规范；平均数||
+heading|/ˈhediŋ/|n. 标题，题词，题名||
+reason|/ˈriːzn/|v. 论证，推断||
+loosen|/luːsn/|v. 变松||
+fall|/fɒːl/|v. 变成，成为，陷入||
+verge|/vəːdʒ/|n. 边缘，边界||
+rim|/rim/|n. 边；边缘，（眼镜）框||
+hearth|/hɑːθ/|n. 壁炉地面；炉边||
+fireplace|/ˈfaiəpleis/|n. 壁炉||
+patron|/ˈpeitrən/|n. 庇护人；赞助人||
+diploma|/diˈpləumə/|n. 毕业文凭，学位证书||
+sullen|/ˈsʌlən/|adj. 绷着脸不高兴的||
+bandage|/ˈbændidʒ/|n. 绷带，包带||
+essence|/ˈesns/|n. 本质，本体||
+deviation|/ˌdiːviˈeiʃən/|n. 背离，偏离；偏差||
+arctic|/ˈɑːktik/|adj. 北极的 n. 北极||
+tragic|/ˈtrædʒik/|adj. 悲惨的；悲剧的||
+woe|/wəu/|n. 悲哀，悲痛，苦恼||
+grief|/griːf/|n. 悲哀，悲痛，悲伤||
+firework||n. 爆竹，花炮，烟火||
+storm|/stɒːm/|n. 爆发 v. 猛攻||
+tyranny|/ˈtirəni/|n. 暴政，专制；残暴||
+wrath|/rɒːθ/|n. 暴怒，狂怒，愤慨||
+tyrant|/ˈtaiərənt/|n. 暴君；专制君主||
+panther|/ˈpænθə/|n. 豹，黑豹；美洲狮||
+leopard|/ˈlepəd/|n. 豹||
+grumble|/ˈgrʌmbl/|v. 抱怨，发牢骚||
+vengeance|/ˈvendʒəns/|n. 报复，报仇，复仇||
+fortress|/ˈfɒːtris/|n. 堡垒，要塞||
+fuse|/fjuːz/|n. 保险丝；导火线||
+safeguard|/ˈseifgɑːd/|n. 保护措施||
+preservation|/ˌprezəˈveiʃən/|n. 保存，储藏；保持||
+saturation|/ˌsætʃəˈreiʃən/|n. 饱和（状态）；浸透||
+mist|/mist/|n. 薄雾 v. 下薄雾||
+chip|/tʃip/|n. 薄片，碎片||
+inclusive|/inˈkluːsiv/|adj. 包括的||
+siege|/siːdʒ/|n. 包围，围攻，围困||
+baseball|/ˈbeisbɒːl/|n. 棒球运动；棒球||
+hemisphere|/ˈhemisfiə/|n. 半球||
+radius|/ˈreidiəs/|n. 半径距离，半径范围||
+scar|/skɑː/|n. 瘢痕||
+liner|/ˈlainə/|n. 班船，定期班机||
+tar|/tɑː/|n. 柏油；焦油||
+shutter|/ˈʃʌtə/|n. 百叶窗；（相机）快门||
+lily|/ˈlili/|n. 百合，百合花||
+millionaire|/ˌmiljəˈnєə/|n. 百分富翁，巨富||
+white|/hwait/|adj. 白种（人）的||
+blond|/blɒnd/|n. 白肤金发碧眼的人||
+idiot|/ˈidiət/|n. 白痴；傻子||
+bank|/bæŋk/|v. 把钱存入银行||
+tabulate|/ˈtæbjuleit/|v. 把…制成表||
+subdivide|/ˈsʌbdiˈvaid/|v. 把…再分||
+dock|/dɒk/|v. 把…引入船坞||
+straighten|/ˈstreitn/|v. 把…弄直；挺起来||
+flatten|/ˈflætn/|v. 把…弄平；击倒||
+except|/ikˈsept/|v. 把…除外，除去||
+haughty|/ˈhɒːti/|adj. 傲慢的，轻蔑的||
+foul|/faul/|adj. 肮脏的；丑恶的||
+patriot|/ˈpeitriət/|n. 爱国者，爱国主义者||
+patriotic|/ˌpeitriˈɒtik/|adj. 爱国的||
+dwarf|/dwɒːf/|n. 矮子，侏儒||
+stout|/staut/|adj. 肥胖的；厚实牢固的||
+alas|/əˈlæs/|int. 唉，哎呀||
+Egyptian|/iˈdʒipʃən/|adj. 埃及的 n. 埃及人||
+pathetic|/pəˈθetik/|adj. 哀婉动人的；可怜的||
+should|/ʃud/|v. 应该；竟然会||
+ought|/ɒːt/|v. 早应该，本应||
+scripture|/ˈskriptʃə/|n. 《圣经》；圣书||
+referee|/ˌrefəˈriː/|n. （足球等）裁判员||
+pendulum|/ˈpendʒələm/|n. （钟等的）摆||
+outbreak|/ˈautbreik/|n. （战争、愤怒等）爆发||
+market|/ˈmɑːkit/|v. 推销||
+gross|/grəus/|adj. （语言、举止）粗俗的||
+heave|/hiːv/|v. （用力地）举起；抛||
+pop|/pɒp/|v. （意外地）出现||
+lining|/ˈlainiŋ/|n. （衣服里的）衬里||
+mild|/maild/|adj. 味淡的||
+panel|/ˈpænl/|n. （选定的）专门小组||
+epoch|/ˈiːpɒk/|n. （新）时代；历元||
+shrimp|/ʃrimp/|n. （小）虾，河虾，褐虾||
+peak|/piːk/|n. （物体的）尖端||
+cane|/kein/|n. （藤等）茎；手杖||
+drain|/drein/|v. （水等）流掉||
+immigrate|/ˈimigreit/|v. （使）移居入境||
+disperse|/disˈpəːs/|v. （使）分散；驱散||
+lump|/lʌmp/|v. （使）成团，结块||
+elapse|/iˈlæps/|v. （时间）过去，消逝||
+hoarse|/hɒːs/|adj. （声音）嘶哑的||
+clearing|/ˈkliəriŋ/|n. （森林中的）空旷地||
+eclipse|/iˈklips/|n. （日，月）食||
+constitution|/ˌkɒnstiˈtjuːʃən/|n. （人的）体格，素质||
+spill|/spil/|n. （人）摔下，跌下||
+unanimous|/juːˈnæniməs/|adj. （全体）一致的||
+quiver|/ˈkwivə/|v. （轻微地）颤动||
+perch|/pəːtʃ/|n. （禽鸟的）栖木||
+span|/spæn/|n. （桥墩间的）墩距||
+pier|/piə/|n. 码头；（桥）墩||
+frock|/frɒk/|n. （女）连衣裙||
+flutter|/ˈflʌtə/|v. （鸟）振翼；飘动||
+clown|/klaun/|n. （马戏的）小丑，丑角||
+pace|/peis/|v. 踱步||
+pope|/pəup/|n. （罗马天主教的）教皇||
+axle|/ˈæksl/|n. （轮）轴，车轴，心棒||
+measurement|/ˈmeʒədmənt/|n. （量得的）尺寸，大小||
+realization|/ˌriəlaiˈzeiʃən/|n. （理想等的）实现||
+chord|/kɒːd/|n. 和弦||
+pyjamas|/pəˈdʒɑːməs/|n. （宽大的）睡衣裤||
+hard|/hɑːd/|adj. （酒）烈性的||
+refreshment|/riˈfreʃmənt/|n. （精力的）恢复，爽快||
+ticket|/ˈtikit/|n. （交通违章）罚款传票||
+situation|/ˌsitjuˈeiʃən/|n. （建筑物等的）位置||
+software|/ˈsɒftwєə/|n. （计算机的）软件||
+bishop|/ˈbiʃəp/|n. （基督教的）主教||
+insert|/inˈsəːt/|v. 插入，放进||
+kernel|/ˈkəːnl/|n. （果实的）核；谷粒||
+wisdom|/ˈwizdəm/|n. 智慧||
+growl|/graul/|v. （狗等）嗥叫；咆哮||
+shaft|/ʃæft/|n. （工具的）柄，杆状物||
+buzz|/bʌz/|v. （蜂等）嗡嗡叫||
+ear|/iə/|n. （稻麦等的）穗||
+dean|/diːn/|n. （大学）院长，系主任||
+fertile|/ˈfəːtail/|adj. （创造力）丰富的||
+sink|/siŋk/|n. （厨房内的）洗涤槽||
+versus|/ˈvəːsəs/|prep. （比赛等中）对||
+ranch|/ræntʃ. rɑːntʃ/|n. （北美洲的）大牧场||
+grope|/grəup/|v. （暗中）摸索，探索||
+pedlar|/ˈpedlə/|n. （挨户兜售的）小贩||
+squat|/skwɒt/|v. （使）蹲下||
+fling|/fliŋ/|v. （用力）扔，抛||
+scrub|/skrʌb/|v. 擦洗，擦净 n. 擦洗||
+tread|/tred/|v. 踩，踏，践踏||
+crack|/kræk/|v. 发出爆裂声||
+slander|/ˈslændə/|n. 诽谤，诋毁 v. 诽谤，诋毁||
+escort|/ˈeskɒːt/|v. 护卫，护送 n. 护卫者，护送车辆||
+swell|/swel/|v. 使膨胀；隆起||
+menace|/ˈmenis/|n. 威胁 v. （进行）威胁||
+tramp|/træmp/|v. 以沉重的脚步走（过） n. 跋涉||
+trample|/ˈtræmpl/|v. 践踏，蹂躏 n. 践踏，蹂躏||
+tighten|/ˈtaitn/|v. （使）变紧||
+jingle|/ˈdʒiŋgl/|v. （使）丁当响||
+fret|/fret/|v. （使）烦恼||
+thrill|/θril/|v. （使）激动||
+deflect|/diˈflekt/|v. （使）偏斜||
+tilt|/tilt/|v. （使）倾斜||
+revolve|/riˈvɒlv/|v. （使）旋转||
+rotate|/ˈrəuteit/|v. （使）旋转||
+default|/diˈfɒːlt/|n. 不履行义务 v. 不履行义务||
+infer|/inˈfəː/|v. 推断||
+repay|/riˈpei/|v. 偿还；报答||
+scoff|/skɒf/|v. 嘲笑，嘲弄||
+hoe|/həu/|v. 锄地||
+retort|/riˈtɒːt/|v. 反击；反驳||
+broaden|/ˈbrɒːdn/|v. 放宽，变阔||
+decompose|/ˌdiːkəmˈpəuz/|v. 腐败；分解||
+chorus|/ˈkɒːrəs/|v. 合唱，齐声说||
+supervise|/ˈsjuːpəvaiz/|v. 监督，监视||
+beware|/biˈwєə/|v. 谨防，当心||
+grab|/græb/|v. 攫取，抓取||
+entreat|/inˈtriːt/|v. 恳求||
+concentrate|/ˈkɒnsəntreit/|v. 浓缩，提浓||
+riot|/ˈraiət/|n. 骚乱，暴乱 v. 发动骚乱||
+terminate|/ˈtəːmineit/|v. 停止，终止||
+solidify|/səˈlidifai/|v. 凝固||
+dazzle|/ˈdæzl/|v. 使目眩；使倾倒||
+transplant|/trænsˈplɑːnt/|v. 移植（器官、皮肤等）；移植，移种（植物）||
+xerox|/ˈziərɒks/|v. 用静电复印||
+peck|/pek/|v. 啄，啄起||
+trot|/trɒt/|v. （马）小跑 n. （马）小跑；慢跑||
+ridicule|/ˈridikjuːl/|v. 嘲弄，挖苦 n. 嘲弄，挖苦||
+chatter|/ˈtʃætə/|v. 喋喋不休 n. 喋喋不休||
+sneer|/sniə/|v. 冷笑；嘲笑 n. 冷笑；嘲笑||
+boycott|/ˈbɒikɒt/|v. 联合抵制 n. 抵制行动，受抵制时期||
+plunder|/ˈplʌndə/|v. 掠夺，劫掠 n. 掠夺，抢劫||
+endeavor|/inˈdevə/|v. 努力，尽力 n. 努力，尝试||
+scramble|/ˈskræmbl/|v. 爬行，攀登 n. 爬行，攀登||
+flap|/flæp/|v. 拍打 n. 拍打，拍动||
+slaughter|/ˈslɒːtə/|v. 屠杀；屠宰 n. 屠杀；屠宰||
+tow|/təu/|v. 拖引，牵引 n. 拖引，牵引||
+credit|/ˈkredit/|v. 相信，信任 n. 相信，信任||
+clockwise|/ˈklɒkwaiz/|adv. 顺时针方向转地 adj. 顺时针方向转的||
+headlong|/ˈhedlɒŋ/|adv. 头向前地 adj. 头向前的||
+counter|/ˈkauntə/|adv. 相反地 adj. 相反的||
+eastward|/ˈiːstwəd/|adv. 向东||
+Moslem|/ˈmɒzləm/|n. 穆斯林 adj. 穆斯林的||
+melancholy|/ˈmelənkɒli/|n. 忧郁的 adj. 忧郁，悲伤||
+bulletin|/ˈbulitin/|n. 告示，公告，公报||
+surgeon|/ˈsəːdʒən/|n. 外科医生||
+analyse|/ˈænəlaiz/|vt. 分析； 分解， 解析||
+disapproval|/ˌdisəˈpruːvəl/|n. 不赞成||
+spontaneous|/spɒnˈteiniəs/|adj. 自发的， 无意识的； 自然的， 天真率直的||
+remote|/riˈməut/|adj. 遥远的， 偏僻的； 关系疏远的； 脱离的； 绝少的； 微乎其微的； 孤高的， 冷淡的||
+rupture|/ˈrʌptʃə/|v. 破裂 n. 破裂，裂开；决裂，断绝||
+wreck|/rek/|n. 失事，残骸；精神或身体已垮的人 vt. 破坏||
+reproach|/riˈprəutʃ/|n. n&vt. 责备， 批评||
+gloomy|/ˈgluːmi/|adj. 忧郁的， 沮丧的； 令人沮丧的； 昏暗的， 阴沉的||
+sake|/seik/|n. 缘故， 理由||
+rehearsal|/riˈhəːsl/|n. 排练， 排演||
+narrative|/ˈnærətiv/|n. 叙述文， 故事； 叙述， 讲述||
+possess|/pəˈzes/|vt. 占用， 拥有||
+neutral|/ˈnjuːtrəl/|adj. 中立的， 中性的||
+devise|/diˈvaiz/|vt. 设计， 发明||
+triple|/ˈtripl/|adj. 三部分的，三方的；三倍的，三重的 v. 增至三倍||
+temper|/ˈtempə/|n. 韧度；心情，情绪 vt. 调和， 使缓和； 回火||
+rejoice|/riˈdʒɒis/|vi. 感到高兴， 充满喜悦||
+object|/ˈɒbdʒekt/|vi. 反对， 不赞成 n. 实物， 物体； 目的， 目标； 对象， 客体； 宾语||
+humble|/ˈhʌmbl/|adj. 谦逊的；地位低下的；简陋的 vt. 使谦恭； 使卑下||
+cliff|/klif/|n. 悬崖， 峭壁||
+plausible|/ˈplɒːzibl/|adj. 似有道理的， 似乎正确的， 貌似可信的||
+staircase|/ˈstєəkeis/|n. 楼梯||
+flip|/flip/|adj. 〈口〉无理的， 轻率的， 轻浮的 vt. 快速翻动，转动 n. 捻掷，轻抛；轻拍||
+barricade|/ˌbæriˈkeid/|n. 路障，栅栏，障碍 vt. 设路障于， 挡住||
+provocative|/prəˈvɒkətiv/|adj. 挑衅的， 煽动的， 刺激的； 挑逗的||
+committee|/kəˈmiti/|n. 委员会， 全体委员||
+posture|/ˈpɒstʃə/|vi. 摆出姿势， 装模作样 n. 姿势，姿态；看法，态度||
+suite|/swiːt/|n. 套间； 一套家具； 套， 组， 系列||
+consultant|/kənˈsʌltənt/|n. 顾问； 会诊医师， 专科医生||
+disguise|/disˈgaiz/|vt. 假扮，化装，伪装；掩盖，掩饰 n. 用来伪装的东西； 伪装， 掩饰||
+facet|/ˈfæsit/|n. 一个方面； 面||
+liberal|/ˈlibərəl/|adj. 心胸宽大的， 慷慨的； 自由的， 自由主义的||
+surgery|/ˈsəːdʒəri/|n. 外科， 外科手术； 手术室||
+harmony|/ˈhɑːməni/|n. 调和； 协调； 和谐||
+resolve|/riˈzɒlv/|v. 决定；解决；分解 n. 决心||
+deadly|/ˈdedli/|adv. 非常， 极度地 adj. 致死的，致命的；不共戴天的；极度的，十足的||
+compute|/kəmˈpjuːt/|v. 计算， 估算||
+huddle|/ˈhʌdl/|vi. 聚集在一起，挤作一团；把身子蜷成一团，蜷缩 vt. 使聚集在一起 n. 挤在一起的人； 一堆杂乱的东西||
+intersection|/ˌintəˈsekʃən/|n. 道路交叉口， 交点||
+fantasy|/ˈfæntəsi/|n. 想象， 幻想； 想象的产物||
+external|/ikˈstəːnl/|adj. 外部的， 外面的||
+provided|/prəˈvaidid/|conj. 假如， 若是||
+instrument|/ˈinstrumənt/|n. 仪器， 工具； 乐器||
+medium|/ˈmiːdiəm/|adj. 中等的 n. 媒质，媒介物；传导体||
+lens|/lenz/|n. 透镜， 镜片； 镜头||
+envisage|/inˈvizidʒ/|vt. 想象， 设想||
+motivate|/ˈməutiveit/|vt. 作为…的动机； 激励， 激发||
+multiply|/ˈmʌltiplai/|v. 增加， 繁殖； 乘||
+approval|/əˈpruːvl/|n. 赞成， 同意； 认可， 批准||
+mobile|/ˈməubil/|adj. 运动的；流动的；多变的 n. 移动电话||
+multiple|/ˈmʌltipl/|adj. 复合的；多重的，多样的 n. 倍数||
+expose|/ikˈspəuz/|vt. 使暴露， 揭露||
+permissible|/pəˈmisəbl/|adj. 可允许的， 许可的||
+cancer|/ˈkænsə/|n. 癌， 癌症， 肿瘤||
+atlas|/ˈætləs/|n. 地图集||
+invisible|/inˈvizəbl/|adj. 看不见的， 无形的||
+focus|/ˈfəukəs/|v. 聚焦；集中 n. 焦点， 中心||
+exaggeration|/ig.zædʒəˈreiʃən/|n. 夸张； 夸大之词||
+peg|/peg/|n. 小钉，栓，挂物钉；桩 vt. 用钉子钉， 用钉固定； 限定； 将…看成， 将…归入||
+myth|/miθ/|n. 杜撰出来的人； 神话||
+implication|/ˌimpliˈkeiʃən/|n. 含意， 暗示， 暗指； 卷入， 牵连||
+cordial|/ˈkɒːdjəl/|adj. 热情友好的， 热诚的||
+timid|/ˈtimid/|adj. 羞怯的， 胆小的||
+loyalty|/ˈlɒiəlti/|n. 忠诚， 忠心||
+reform|/riˈfɒːm/|n. n&v. 改革， 改良， 改造； 改正， 改过自新||
+install|/inˈstɒːl/|vt. 安装， 设置； 使就职， 任命||
+ensue|/enˈsuː/|vi. 接着发生， 接踵而来， 因而产生||
+indication|/ˌindiˈkeiʃən/|n. 指出， 指示； 迹象， 暗示||
+ceramic|/siˈræmik/|adj. 陶器的 n. 陶瓷器||
+queer|/kwiə/|adj. 奇怪的， 异常的； 不舒服的， 眩晕的||
+enlightenment|/inˈlaitmənt/|n. 启发， 开导； 开明， 文明||
+booklet|/ˈbuklit/|n. 小册子||
+magnificent|/mægˈnifisnt/|adj. 壮丽的， 华丽的； 极好的||
+syndrome|/ˈsindrəum/|n. 综合病症， 综合症状； 一系列表现||
+meadow|/ˈmedəu/|n. 草地||
+premier|/ˈpriːmjə/|adj. 首要的， 首位的， 首次的 n. 总理，首相||
+intellectual|/ˌintəˈlektʃuəl/|adj. 智力的 n. 知识分子||
+pastry|/ˈpeistri/|n. 油酥面团， 酥皮糕点||
+messenger|/ˈmesindʒə/|n. 送信人， 信使||
+disable|/disˈeibl/|vt. 丧失能力， 伤残||
+entity|/ˈentiti/|n. 实体， 独立存在体， 实际存在物||
+prohibit|/prəˈhibit/|vt. 禁止， 不准||
+fuel|/ˈfjuəl/|n. 燃料，燃料剂 vt. 给…加燃料； 刺激||
+tempo|/ˈtempəu/|n. 速度； 节奏， 行进速度||
+crawl|/krɒːl/|n. n&v. 爬行， 蠕动； 缓慢行进||
+function|/ˈfʌŋkʃən/|vi. 工作， 运行； 起作用 n. 功能，职务；【数】函数；重大聚会||
+stock|/stɒk/|v. 储备 adj. 常用的， 常备的 n. 原料，库存品；股本，公债；世系，血统；汤汁；家畜，牲畜||
+comparison|/kəmˈpærisn/|n. 比较， 对照； 比拟， 比喻||
+surge|/səːdʒ/|vi. 蜂拥而出；洋溢，奔放；汹涌，奔腾 n. 洋溢， 奔放； 急剧上升， 猛增； 浪涛般汹涌奔腾||
+swap|/swɒp/|n. n&v. 交换||
+tick|/tik/|vi. 发出滴答声 n. 记号，勾号；滴答声 vt. 给…标记号||
+basis|/ˈbeisis/|n. 基础， 根据； 原则||
+successive|/səkˈsesiv/|adj. 连续的， 接连的||
+paperback|/ˈpeipəbæk/|n. 平装本， 简装本||
+rarely|/ˈrєəli/|adv. 不常， 难得||
+hawk|/hɒːk/|n. 鹰，隼；“鹰派”人物 vt. 叫卖， 兜售||
+despise|/diˈspaiz/|vt. 鄙视， 看不起||
+levy|/ˈlevi/|vt. 征收 n. 征税， 税款||
+intimidate|/inˈtimideit/|vt. 恐吓， 威胁||
+effective|/iˈfektiv/|adj. 有效的； 有影响的||
+unity|/ˈjuːniti/|n. 单一， 统一， 团结； 和睦， 协调||
+catastrophe|/kəˈtæstrəfi/|n. 大灾难， 灾祸||
+design|/diˈzain/|vt. 设计；预定，指定 n. 设计， 构想； 图样； 企图||
+coincidence|/kəuˈinsidəns/|n. 巧合， 巧事； 一致， 符合||
+bust|/bʌst/|vi. 爆裂，坏掉 vt. 打破，打碎 n. 胸像， 半身像； 胸部， 胸围||
+skull|/skʌl/|n. 颅骨， 脑壳||
+hysterical|/hisˈterikəl/|adj. 情绪异常激动的， 歇斯底里般的||
+lane|/lein/|n. 小路， 跑道； 航道， 航线||
+ammunition|/ˌæmjuˈniʃən/|n. 弹药， 军火||
+chief|/tʃiːf/|adj. 主要的，为首的；总的 n. 首领， 长官； 酋长， 族长||
+foremost|/ˈfəuməust/|adj. 最好的， 最著名的， 最重要的||
+despite|/diˈspait/|prep. 不管， 不顾||
+consecutive|/kənˈsekjutiv/|adj. 连续的， 连贯的||
+groan|/grəun/|vi. 呻吟，抱怨；发出呻吟般的声音 n. 呻吟， 抱怨； 呻吟般的声音||
+industrial|/inˈdʌstriəl/|adj. 工业的， 产业的||
+stable|/ˈsteibl/|adj. 稳定的，不变的；沉稳的，持重的 n. 厩， 马厩， 牛棚||
+respond|/riˈspɒnd/|vi. 回答， 答复； 作出反应， 响应||
+incident|/ˈinsidənt/|n. 发生的事， 事件||
+lame|/leim/|adj. 跛的， 瘸的； 站不住脚的， 差劲的； 蹩脚的||
+tub|/tʌb/|n. 桶， 塑料杯， 纸杯； 盆， 洗澡盆， 浴缸||
+lieutenant|/lefˈtenənt/|n. 陆军中尉； 海军上尉||
+grieve|/griːv/|vi. 感到悲痛，伤心 vt. 使伤心， 为…而伤心||
+pact|/pækt/|n. 契约， 协定， 条约||
+notation|/nəuˈteiʃən/|n. 记号， 标记法||
+recycle|/ˌriːˈsaikl/|vt. 回收利用||
+element|/ˈelimənt/|n. 成分， 要素， 元素； 基础， 纲要； 自然力||
+exclaim|/iksˈkleim/|vi. 呼喊， 惊叫||
+recognize|/ˈrekəgnaiz/|vt. 认出， 识别； 承认， 确认， 认可； 赏识， 表彰， 报偿||
+restraint|/riˈstreint/|n. 抑制， 限制， 克制； 约束措施， 约束条件||
+pollutant|/pəˈluːtənt/|n. 污染物质||
+molecule|/ˈmɒlikjuːl/|n. 分子||
+diligent|/ˈdilidʒənt/|adj. 勤勉的， 勤奋的||
+dread|/dred/|vt. 担忧，忧虑；惧怕 n. 担忧， 畏惧||
+scrutiny|/ˈskruːtini/|n. 详细检查， 仔细观察||
+chase|/tʃeis/|n. n&vt. 追逐， 追赶， 追求||
+divorce|/diˈvɒːs/|n. 离婚，离异 vt. 离婚； 分离， 脱离||
+tariff|/ˈtærif/|n. 关税， 税率； 价目表， 收费表||
+graphic|/ˈgræfik/|adj. 生动的， 形象的； 绘画的， 文字的， 图表的||
+retention|/riˈtenʃən/|n. 保留， 保持||
+creation|/kriːˈeiʃən/|n. 创造， 创建； 创造的作品， 产物； 宇宙， 天地万物||
+dodge|/dɒdʒ/|vi. 闪身躲开 vt. 回避，逃避 n. 托辞， 伎俩； 躲闪， 躲避||
+inhibit|/inˈhibit/|vt. 阻止， 妨碍， 抑制||
+refresh|/riˈfreʃ/|v. 振作精神， 恢复活力||
+disclose|/disˈkləuz/|vt. 揭露， 泄露， 透露||
+clan|/klæn/|n. 宗族， 家族||
+economical|/ˌiːkəˈnɒmikəl/|adj. 节约的； 经济学的||
+prosperous|/ˈprɒspərəs/|adj. 繁荣的， 兴旺的||
+polish|/ˈpɒliʃ/|vt. 磨光；修改，润色，使优美 n. 擦光剂||
+reassess|/ˌriːəˈses/|vt. 再评价||
+cabinet|/ˈkæbinit/|n. 橱， 柜； 内阁||
+evoke|/iˈvəuk/|vt. 唤起， 引起， 使人想起||
+insurance|/inˈʃurəns/|n. 保险； 保险费||
+inferiority|/in.fiəriˈɒriti/|n. 自卑； 次等||
+glare|/glєə/|vi. 怒目而视；发射强光，发出刺眼的光线 n. 强光； 怒视， 瞪眼； 炫耀， 张扬||
+compile|/kəmˈpail/|vt. 汇编； 编制， 编纂||
+vitality|/vaiˈtæliti/|n. 活力； 生机， 元气||
+donation|/dəuˈneiʃən/|n. 捐款， 捐赠物； 捐赠， 赠送||
+radiate|/ˈreidieit/|v. 发出， 辐射； 流露， 显示||
+given|/ˈgivən/|adj. 规定的，特定的；假设的，已知的；有癖好的，有倾向的 prep. 考虑到||
+pastime|/ˈpæstaim/|n. 消遣， 娱乐||
+prosecute|/ˈprɒsikjuːt/|vi. 起诉， 告发 vt. 对…提起公诉，告发，检举；继续从事||
+batch|/bætʃ/|n. 一批， 一组， 一群； 一批生产量||
+verbal|/ˈvəːbl/|adj. 口头的； 用言辞的， 用文字的； 动词的||
+solicitor|/səˈlisitə/|n. 初级律师， 事务律师||
+proximity|/prɒkˈsimiti/|n. 接近， 邻近||
+lash|/læʃ/|v. 将系牢；鞭打，抽打；猛烈打击；猛烈抨击，严厉斥责 n. 鞭打； 假睫毛； 鞭梢||
+predestine|/priːˈdestin/|vt. 预先确定； 注定||
+chant|/tʃænt. tʃɑːnt/|vt. 反复有节奏地喊叫；吟诵，咏唱 n. 反复有节奏的喊叫； 赞美诗， 圣歌||
+capsule|/ˈkæpsjuːl/|n. 胶囊； 航天舱， 密封舱||
+concept|/ˈkɒnsept/|n. 概念， 观念； 设想||
+resistant|/riˈzistənt/|adj. 抵抗的； 抗…的， 耐…的||
+ozone|/ˈəuzəun/|n. 臭氧||
+disaster|/diˈzɑːstə/|n. 灾难， 灾祸， 天灾； 彻底的失败||
+cocktail|/ˈkɒkteil/|n. 鸡尾酒； 餐前开胃小吃； 混合物||
+disease|/diˈziːz/|n. 病， 疾病； 不健全， 弊端||
+calcium|/ˈkælsiəm/|n. 钙||
+suspicion|/səˈspiʃən/|n. 怀疑， 疑心， 猜疑； 一点儿， 少量||
+refusal|/riˈfjuːzl/|n. 拒绝||
+disposable|/disˈpəuzəbl/|adj. 可任意使用的 n. 一次性物品， 不回收物品||
+fund|/fʌnd/|n. 资金，基金；存款 vt. 为…提供资金||
+recipient|/riˈsipiənt/|n. 接受者， 接收者||
+gland|/glænd/|n. 腺||
+premise|/ˈpremis/|n. 房屋和地基， 经营场址； 前提， 假设||
+tenant|/ˈtenənt/|n. 房客， 佃户||
+batter|/ˈbætə/|v. 连续猛击 n. 面糊||
+heritage|/ˈheritidʒ/|n. 遗产； 继承物； 传统||
+supreme|/sjuˈpriːm/|adj. 最高的， 最大的； 极度的， 最重要的||
+slope|/sləup/|v. 倾斜 n. 倾斜，斜面||
+regenerate|/riˈdʒenəreit/|vi. 新生， 再生， 起革新作用 vt. 使新生，重建，改革，革新||
+terrific|/təˈrifik/|adj. 极妙的； 极大的； 令人恐惧的||
+standpoint|/ˈstændpɒint/|n. 立场， 观点||
+primary|/ˈpraiməri/|adj. 首要的， 主要的； 基本的； 最初的， 初级的||
+layer|/ˈleiə/|n. 层， 层次||
+assure|/əˈʃuə/|vt. 使确信； 确保， 向…保证||
+pretext|/ˈpriːtekst/|n. 借口， 托辞||
+tumble|/tʌmbl/|vi. 跌倒，摔下，滚下；翻滚；暴跌；不由自主地卷入 n. 跌倒， 摔倒||
+merely|/ˈmiəli/|adv. 仅仅， 只不过||
+contradiction|/ˌkɒntrəˈdikʃən/|n. 矛盾， 不一致； 否认， 反驳||
+wealth|/welθ/|n. 财富； 财产； 丰富||
+wallet|/ˈwɒlit/|n. 皮夹子||
+survive|/səˈvaiv/|vi. 活下来，继续存在；幸免于 vt. 从中挺过来； 从…逃出； 比…活得长||
+desire|/diˈzaiə/|vt. 想要，渴望 n. 愿望， 欲望||
+efficient|/iˈfiʃənt/|adj. 效率高的； 有能力的||
+unify|/ˈjuːnifai/|vt. 使联合， 统一； 使相同， 使一致||
+muddy|/ˈmʌdi/|adj. 泥泞的，沾满烂泥的；灰暗的，暗淡的；模糊的，糊涂的 vt. 使沾上烂泥； 使显得扑朔迷离||
+dole|/dəul/|n. 救济，救济金 vt. 发放， 发给||
+invaluable|/inˈvæljuəbl/|adj. 非常宝贵的， 极为贵重的， 无价的||
+fiction|/ˈfikʃən/|n. 小说； 虚构， 杜撰||
+cucumber|/ˈkjuːkəmbə/|n. 黄瓜||
+emphasis|/ˈemfəsis/|n. 强调； 重视； 重要性||
+interrupt|/ˌintəˈrʌpt/|v. 打断， 中止； 打扰||
+necessitate|/niˈsesiteit/|vt. 成为必要， 需要||
+orthodox|/ˈɒːθədɒks/|adj. 传统的； 正统的， 正宗的||
+obtain|/əbˈtein/|vi. 通用， 流行； 存在 vt. 获得||
+statesman|/ˈsteitsmən/|n. 国务活动家， 政治家||
+porch|/pɒːtʃ/|n. 门廊||
+sacrifice|/ˈsækrifais/|n. n&v. 牺牲， 舍身； 献祭， 供奉； 祭品||
+illegal|/iˈliːgəl/|adj. 不合法的， 非法的||
+corps|/kɒː/|n. 队， 部队； 一组||
+sustain|/səˈstein/|vt. 保持， 使持续下去； 供养， 维持； 支持， 支撑； 经受， 遭受||
+outcry|/ˈautkrai/|n. 大声疾呼， 呐喊； 强烈抗议||
+principal|/ˈprinsipəl/|adj. 最重要的，主要的 n. 负责人， 校长； 资本， 本金； 主要演员， 主角||
+exceedingly|/ikˈsiːdiŋli/|adv. 极端地， 非常||
+relief|/riˈliːf/|n. 轻松， 宽慰； 缓解， 减轻， 解除； 使得到调剂； 接替， 替下||
+process|/ˈprɒses/|n. 过程；制作方法；程序 vt. 加工， 办理||
+revenge|/riˈvendʒ/|n. 报复，报仇 vt. 为…报仇， 报…之仇||
+restore|/riˈstɒː/|vt. 恢复， 使恢复； 修复， 整修； 归还， 交还||
+distill|/disˈtil/|vt. 蒸馏， 用蒸馏法提取； 吸取， 提炼||
+concentration|/ˌkɒnsənˈtreiʃən/|n. 集中； 专注， 专心； 浓缩； 浓度||
+stack|/stæk/|n. 堆，垛 vt. 堆积， 堆放于||
+radioactive|/ˌreidiəuˈæktiv/|adj. 放射性的， 有辐射能的||
+impulsive|/imˈpʌlsiv/|adj. 冲动的||
+prime|/praim/|adj. 首要的；最好的 n. 青春；全盛时期 vt. 使准备好||
+loyal|/ˈlɒiəl/|adj. 忠诚的， 忠心的||
+paralysis|/pəˈrælisis/|n. 麻痹， 瘫痪， 中风； 无能， 无力||
+court|/kɒːt/|n. 法院， 法庭； 庭院； 宫廷； 球场||
+chapel|/ˈtʃæpəl/|n. 小教堂， 祈祷室||
+venture|/ˈventʃə/|vi. 冒险； 大胆行事 n. 风险投资，风险项目 vt. 拿…冒险；敢于||
+enthusiasm|/inˈθjuːziæzəm/|n. 热情， 热心， 热忱； 巨大兴趣||
+corpse|/kɒːps/|n. 死尸， 尸体||
+willful|/ˈwilful/|adj. 故意的， 特意的||
+relative|/ˈrelətiv/|adj. 有关系的，相对的 n. 亲属， 亲戚||
+compare|/kəmˈpєə/|vt. 比较， 对照； 把…比作||
+depict|/diˈpikt/|vt. 描绘， 描述||
+characteristic|/ˌkærəktəˈristik/|adj. 特有的，典型的 n. 特性||
+involvement|/inˈvɔlvmənt/|n. 连累； 包含||
+comet|/ˈkɒmit/|n. 彗星||
+deadline|/ˈdedlain/|n. 最后期限||
+bully|/ˈbuli/|n. 恃强欺弱者 vt. 威吓， 欺负||
+medieval|/ˌmediˈiːvl/|adj. 中世纪的； 中古的||
+involve|/inˈvɒlv/|vt. 使卷入， 牵涉； 包含， 含有||
+pistol|/ˈpistl/|n. 手枪||
+mutter|/ˈmʌtə/|n. n&v. 轻声低语； 小声抱怨||
+series|/ˈsiəriːz/|n. 一系列， 连续； 丛书， 连续剧||
+junk|/dʒʌŋk/|n. 废旧物品，破烂 vt. 丢弃， 废弃||
+maximum|/ˈmæksimən/|adj. 最大的； 最高的； 顶点的 n. 最大量；顶点||
+imaginative|/iˈmædʒinətiv/|adj. 富有想象力的， 爱想象的||
+penguin|/ˈpengwin/|n. 企鹅||
+represent|/ˌrepriˈzent/|vt. 作为…的代表， 表示， 象征； 描绘， 表现||
+masterpiece|/ˈmɑːstəpiːs/|n. 杰作||
+compete|/kəmˈpiːt/|vi. 比赛， 竞争， 对抗||
+emergency|/iˈməːdʒənsi/|n. 紧急情况， 突然事件||
+interpersonal|/ˌintəˈpəːsənəl/|adj. 人与人之间的， 关于人与人之间关系的||
+exemplary|/igˈzempləri/|adj. 可作楷模的， 典范的||
+layoff|/ˈleiɒf/|n. 解雇； 裁员； 歇工期， 停工期||
+considerate|/kənˈsidərit/|adj. 考虑周到的， 体贴的， 体谅的||
+glamor|/ˈglæmə/|n. 魅力， 诱惑力||
+legal|/ˈliːgəl/|adj. 法律的； 合法的||
+midst|/midst/|n. 中部； 中间； 当中||
+disintegration|/dis.intiˈgreiʃən/|n. 破裂， 分裂； 瓦解||
+sightseeing|/ˈsaitsiːiŋ/|n. 观光， 游览||
+planet|/ˈplænit/|n. 行星||
+exhaust|/igˈzɒːst/|vt. 使筋疲力尽，用尽；详尽论述 n. 排气装置； 废气||
+soluble|/ˈsɒljubl/|adj. 可溶的； 可解决的||
+feast|/fiːst/|vi. 尽情地吃， 宴饮； 参加宴会 n. 盛宴，筵席；节日||
+armor|/ˈɑːmə/|n. 盔甲， 装甲； 保护物||
+acceptance|/əkˈseptəns/|n. 接受， 承认； 容忍||
+beneficial|/ˌbeniˈfiʃəl/|adj. 有利的， 有益的||
+confusion|/kənˈfjuːʒən/|n. 困惑， 糊涂； 混淆； 骚乱||
+additional|/əˈdiʃənəl/|adj. 附加的， 追加的||
+worthy|/ˈwəːði/|adj. 有价值的， 值得的||
+primarily|/ˈpraimərili/|adv. 首先， 主要地||
+telecommunications||n. 通信， 电信||
+outward|/ˈautwəd/|adv. 向外地 adj. 外面的，外表的||
+priest|/priːst/|n. 神父， 牧师||
+monitor|/ˈmɒnitə/|n. 班长；监视器，检测器；显示器 vt. 监听， 检测||
+utopian|/juːˈtəupiən/|adj. 乌托邦的； 理想的||
+tame|/teim/|adj. 驯服的，顺从的；沉闷的，乏味的 vt. 制服， 控制并利用； 驯化， 驯服||
+universe|/ˈjuːnivəːs/|n. 宇宙， 世界； 领域， 范围||
+idiom|/ˈidiəm/|n. 习语， 成语； 风格， 特色||
+diplomat|/ˈdipləmæt/|n. 外交官， 外交家； 有交际手腕的人， 圆滑的人||
+sparkle|/ˈspɑːkl/|vi. 发光，闪耀，闪烁；活跃，焕发 n. 闪光， 闪耀， 闪烁； 活力， 生气||
+staple|/ˈsteipl/|adj. 主要的； 经常需要的 n. 订书钉，U形钉；主食；主要产品 vt. 用订书钉订||
+construct|/kənˈstrʌkt/|vt. 建造； 构思 n. 建筑物； 构想； 观念||
+rivalry|/ˈraivlri/|n. 竞争， 竞赛； 对抗||
+relish|/ˈreliʃ/|vt. 享受，从…中获得乐趣 n. 享受， 滋味， 乐趣； 调味品||
+fluorescent|/ˌfluəˈresənt/|adj. 荧光的， 发荧光的||
+navigation|/ˌnæviˈgeiʃən/|n. 航行， 航海， 航空； 导航， 领航||
+gauge|/geidʒ/|n. 测量仪表；厚度，直径；规格、尺寸 vt. 估计， 判断； 计量， 度量||
+oriental|/ˌɒːriˈentl/|adj. 东方的； 东方人的； 东方文化的||
+electrical|/iˈlektrikəl/|adj. 电的； 电气科学的||
+protest|/prəˈtest/|v. ['prəutest] n. 抗议， 反对||
+sensitive|/ˈsensitiv/|adj. 敏感的， 灵敏的； 神经过敏的， 容易生气的； 易受伤害的||
+classification|/ˌklæsifiˈkeiʃən/|n. 分类， 分级， 分类法； 类别， 级别||
+brew|/bruː/|vi. 冲泡；酝酿，行将发生 vt. 酿造；冲泡 n. 冲泡的饮料||
+vacant|/ˈveikənt/|adj. 空的， 未被占用的； 空缺的； 茫然的， 空虚的||
+curse|/kəːs/|v. 诅咒，咒骂，天谴 n. 祸害， 祸根； 咒骂， 诅咒， 咒语||
+legitimate|/liˈdʒitimət/|adj. 合情合理的；合理的，法律认可的 vt. 使合法||
+sieve|/siv/|n. 筛子，漏勺 vt. 筛， 滤||
+status|/ˈsteitəs/|n. 地位， 身份； 情形， 状况||
+machinery|/məˈʃiːnəri/|n. 机器， 机械||
+shield|/ˈʃiːld/|n. 防护物，护罩；盾 vt. 保护， 防护||
+bibliography|/ˌbibliˈɒgrəfi/|n. 参考书目； 书目||
+stream|/striːm/|v. 流出， 涌出 n. 河，溪流；一股，一串||
+recur|/riˈkəː/|vi. 再发生， 重现||
+coalition|/ˌkəuəˈliʃən/|n. 结合体， 同盟； 结合， 联合||
+crime|/kraim/|n. 罪， 罪行， 犯罪||
+leisure|/ˈliːʒə/|n. 空闲时间； 悠闲||
+segregate|/ˈsegrigeit/|vt. 使隔离， 使分开||
+withhold|/wiðˈhəuld/|vt. 拒绝， 不给； 抑制， 制止||
+discreet|/disˈkriːt/|adj. 谨慎的， 慎重的， 审慎的||
+instance|/ˈinstəns/|n. 例子， 实例， 事例||
+bonus|/ˈbəunəs/|n. 奖金， 红利； 额外给予的东西||
+aisle|/ail/|n. 过道， 通道||
+convene|/kənˈviːn/|vi. 开会，集合 vt. 召集||
+arrangement|/əˈreindʒmənt/|n. 整理， 排列； 安排； 准备工作||
+supplementary|/ˌsʌpliˈmentəri/|adj. 增补的， 补充的||
+grain|/grein/|n. 谷物， 谷粒， 颗粒； 少量， 微量||
+oxygen|/ˈɒksədʒən/|n. 氧， 氧气||
+intensive|/inˈtensiv/|adj. 加强的； 精耕细作的||
+ideal|/aiˈdiəl/|adj. 理想的，观念的，空想的 n. 理想， 理想的东西||
+definitive|/diˈfinitiv/|adj. 最可靠的， 权威性的； 决定性的||
+streak|/striːk/|vi. 飞跑，疾驶 n. 条纹，条痕；个性特征；一阵子，一连串 vt. 在…上加条纹||
+background|/ˈbækgraund/|n. 出身背景， 经历； 背景资料； 背景， 底子||
+transit|/ˈtrænsit/|n. 运输， 载运||
+nonetheless|/ˌnʌnðəˈles/|adv. 尽管如此， 依然， 然而||
+dispose|/disˈpəuz/|v. 去掉， 销毁； 处理， 解决； 使倾向于||
+glow|/gləu/|vi. 发光； 燃烧 n. 白热光；脸红；激情||
+differentiation|/ˌdifərenʃiˈeiʃən/|n. 区别||
+cocaine|/kəˈkein/|n. 可卡因， 古柯碱||
+racket|/ˈrækit/|n. 喧嚷， 吵闹； 敲诈， 勒索， 诈骗； 球拍||
+sour|/ˈsauə/|adj. 酸的；馊的，酸味的；脾气坏的 v. 变酸， 变馊； 变得乖戾||
+justification|/ˌdʒʌstifiˈkeiʃən/|n. 正当的理由， 借口||
+immune|/iˈmjuːn/|adj. 免疫的， 有免疫力的， 不受影响的； 免除的， 豁免的||
+brochure|/ˈbrəuʃə/|n. 小册子||
+rotary|/ˈrəutəri/|adj. 旋转的， 转动的||
+dub|/dʌb/|vt. 给…起绰号， 把…称为； 为配音， 译制||
+extraordinary|/ikˈstrɒːdənəri/|adj. 非同寻常的， 特别的||
+witness|/ˈwitnis/|n. 证据；目击者，证人 vt. 目击； 为…作证， 证明||
+mere|/miə/|adj. 仅仅的， 纯粹的||
+evident|/ˈevidənt/|adj. 明显的， 明白的||
+suburb|/ˈsʌbəːb/|n. 郊区， 郊外， 近郊||
+annoy|/əˈnɒi/|vt. 使恼怒； 打搅||
+profess|/prəˈfes/|vt. 表示， 承认； 宣称信仰||
+psychological|/ˌsaikəˈlɒdʒikəl/|adj. 心理的||
+outfit|/ˈautfit/|n. 全套服装； 一组人； 全套装备， 全套工具||
+reassure|/ˌriːəˈʃuə/|vt. 使放心||
+bang|/bæŋ/|v. 猛击， 猛撞； 发出砰的一声， 砰砰地响； 砰地敲 n. 巨响；枪声；猛击||
+magnetic|/mægˈnetik/|adj. 磁的； 有吸引力的||
+cholesterol|/kəˈlestərɒl/|n. 胆固醇||
+band|/bænd/|n. 乐队；群，伙；带；条纹；波段 vt. 用带绑扎||
+setback|/ˈsetbæk/|n. 挫折， 倒退， 失败||
+symbolic|/simˈbɒlik/|adj. 符号的； 象征性的||
+execute|/ˈeksikjuːt/|vt. 将…处死； 实施||
+booth|/buːθ/|n. 小房间， 公用电话亭， 岗亭； 售货棚， 货摊||
+processing|/prəuˈsesiŋ/|n. 处理||
+sober|/ˈsəubə/|adj. 未醉的，有节制的；严肃的，持重的；素淡的，暗淡的 v. 醒酒， 清醒||
+crystallize|/ˈkristəlaiz/|v. 结晶； 变得清晰而明确； 使具体化||
+religious|/riˈlidʒəs/|adj. 宗教的； 笃信宗教的， 虔诚的||
+shelter|/ˈʃeltə/|v. 掩蔽， 躲避， 庇护 n. 掩蔽处，躲避处；掩蔽，保护||
+outset|/ˈautset/|n. 开始， 开端||
+fundamental|/ˌfʌndəˈmentəl/|adj. 基础的，基本的 n. 基本原则||
+cute|/kjuːt/|adj. 漂亮的， 娇小可爱的； 聪明伶俐的， 精明的||
+nominal|/ˈnɒminl/|adj. 名义上的， 有名无实的； 很少的， 象征性的； 名词性的||
+glance|/ˈglɑːns/|vi. 看一下 n. 一瞥||
+galaxy|/ˈgæləksi/|n. 星系； 银河系， 银河； 一群||
+equality|/iːˈkwɒliti/|n. 等同； 平等； 相等||
+destruction|/diˈstrʌkʃən/|n. 破坏， 毁灭； 消灭||
+expression|/ikˈspreʃən/|n. 词语； 表达， 表情||
+reaction|/riˈækʃən/|n. 反应， 反作用||
+weary|/ˈwiəri/|vi. 厌烦， 不耐烦 adj. 疲劳的，疲倦的；使人疲劳的，令人厌倦的||
+swamp|/swɒmp/|n. 沼泽 vt. 淹没， 浸没； 难倒， 压倒||
+peninsula|/piˈninsjulə/|n. 半岛||
+extensive|/ikˈstensiv/|adj. 广阔的； 广泛的||
+residential|/ˌreziˈdenʃəl/|adj. 居住的， 住宅的； 寄宿的， 住在住所的||
+definitely|/ˈdefinitli/|adv. 一定地， 明确地||
+stab|/stæb/|n. n&v. 刺， 戳||
+collaboration|/kə.læbəˈræʃən/|n. 合作， 协作； 勾结||
+glide|/glaid/|n. 滑行， 滑动； 滑翔||
+devote|/diˈvəut/|vt. 将…奉献给， 把…专用||
+crumble|/ˈkrʌmbl/|vi. 崩溃， 瓦解 vt. 弄碎||
+abortion|/əˈbɒːʃən/|n. 流产， 堕胎||
+salvation|/sælˈveiʃə/|n. 拯救， 解救； 解救措施||
+instinct|/ˈinstiŋkt/|n. 本能； 直觉， 生性||
+cannon|/ˈkænən/|n. 加农炮， 大炮， 火炮||
+invest|/inˈvest/|v. 投资， 投入； 授予||
+reputation|/ˌrepjuˈteiʃən/|n. 名誉， 名气， 名声||
+project|/ˈprɒdʒekt/|v. 伸出； 投射； 放映 n. 方案， 计划； 课题， 项目； 工程||
+independence|/ˌindiˈpendəns/|n. 独立； 自主； 自立||
+loom|/luːm/|vi. 阴森地逼近， 隐现； 即将来临 n. 织布机||
+stationary|/ˈsteiʃ(ə)nəri/|adj. 固定的， 静止不动的||
+impatient|/imˈpeiʃənt/|adj. 不耐烦的， 急躁的； 热切的， 急切的||
+invert|/inˈvəːt/|vt. 使倒转， 使倒置， 使颠倒||
+discrete|/disˈkriːt/|adj. 分离的， 不相关联的||
+psychiatrist|/saiˈkaiətrist/|n. 精神科医生， 精神病专家||
+squad|/skwɒd/|n. 班， 小队， 小组||
+disrupt|/disˈrʌpt/|vt. 使中断； 扰乱||
+sergeant|/ˈsɑːdʒənt/|n. 中士， 警官||
+delusion|/diˈluːʒən/|n. 欺骗； 哄骗||
+mass|/mæs/|adj. 大量的，大规模的 v. 聚集， 集中 n. 众多，大量；团，块，堆；群众；质量||
+update|/ʌpˈdeit/|vt. 更新；使现代化 n. 最新信息||
+renaissance|/riˈneisəns/|n. 文艺复兴， 文艺复兴时期； 复兴， 再生||
+poisonous|/ˈpɒizənəs/|adj. 有毒的； 恶毒的||
+condemn|/kənˈdem/|vt. 谴责， 指责； 判…刑， 宣告…有罪||
+definition|/ˌdefiˈniʃən/|n. 定义， 释义， 定界； 清晰， 鲜明||
+refuge|/ˈrefjuːdʒ/|n. 庇护所， 避难处； 庇护||
+dramatic|/drəˈmætik/|adj. 引人注目的， 激动人心的； 戏剧的||
+corrode|/kəˈrəud/|v. 腐蚀， 侵蚀||
+spine|/spain/|n. 脊柱， 脊椎； 刺， 刺毛； 书脊||
+parasite|/ˈpærəsait/|n. 寄生生物； 寄生虫||
+imaginary|/iˈmædʒinəri/|adj. 想象中的， 假想的||
+disgust|/disˈgʌst/|n. n&vt. 厌恶， 憎恶||
+desirable|/diˈzairəbl/|adj. 吸引人的， 可取的||
+consist|/kənˈsist/|vi. 由…组成； 在于； 一致||
+critic|/ˈkritik/|n. 批评家， 爱挑剔的人||
+preliminary|/priˈliminəri/|adj. 预备的，初步的 n. 初步做法， 起始行为||
+profession|/prəˈfeʃən/|n. 职业； 公开表示||
+van|/væn/|n. 大篷车， 运货车||
+discrepancy|/disˈkrepənsi/|n. 不符合， 不一致||
+refund|/ˈriːfʌnd/|n. 退款 vt. 退还||
+remnant|/ˈremnənt/|n. 残留部分||
+internal|/inˈtəːnəl/|adj. 内的， 国内的； 内心的||
+classical|/ˈklæsikl/|adj. 古典的， 经典的||
+substitute|/ˈsʌbstitjuːt/|n. 代替人，代用品 vt. 用…代替||
+moreover|/mɒːˈəuvə/|adv. 而且， 再者， 此外||
+scatter|/ˈskætə/|vt. 撒， 散播； 使散开， 驱散||
+federal|/ˈfedərəl/|adj. 联邦的， 联盟的||
+verify|/ˈverifai/|vt. 证实， 查证， 证明||
+undergo|/ˌʌndəˈgəu/|vt. 经历； 经受， 忍受||
+reward|/riˈwɒːd/|n. 报答，奖赏；报酬，酬金 vt. 报答， 酬谢， 奖励||
+coupon|/ˈkuːpɒn/|n. 礼券， 优惠券； 配给券， 票证||
+inhabit|/inˈhæbit/|vt. 居住于， 栖居于||
+degenerate|/diˈdʒenəreit/|vi. 衰退，堕落，蜕化 adj. 衰退的，堕落的 n. 堕落者||
+nurture|/ˈnəːtʃə/|n. n&vt. 养育， 培育， 滋养||
+culture|/ˈkʌltʃə/|n. 文化， 文明； 教养； 培养； 培养菌||
+paternity|/pəˈtəːniti/|n. 父权， 父子关系||
+pole|/pəul/|n. 杆； 极， 磁极， 电极||
+preferable|/ˈprefərəbl/|adj. 更可取的， 更好的， 更合意的||
+defendant|/diˈfendənt/|n. 被告||
+coarse|/kɒːs/|adj. 粗的， 粗糙的； 粗劣的； 粗俗的||
+imply|/imˈplai/|vt. 暗示， 意指||
+rejection|/riˈdʒekʃən/|n. 拒绝||
+collision|/kəˈliʒən/|n. 碰撞； 冲突， 抵触||
+slogan|/ˈsləugən/|n. 标语， 口号； 广告语||
+tract|/trækt/|n. 传单， 小册子； 大片||
+configuration|/kən.figjuˈreiʃən/|n. 配置， 布局， 构造||
+chunk|/tʃʌŋk/|n. 厚片， 大块； 相当大的部分||
+command|/kəˈmɑːnd/|n. n&vt. 命令， 指挥； 控制||
+performance|/pəˈfɒːməns/|n. 演出； 履行， 执行， 完成； 工作情况， 表现， 工作性能||
+serial|/ˈsiəriəl/|adj. 连续的， 顺序排列的 n. 连续剧，连载故事||
+comic|/ˈkɒmik/|adj. 喜剧的，滑稽的 n. 连环漫画； 喜剧演员||
+vague|/veig/|adj. 不明确的； 含糊的； 暧昧的||
+exception|/ikˈsepʃən/|n. 例外， 除外||
+ego|/ˈegəu. ˈiːgəu/|n. 自我， 自己， 自尊||
+spouse|/spauz/|n. 配偶||
+score|/skɒː/|n. 得分，比数，成绩；二十 vt. 分， 给…打分； 画线于； 获胜||
+isle|/ail/|n. 小岛， 岛||
+graduate|/ˈgrædʒueit/|adj. 研究生的 v. 毕业 n. 毕业生；研究生||
+famine|/ˈfæmin/|n. 饥荒； 严重的缺乏||
+scorn|/skɒːn/|n. 轻蔑，鄙视 vt. 轻蔑， 鄙视； 拒绝， 不屑||
+sulfur|/ˈsʌlfə/|n. 硫||
+visual|/ˈviʒuəl/|adj. 看的， 视觉的||
+terrain|/ˈterein/|n. 地形， 地势||
+instruct|/inˈstrʌkt/|vt. 教， 指示； 通知； 教育||
+economy|/iˈkɒnəmi/|n. 经济； 节约， 节省||
+sprinkle|/ˈspriŋkl/|v. 撒，洒 n. 少量， 少数||
+subculture|/ˈsʌbˌkʌltʃə/|n. 亚文化||
+utility|/juːˈtiliti/|n. 效用， 有用||
+maneuver|/məˈnuːvə/|vi. 设法变动位置； 用策略， 耍花招 n. 谨慎而熟练的动作；策略，花招；演习 vt. 设法使变动位置；操纵，控制||
+dual|/ˈdjuːəl/|adj. 双的， 两重的||
+submarine|/ˈsʌbməriːn/|adj. 水底的， 海底的 n. 潜水艇||
+stump|/stʌmp/|vi. 脚步沉重地走 n. 树桩；残根，残余部分 vt. 把…难住，使为难；在…做巡回演说||
+behavior|/biˈheivjə/|n. 行为， 举止， 表现||
+federation|/fedəˈreiʃən/|n. 联合会； 联邦||
+descend|/diˈsend/|vi. 下来，下降 vt. 走下， 爬下||
+logical|/ˈlɒdʒikəl/|adj. 逻辑的， 合乎常理的||
+reconciliation|/ˌrekənsiliˈeiʃən/|n. 和解， 调和||
+weird|/wiəd/|adj. 古怪的， 离奇的； 怪诞的， 神秘而可怕的||
+overt|/ˈəuvəːt/|adj. 公开的， 不隐蔽的||
+refute|/riˈfjuːt. riː-/|vt. 驳斥， 驳倒||
+register|/ˈredʒistə/|v. 登记， 注册； 指示， 自动记下； 表示， 表达； 注意到， 记住； 把挂号 n. 登记，注册；登记表，注册簿||
+evidence|/ˈevidəns/|n. 根据， 证据； 证人||
+stun|/stʌn/|vt. 使震惊， 使目瞪口呆； 把…打昏， 使昏迷||
+acid|/ˈæsid/|adj. 酸的， 酸性的； 尖刻的， 刻薄的 n. 酸||
+dubious|/ˈdjuːbiəs/|adj. 怀疑的， 犹豫不决的， 无把握的； 有问题的； 靠不住的||
+intuition|/ˌintjuːˈiʃən/|n. 直觉； 由直觉获知的信息||
+artillery|/ɑːˈtiləri/|n. 火炮， 大炮； 炮兵||
+educational|/ˌedjuˈkeiʃənl/|adj. 教育的， 教育性的||
+exquisite|/ˈekskwizit/|adj. 精美的， 精致的； 敏锐的， 有高度鉴赏力的； 剧烈的， 感觉强烈的||
+remedy|/ˈremidi/|n. 补救办法，纠正办法；药品，治疗法 vt. 补救， 纠正； 医治， 治疗||
+cardinal|/ˈkɑːdinəl/|adj. 最重要的； 基本的 n. 红衣主教；【数】基数||
+insist|/inˈsist/|v. 坚持； 坚持要求； 坚决认为||
+fusion|/ˈfjuːʒən/|n. 联合， 合并； 核聚变||
+volume|/ˈvɒljum/|n. 卷， 册， 书卷； 容积， 体积； 音量， 响度||
+mutual|/ˈmjuːtʃuəl/|adj. 相互的； 共同的||
+therefore|/ˈðєəfɒː/|adv. 因此， 所以||
+exchange|/iksˈtʃeindʒ/|n. n&vt. 交换； 交流； 兑换||
+indignant|/inˈdignənt/|adj. 愤怒的， 愤慨的， 义愤的||
+cynical|/ˈsinikəl/|adj. 愤世嫉俗的， 怀疑的||
+scoop|/skuːp/|v. 舀出； 抢在之前报道新闻 n. 勺子；抢先报道的新闻||
+companion|/kəmˈpænjən/|n. 同伴， 共事者； 伴侣||
+culminate|/ˈkʌlmineit/|vi. 告终||
+strand|/strænd/|n. 股，缕；一个组成部分 vt. 使搁浅||
+engine|/ˈendʒin/|n. 引擎， 发动机； 机车||
+linen|/ˈlinin/|n. 日用织品； 亚麻织品， 亚麻布||
+expectancy|/ikˈspektənsi/|n. 预料； 期待； 盼望||
+citizenship|/ˈsitizənʃip/|n. 公民的身份, 公民的职责和权力||
+label|/ˈleibl/|n. 标签，标记，符号 vt. 贴标签于； 把…称为||
+slippery|/ˈslipəri/|adj. 滑的； 狡猾的||
+environment|/inˈvairənmənt/|n. 环境； 外界； 围绕||
+clone|/kləun/|v. 无性繁殖， 克隆 n. 无性繁殖系，克隆；复制品，翻版||
+progressive|/prəˈgresiv/|adj. 前进的； 渐进的； 进行式的||
+exempt|/igˈzempt/|adj. 被免除的， 被豁免的 vt. 免除，豁免||
+physiological|/ˌfiziəˈlɒdʒikl/|adj. 生理的， 生理学的||
+decorate|/ˈdekəreit/|vt. 装饰， 装潢， 修饰||
+tendency|/ˈtendənsi/|n. 趋向， 趋势， 倾向||
+toll|/təul/|v. 敲 n. 过路费，过桥费；伤亡人数，损失||
+moral|/ˈmɒrəl/|adj. 道德的，有道德的 n. 品行， 道德规范； 寓意||
+rig|/rig/|vt. 操纵，垄断；给装配帆及索具；用临时替代材料迅速搭起 n. 船桅的装置， 成套器械||
+similar|/ˈsimilə/|adj. 相似的， 类似的||
+compose|/kəmˈpəuz/|vt. 组成， 构成； 创作， 为…谱曲； 使平静， 使镇静||
+partial|/ˈpɑːʃəl/|adj. 部分的； 不公平的； 偏爱的， 偏袒的||
+confident|/ˈkɒnfidənt/|adj. 确信的， 肯定的； 自信的||
+retain|/riˈtein/|vt. 保留， 保持||
+saleable|/ˈseiləbl/|adj. 适合销售的||
+manufacturer|/ˌmænjuˈfæktʃərə/|n. 制造商， 制造厂||
+defeat|/diˈfiːt/|n. n&vt. 战胜， 挫败||
+valid|/ˈvælid/|adj. 有效的， 正当的； 有根据的， 有理的||
+vacuum|/ˈˈvækjuəm/|v. 收集； 用真空吸尘器打扫 n. 真空；真空吸尘器||
+bubble|/ˈbʌbl/|vi. 冒泡， 起泡， 沸腾 n. 泡，泡沫，水泡，气泡；幻想的计划||
+electronic|/ˌilekˈtrɒnik/|adj. 电子的 n. 电子学； 电子设备||
+sacred|/ˈseikrid/|adj. 神圣的； 宗教的； 神圣不可侵犯的||
+cathedral|/kəˈθiːdrəl/|n. 大教堂||
+overpass|/ˈəuvəpɑːs/|n. 天桥， 立交桥||
+slip|/slip/|v. 滑跤，滑落，溜；下降，跌落；悄悄放进 n. 疏漏， 差错||
+temperament|/ˈtemprəmənt/|n. 气质， 性格||
+moan|/məun/|vi. 呻吟，呜咽；抱怨，发牢骚 vt. 抱怨 n. 呻吟声， 呜咽声； 怨声， 牢骚||
+rating|/ˈreitiŋ/|n. 等级， 品级， 评定结果； 收视率， 收听率||
+assertive|/əˈsəːtiv/|adj. 断定的； 过分自信的||
+trial|/ˈtraiəl/|n. 试， 试验； 审判； 讨厌的人||
+insect|/ˈinsekt/|n. 昆虫， 虫||
+nasty|/ˈnɑːsti/|adj. 令人讨厌的， 令人厌恶的； 难弄的， 困难的； 严重的， 恶劣的， 险恶的； 下流的， 道德败坏的||
+expense|/ikˈspens/|n. 花费， 消费， 费用； 开支， 业务费用||
+yell|/jel/|vi. n&vi. 号叫， 叫喊||
+tribe|/traib/|n. 部落； 族||
+minibus|/ˈminibʌs/|n. 小型公共汽车||
+repetitive|/riˈpetitiv/|adj. 重复的， 反复性的||
+precipitate|/priˈsipiteit/|v. 使突然发生； 猛然抛下； 使沉淀||
+financial|/faiˈnænʃəl/|adj. 财政的， 金融的||
+slot|/slɒt/|n. 狭缝，狭槽；位置，空位 vt. 把…放入狭长开口中； 把…纳入其中， 使有位置||
+harden|/hɑːdn/|v. 变硬||
+rot|/rɒt/|v. 腐烂，腐朽 n. 腐烂， 腐朽||
+dictate|/ˈdikteit/|v. ['dIkteIt] n. 口授； 命令， 规定， 要求||
+subjective|/səbˈdʒektiv/|adj. 主观的， 个人的||
+blossom|/ˈblɒsəm/|vi. 开花； 发展， 长成 n. 花||
+air-conditioning||n. 空调设备， 空调系统||
+employment|/imˈplɒimənt/|n. 工作； 雇用； 使用||
+transport|/trænsˈpɒːt/|vt. 运输 n. 运输， 运输工具||
+application|/ˌæpliˈkeiʃən/|n. 申请， 申请书； 施用， 涂抹； 应用， 实施； 实用性||
+prune|/pruːn/|vt. 修剪， 修整； 删除， 削减||
+semester|/siˈmestə/|n. 学期||
+flare|/ˈflєə/|vi. 闪耀，烧旺；突发，突然发怒 n. 闪光信号， 照明弹||
+maintain|/meinˈtein/|vt. 维持； 维修， 保养； 主张； 赡养||
+bargain|/ˈbɑːgin/|vi. 讨价还价 n. 特价商品；协议，交易||
+professional|/prəˈfeʃənl/|adj. 职业的，专业的，专门的 n. 自由职业者， 专业人员||
+nil|/nil/|n. 无， 零||
+migrant|/ˈmaigrənt/|n. 移居者， 移民； 候鸟， 迁移动物||
+protein|/ˈprəutiːin/|n. 蛋白质||
+repertoire|/ˈrepətwɑː/|n. 全部节目||
+poverty|/ˈpɒvəti/|n. 贫穷， 贫困||
+pearl|/pəːl/|n. 珍珠； 珠状物； 珍品||
+remain|/riˈmein/|vi. 剩下，余留，保持；仍然是 n. 残余； 残骸； 遗迹||
+pregnancy|/ˈpregnənsi/|n. 怀孕||
+demand|/diˈmɑːnd/|vt. 要求，需要；询问 n. 要求， 需要||
+visceral|/ˈvisərəl/|adj. 内脏的， 腑脏的； 出自内心的， 发自肺腑的||
+instructional|/inˈstrʌkʃənəl/|adj. 指导的， 教育的||
+odor|/ˈəudə/|n. 气味||
+insane|/inˈsein/|adj. 极蠢的， 荒唐的； 精神病的， 精神失常的， 疯狂的||
+cemetery|/ˈsemitəri/|n. 墓地， 公墓||
+triumph|/ˈtraiəmf/|vi. 成功 n. 凯旋，胜利||
+detection|/diˈtekʃən/|n. 察觉， 发觉； 侦查， 探测||
+bowel|/ˈbauəl/|n. 肠； 内部， 深处||
+pudding|/ˈpudiŋ/|n. 布丁||
+boring|/ˈbɒːriŋ/|adj. 令人厌烦的， 乏味的， 无聊的||
+describe|/diˈskraib/|vt. 形容， 描写； 画出||
+dilemma|/diˈlemə/|n. 窘境， 困境||
+wealthy|/ˈwelθi/|adj. 富的， 富裕的||
+slum|/slʌm/|n. 贫民窟||
+occasional|/əˈkeiʒənl/|adj. 偶尔的， 间或发生的||
+debate|/diˈbeit/|n. n&v. 争论， 辩论||
+furniture|/ˈfənitʃə/|n. 家具||
+donate|/ˈdəuneit/|vt. 捐赠， 赠送||
+defiance|/diˈfaiəns/|n. 违抗； 藐视||
+bleed|/bliːd/|vi. 出血，流血；泌脂 vt. 勒索…的钱||
+rein|/rein/|n. 缰绳 vt. 勒缰使停步； 控制， 约束||
+decrease|/ˈdiːkriːs/|v. 减少 n. [dI'kriːs]||
+materialism|/məˈtiəriəlizm/|n. 唯物主义||
+Easter|/ˈiːstə/|n. 复活节||
+occupy|/ˈɒkjupai/|vt. 占领； 占； 占有||
+string|/striŋ/|n. 线， 细绳； 一串， 一行||
+snatch|/snætʃ/|vi. 一把抓住 vt. 夺，夺走，抢走；一下子拉，一把抓住；抓住机会做，抽空做 n. 片断||
+blink|/bliŋk/|vi. 眨眼睛；闪亮，闪烁 n. 眨眼睛； 一瞬间||
+perfume|/ˈpəːfjuːm/|n. 香水，香料，香气 vt. 使充满芳香； 洒香水于||
+recession|/riˈseʃən/|n. 衰退， 衰退期||
+statement|/ˈsteitmənt/|n. 陈述， 声明； 结算单， 报表||
+trademark|/ˈtreidmɑːk/|n. 商标， 牌号； 特征， 标记||
+factor|/ˈfæktə/|n. 因素， 因子； 系数||
+complexion|/kəmˈplekʃn/|n. 肤色， 面色； 局面； 性质||
+continuity|/ˌkɒntiˈnjuːiti/|n. 连续， 持续||
+wax|/wæks/|n. 蜡，蜂蜡 vt. 给…上蜡||
+furthermore|/ˈfəːðəˈmɒː/|adv. 而且， 此外||
+discard|/disˈkɑːd/|vt. 丢弃， 抛弃， 遗弃||
+rebel|/ˈrebl/|vi. 反叛， 造反； 反对， 不服从 n. 反叛分子，反对者||
+obscene|/ɒbˈsiːn/|adj. 淫秽的， 下流的； 可憎的， 可恶的||
+tissue|/ˈtiʃuː/|n. 组织； 薄绢， 薄纸， 手巾纸||
+modest|/ˈmɒdist/|adj. 谦虚的； 适中的； 羞怯的||
+hatred|/ˈheitrid/|n. 憎恶， 憎恨， 仇恨||
+slice|/slais/|n. 薄片，切片，部分 vt. 切， 削， 剁||
+electron|/iˈlektrɒn/|n. 电子||
+embed|/imˈbed/|vt. 把…嵌入， 扎牢； 使深留脑中||
+promising|/ˈprɒmisiŋ/|adj. 有希望的， 有前途的||
+slick|/slik/|adj. 圆滑的， 口齿伶俐的； 精巧的， 巧妙的， 灵巧的； 光滑的， 滑溜的||
+item|/ˈaitəm/|n. 条， 条款||
+canvas|/ˈkænvəs/|n. 帆布； 帆布画布， 油画||
+superintendent|/ˌsjuːpərinˈtendənt/|n. 主管人， 监管人， 负责人； 警长||
+probability|/ˌprɒbəˈbiliti/|n. 可能性， 可能发生的事； 概率||
+rely|/riˈlai/|vi. 依靠， 依赖； 信赖， 指望||
+utilize|/ˈjuːtilaiz/|vt. 利用||
+sticky|/ˈstiki/|adj. 黏性的， 胶粘的； 湿热的||
+implicit|/imˈplisit/|adj. 不言明的， 含蓄的； 内含的， 固有的； 无疑问的||
+intensify|/inˈtensifai/|v. 增强， 加剧||
+purity|/ˈpjuərəti/|n. 纯净， 纯洁， 纯正||
+settle|/ˈsetl/|v. 安排， 安放； 调停； 支付， 核算； 安家； 飞落， 停留； 安定||
+scrape|/skreip/|v. 刮，擦；勉强过日子 n. 刮， 擦； 刮擦声||
+femininity|/ˌfemiˈniniti/|n. 女性气质||
+reliance|/riˈlaiəns/|n. 依靠， 依赖||
+explore|/ikˈsplɒː/|v. 探险， 探索； 仔细查阅， 探究||
+display|/disˈplei/|n. n&vt. 陈列， 展览； 显示||
+electricity|/ˌilekˈtrisiti/|n. 电||
+tentative|/ˈtentətiv/|adj. 试探的， 试验的||
+criticize|/ˈkritisaiz/|vt. 批评， 评论， 非难||
+economic|/ˌiːkəˈnɒmik/|adj. 经济的；经济学的 n. 经济学； 经济状况||
+transistor|/trænˈzistə/|n. 晶体管， 晶体管收音机||
+giggle|/ˈgigl/|n. 咯咯笑， 傻笑||
+arrest|/əˈrest/|vt. 逮捕，拘留；停止，阻止；吸引 n. 逮捕， 拘留， 扣留||
+notification|/ˌnəutifiˈkeiʃən/|n. 通知， 告示； 通知书||
+foil|/fɒil/|n. 箔，金属薄片；陪衬，衬托 vt. 挫败， 使受挫折||
+cellar|/ˈselə/|n. 地窖， 地下室； 酒窖||
+package|/ˈpækidʒ/|n. 包裹，包装；一揽子交易 vt. 把…打包； 包装||
+intrigue|/inˈtriːg/|vi. 耍阴谋，施诡计 vt. 激起…的好奇心，迷住 n. 阴谋， 诡计， 密谋||
+nutrition|/njuːˈtriʃən/|n. 营养||
+transfer|/trænsˈfəː/|v. 搬， 转移； 调动， 转学； 转让， 过户； 乘车， 转乘||
+veteran|/ˈvetərən/|adj. 经验丰富的 n. 老手；老兵||
+esthetic|/esˈθetik/|adj. 美学的， 审美的； 悦目的， 雅致的||
+elementary|/ˌeliˈmentəri/|adj. 基本的， 初级的||
+eagle|/ˈiːgl/|n. 鹰||
+solemn|/ˈsɒləm/|adj. 庄严的， 隆重的； 严肃的||
+limitation|/ˌlimiˈteiʃən/|n. 限制， 限度； 局限||
+faith|/feiθ/|n. 信任， 信心； 信仰， 信条||
+highlight|/ˈhailait/|vt. 强调，突出，使显著 n. 最精彩的部分， 最重要的事件||
+database|/ˈdeitəbeis/|n. 数据库||
+intelligible|/inˈtelidʒəbl/|adj. 可理解的， 明白易懂的， 清楚的||
+parallel|/ˈpærəlel/|adj. 并列的，平行的；类似的；对应的；并联的 n. 可相比拟的事物，相似处；平行线，平行面；纬线 vt. 与…相似， 与… 相当， 比得上||
+original|/əˈridʒənl/|adj. 最初的；新颖的；原版的 n. 原件， 原作||
+assignment|/əˈsainmənt/|n. 任务； 指定的作业； 分配， 指派||
+electric|/iˈlektik/|adj. 电的， 电动的||
+various|/ˈvєəriəs/|adj. 各种各样的， 不同的||
+sensational|/senˈseiʃənl/|adj. 轰动的， 耸人听闻的； 使人感动的， 非常好的||
+brink|/briŋk/|n. 边缘， 边沿||
+retrospect|/ˈretrəspekt/|n. 回顾||
+draft|/dræft. drɑːft/|n. 草稿；汇票；征兵；通风 vt. 起草； 征募||
+preparatory|/priˈpærətəri/|adj. 预备的||
+carve|/kɑːv/|vt. 切， 把…切碎； 雕刻， 刻||
+hierarchy|/ˈhaiərɑːki/|n. 等级制度； 统治集团， 领导层||
+fold|/fəuld/|vt. 折叠，合拢 n. 褶， 折叠的部分||
+transient|/ˈtrænziənt/|adj. 短暂的， 转瞬即逝的； 临时的， 暂住的||
+sponge|/spʌndʒ/|v. 用湿海绵擦， 揩； 过寄生生活 n. 海绵||
+consequently|/ˈkɒnsikwəntli/|adv. 因此， 因而， 所以||
+metabolic|/ˌmetəˈbɒlik/|adj. 代谢作用的， 新陈代谢的||
+plunge|/plʌndʒ/|n. n&v. 纵身投入， 猛冲， 猛跌||
+planetary|/ˈplænitri/|n. 行星的||
+naive|/nɑːˈiːv/|adj. 幼稚的； 天真的； 轻信的||
+vent|/vent/|n. 通风口，排放口；开衩 vt. 表达， 发泄||
+gasp|/gæsp/|vi. 喘气，倒抽气 vt. 喘着气说出 n. 喘气， 倒抽气||
+differentiate|/ˌdifəˈrenʃieit/|vi. 区分，区别 vt. 区分， 区别； 使不同， 使有差异||
+contact|/ˈkɒntækt/|n. 接触，联系，交往 vt. 与…接触， 与…取得联系||
+discharge|/disˈtʃɑːdʒ/|v. 释放，排出；卸货 n. 释放， 放电||
+exclude|/iksˈkluːd/|vt. 把…排除在外||
+scary|/ˈskєəri/|adj. 可怕的， 骇人的； 惊慌的， 害怕的； 胆小的， 易受惊的||
+utmost|/ˈʌtməust/|adj. 最远的 n. 极限||
+deduct|/diˈdʌkt/|v. 减去， 扣除||
+plaster|/ˈplæstə/|n. 灰浆，灰泥；石膏；橡皮膏，膏药 vt. 在…上抹灰泥， 厚厚地涂抹||
+garbage|/ˈgɑːbidʒ/|n. 垃圾， 废物； 废话； 无用的资料||
+complain|/kəmˈplein/|vi. 抱怨， 诉苦； 控告， 投诉||
+marble|/ˈmɑːbl/|n. 大理石； 弹子； 弹子游戏||
+vocal|/ˈvəukl/|adj. 喜欢畅所欲言的，直言不讳的；嗓音的，发声的 n. 声乐节目||
+origin|/ˈɒridʒin/|n. 起源， 起因； 出身， 血统||
+depress|/diˈpres/|vt. 使沮丧， 使不景气； 按下||
+sanction|/ˈsæŋkʃən/|vt. 批准，认可 n. 批准， 认可； 约束因素， 约束力； 国际制裁||
+deduce|/diˈdjuːs/|vt. 推论， 推断， 演绎||
+oak|/əuk/|n. 栎树， 橡树； 栎木， 橡木||
+sip|/sip/|v. 小口地喝，抿，呷 n. 小口喝， 一小口的量||
+dutiful|/ˈdjuːtiful/|adj. 恭敬顺从的； 尽职的||
+deport|/diˈpɒːt/|vt. 把…驱逐出境||
+stroke|/strəuk/|n. 中风；一举，一次努力；划桨，划水；击，敲；报时的钟声；笔画，一笔；抚摸 vt. 抚摸||
+fragrance|/ˈfreigrəns/|n. 芳香， 香味； 香水||
+management|/ˈmænidʒmənt/|n. 管理； 处理； 管理部门， 管理人员||
+tunnel|/ˈtʌnl/|v. 挖， 开 n. 隧道，坑道，地道||
+elaborate|/iˈlæbəreit/|adj. 复杂的； 精心制作的 v. 详述， 详细制定||
+expert|/ˈekspəːt/|adj. 熟练的 n. 专家||
+decade|/ˈdekeid/|n. 十年， 十年期||
+crowd|/kraud/|vi. 聚集， 挤， 涌 n. 群，一批 vt. 挤；挤满||
+congress|/ˈkɒŋgres/|n. 代表大会； 国会， 议会||
+mechanical|/miˈkænikəl/|adj. 机械的， 机械制造的， 机械学的， 力学的； 呆板的||
+output|/ˈautput/|n. 产量；输出，输出功率 vt. 输出||
+intricate|/ˈintrikit/|adj. 错综复杂的， 复杂精细的||
+drag|/dræg/|v. 拖，拉；迫使，硬拉；拖着脚步走 n. 累赘； 一吸， 一抽||
+issue|/ˈisju/|v. 发行； 分发， 发出 n. 问题；发行；分发||
+vain|/vein/|adj. 徒劳的； 自负的||
+verdict|/ˈvəːdikt/|n. 裁定； 定论， 判断性意见||
+mediate|/ˈmiːdieit/|vi. 调解，斡旋 vt. 经调解解决； 经斡旋促成||
+cycle|/ˈsaikl/|n. n&v. 自行车、 摩托车； 循环||
+lure|/luə/|vt. 吸引，引诱，诱惑 n. 吸引力， 诱惑物； 诱饵， 鱼饵||
+whirl|/hwəːl/|vi. 旋转，急转；发晕，变混乱 n. 旋转， 回旋； 混乱； 一连串的事||
+recede|/riˈsiːd/|vi. 退， 退去， 渐渐远去； 向后倾斜， 缩进||
+literature|/ˈlitərətʃə/|n. 文学， 文学作品； 文献， 图书资料||
+digest|/diˈdʒest/|vt. 消化， 领会 n. 文摘||
+slump|/slʌmp/|vi. 大幅度下降，暴跌；突然倒下 n. 萧条期， 低潮||
+clearance|/ˈkliərəns/|n. 净空， 余隙； 许可， 批准； 票据交换， 清算； 清除， 清理， 出空||
+guardian|/ˈgɑːdiən/|n. 监护人； 守卫者， 保护者||
+thorn|/θɒːn/|n. 刺， 荆棘； 带刺小灌木||
+disposition|/ˌdispəˈziʃən/|n. 性情， 性格； 意向， 倾向； 排列， 部署||
+conscious|/ˈkɒnʃəs/|adj. 意识到的， 自觉的； 神志清醒的； 有意的， 存心的||
+intermittent|/ˌintəˈmitənt/|adj. 间歇的， 断断续续的||
+outrage|/ˈautreidʒ/|n. 义愤，愤慨；暴行，骇人听闻的事件 vt. 激起…的义愤， 激怒||
+solitary|/ˈsɒlitəri/|adj. 单独的， 独自的； 单个的， 唯一的； 孤独的， 隐居的||
+diffuse|/diˈfjuːz/|v. 扩散， 弥漫； 传播， 散布 adj. 冗长的， 漫无边际的； 四散的， 弥漫的||
+sufficient|/səˈfiʃənt/|adj. 足够的， 充分的||
+champagne|/ʃæmˈpein/|n. 香槟酒||
+communication|/kə.mjuːniˈkeiʃən/|n. 通讯， 交流， 交际； 通信工具， 交通联系||
+expand|/ikˈspænd/|v. 扩大， 膨胀||
+gaze|/geiz/|n. n&vi. 凝视， 盯， 注视||
+proclaim|/prəˈkleim/|vt. 宣告， 宣布， 声明； 显示||
+retrieve|/riˈtriːv/|vi. 重新得到， 取回， 收回； 挽回， 补救； 检索||
+survey|/səˈvei/|v. 俯瞰， 眺望； 全面审视， 调查； 测量， 勘定 n. [sə'veɪ]||
+spy|/spai/|vi. 当间谍；暗中监视 n. 间谍 vt. 看见， 发现||
+mental|/ˈmentl/|adj. 心理的， 精神的， 思想上的； 精神病的； 智力的||
+investigate|/inˈvestigeit/|v. 调查， 研究||
+racial|/ˈreiʃəl/|adj. 种族的， 人种的||
+savage|/ˈsævidʒ/|adj. 残暴的，凶猛的，粗鲁的；未开化的，野蛮的 n. 野蛮人，粗鲁的人 vt. 乱咬； 激烈抨击||
+heap|/hiːp/|n. 堆， 大量||
+sympathy|/ˈsimpəθi/|n. 同情； 一致； 支持， 赞同||
+recover|/riˈkʌvə/|v. 重新获得， 挽回； 恢复||
+embark|/imˈbɑːk/|vi. 上船； 着手， 开始工作||
+medication|/ˌmediˈkeiʃən/|n. 药物治疗； 药物||
+drill|/dril/|v. 钻， 打； 训练 n. 钻头；操练，训练||
+clerk|/kləːk/|n. 店员； 办事员， 职员||
+equip|/iˈkwip/|vt. 装备， 配备； 使有准备||
+deferential|/ˌdefəˈrenʃəl/|adj. 恭敬的， 恭顺的||
+luxury|/ˈlʌkʃəri/|n. 奢侈； 奢侈品||
+knit|/nit/|vi. 编结， 编织； 愈合 vt. 编结，编织；使紧密地结合，使紧凑；皱紧，皱||
+inflict|/inˈflikt/|vt. 把…强加给； 使…遭受， 使…承担||
+worthwhile|/ˈwəːθˈhwail/|adj. 值得花时间做的||
+stumble|/ˈstʌmbl/|vi. 绊脚， 绊倒； 跌跌撞撞地走； 结结巴巴||
+specialty|/ˈspeʃəlti/|n. 特产， 名产， 特色菜； 专业， 专长||
+readily|/ˈredili/|adv. 乐意地， 欣然地； 容易地； 很快地， 立即||
+decency|/ˈdiːsənsi/|n. 得体；宽容，大方；正派，合乎礼仪，体面；||
+falsehood|/ˈfɒːlshud/|n. 谬误， 虚假； 谎言， 说谎||
+estimate|/ˈestimeit/|vt. 估计； 评价 n. 估计； 评价； 看法||
+exhibit|/igˈzibit/|vt. 显示；陈列，展览 n. 展览品||
+suspension|/səˈspenʃən/|n. 暂停， 中止； 暂令停止参加， 暂时剥夺； 悬架， 悬置机构； 悬浮液； 悬， 挂， 吊||
+alcohol|/ˈælkəhɒl/|n. 酒精， 乙醇||
+subtract|/səbˈtrækt/|vt. 减， 减去； 去掉||
+frustration|/frʌsˈtreiʃən/|n. 挫败， 挫折， 受挫||
+mission|/ˈmiʃən/|n. 使命， 任务； 使团||
+hustle|/ˈhʌsl/|v. 催促，赶紧做；猛推，挤，强迫 n. 忙碌， 奔忙； 挤||
+device|/diˈvais/|n. 器械， 装置； 设计； 手段， 策略||
+sue|/suː/|v. 控告， 起诉； 要求， 请求||
+belly|/ˈbeli/|n. 肚子， 腹部||
+conference|/ˈkɒnfərəns/|n. 会议， 讨论会； 讨论， 商谈||
+knob|/nɒb/|n. 球形把手， 球形柄； 旋钮； 小块||
+advisable|/ədˈvaizəbl/|adj. 可取的； 适当的||
+overcome|/ˌəuvəˈkʌm/|vt. 战胜， 克服； 压倒， 使受不了||
+cabin|/ˈkæbin/|n. 小屋； 船舱， 机舱||
+recite|/riˈsait/|v. 背诵， 朗诵； 列举， 一一说出||
+oppress|/əˈpres/|vt. 压迫， 压制； 使沉重， 使烦恼||
+current|/ˈkʌrənt/|adj. 当前的，通用的；流行的，流传的 n. 潮流； 电流； 趋势， 倾向||
+heel|/hiːl/|n. 脚后跟， 踵； 后跟||
+gloom|/gluːm/|n. 昏暗， 阴暗； 忧郁， 沮丧||
+dismantle|/disˈmæntl/|vt. 拆开， 拆卸||
+bud|/bʌd/|vi. 发芽， 萌芽 n. 花蕾，叶芽||
+confirm|/kənˈfəːm/|vt. 证实， 肯定； 确认； 批准||
+prescient|/ˈpresiənt/|adj. 预知的， 预见的||
+elastic|/iˈlæstik/|adj. 有弹性的； 灵活的 n. 松紧带||
+vast|/vɑːst/|adj. 巨大的， 大量的； 浩瀚的||
+symbol|/ˈsimbl/|n. 象征； 符号， 标志||
+commercial|/kəˈməːʃəl/|adj. 商业的， 商务的； 商品化的， 商业性的||
+revelation|/ˌreviˈleiʃən/|n. 被提示的真相， 新发现； 揭示， 透露， 显示||
+elicit|/iˈlisit/|vt. 诱出， 探出||
+relegate|/ˈreligeit/|vt. 使降位， 使降级； 把…委托给||
+luggage|/ˈlʌgidʒ/|n. 行李||
+longevity|/lɒnˈdʒeviti/|n. 长寿， 寿命||
+military|/ˈmilitəri/|adj. 军事的；军用的 n. 军队， 武装力量||
+dynamic|/daiˈnæmik/|adj. 动力的， 动力学的； 动态的； 有活力的， 有生气的||
+reluctant|/riˈlʌktənt/|adj. 不情愿的， 勉强的||
+passion|/ˈpæʃən/|n. 激情， 热情； 酷爱||
+tuck|/tʌk/|vt. 把边塞到下面；把…夹入，把…藏入 n. 褶， 裥||
+upright|/ˈʌprait/|adv. 挺直着， 竖立着 adj. 垂直的；正直的，诚实的||
+expend|/ikˈspend/|vt. 花费， 消费； 消耗||
+demonstrate|/ˈdemənstreit/|vt. 说明， 论证； 表露||
+region|/ˈriːdʒən/|n. 地区， 地带， 区域； 范围， 幅度||
+deceive|/diˈsiːv/|vi. 行骗 vt. 欺骗，蒙蔽||
+preview|/ˈpriːvjuː/|n. 预映， 预演； 预告||
+privacy|/ˈpraivəsi/|n. 个人自由； 隐私， 私生活， 私事||
+vertical|/ˈvəːtikl/|adj. 垂直的， 竖式的||
+inventory|/ˈinvəntəri/|n. 详细目录， 存货清单||
+heir|/єə/|n. 继承人||
+screw|/skruː/|n. 螺丝 vt. 用螺钉固定， 拧， 拧紧||
+virtue|/ˈvəːtjuː/|n. 善， 美德； 优点， 长处||
+turnover|/ˈtəːn.əuvə/|n. 营业额， 成交量； 人员调整， 人员更替率||
+mortal|/ˈmɒːtəl/|adj. 终有一死的；致命的；你死我活的，不共戴天的 n. 凡人， 人类||
+ore|/ɒː/|n. 矿， 矿石||
+preclude|/priˈkluːd/|vt. 排除； 阻止， 妨碍||
+commemorate|/kəˈmeməreit/|vt. 纪念， 庆祝||
+premature|/ˌpreməˈtjuə/|adj. 比预期时间早的； 不成熟的， 仓促的||
+superior|/sjuːˈpiəriə/|adj. 上级的，较高的；优越的；有优越感的，高傲的 n. 上级， 长官||
+electrify|/iˈlektrifai/|vt. 使充电， 使电气化； 使激动， 使兴奋||
+seminar|/ˈseminɑː/|n. 研究班， 研讨会||
+competition|/ˌkɒmpiˈtiʃən/|n. 比赛； 竞争||
+beyond|/biˈjɒnd/|adv. 在更远处， 再往后 prep. 在…的那边，远于；迟于；越出||
+justify|/ˈdʒʌstifai/|vt. 证明…是正当的||
+voluntary|/ˈvɒləntəri/|adj. 自愿的， 志愿的||
+connection|/kəˈnekʃən/|n. 连接； 联系； 连接物， 连接点； 亲戚||
+proof|/pruːf/|adj. 耐…的， 能防…的 n. 证据，证明；校样，样张||
+militant|/ˈmilitənt/|adj. 激进的；好斗的 n. 激进分子， 斗士||
+intricacy|/ˈintrikəsi/|n. 错综复杂；||
+phase|/feiz/|n. 阶段； 方面； 相， 相位||
+efficiency|/iˈfiʃənsi/|n. 效率； 功效， 效能||
+overhead|/ˈəuvəhed/|adv. 在头顶上 adj. 在头顶上的；架空的 n. 经常费用， 管理费用||
+conclude|/kənˈkluːd/|vi. 结束， 终了 vt. 推断出，推论出；缔结，议定||
+comprehension|/ˌkɒmpriˈhenʃən/|n. 理解， 理解力， 领悟； 理解力测验||
+susceptible|/səˈseptəbl/|adj. 易受影响的； 过敏的； 能经受的， 容许的||
+leather|/ˈleðə/|n. 皮革； 皮革制品||
+intact|/inˈtækt/|adj. 完整无缺的； 未经触动的； 未受损伤的||
+revolutionary|/ˌrevəˈluːʃənəri/|adj. 革命的；革新的 n. 革命者||
+juvenile|/ˈdʒuːvinail/|adj. 少年的，少年特有的；幼稚的，不成熟的 n. 未成年人， 少年||
+force|/fɒːs/|vt. 强迫；用力推动，用力打开 n. 军队， 兵力； 暴力， 武力； 力， 力气； 影响力， 效力||
+dart|/dɑːt/|vi. 猛冲，飞奔 vt. 投射 n. 飞镖， 飞镖游戏； 急驰， 飞奔||
+saturate|/ˈsætʃəreit/|vt. 使湿透， 浸透； 使充满， 使饱和||
+feature|/ˈfiːtʃə/|n. 特征，特色；面貌；特写，专题节目；故事片 vt. 突出； 由…主演||
+rectangular|/rekˈtæŋgjulə/|adj. 长方形的， 矩形的||
+precise|/priˈsais/|adj. 精确的， 准确的； 严谨的||
+objection|/əbˈdʒekʃən/|n. 反对， 异议； 反对的理由||
+precious|/ˈpreʃəs/|adj. 珍贵的， 宝贵的||
+inhabitant|/inˈhæbitənt/|n. 居民， 住户||
+emotion|/iˈməuʃən/|n. 情感， 感情； 激动||
+edible|/ˈedibl/|adj. 可以吃的， 可食用的||
+prone|/prəun/|adj. 易于…的， 很有可能…的； 俯卧的||
+minimum|/ˈminiməm/|adj. 最低的， 最小的 n. 最低限度，最小量||
+cork|/kɒːk/|n. 软木，软木塞 vt. 用瓶塞塞住||
+condense|/kənˈdens/|vt. 使冷凝， 使凝结； 浓缩， 压缩， 简缩||
+impetus|/ˈimpitəs/|n. 推动， 促进， 刺激； 推动力||
+tan|/tæn/|vi. 晒成棕褐色 vt. 使晒成棕褐色；硝制 n. 棕褐色， 棕黄色； 晒成棕褐色， 晒黑||
+briefcase|/ˈbriːfkeis/|n. 公文包， 公事包||
+nuisance|/ˈnjuːsns/|n. 讨厌的人； 麻烦事||
+insulation|/ˌinsjuˈleiʃən. ˈinsə-/|n. 绝缘||
+cord|/kɒːd/|n. 细绳， 粗线， 索； 灯芯绒裤||
+interim|/ˈintərim/|adj. 暂时的，临时的 n. 间歇， 过渡期间||
+fraud|/frɒːd/|n. 欺诈， 诈骗； 骗子||
+council|/ˈkaunsəl/|n. 理事会， 委员会||
+reaffirm|/ˌriːəˈfəːm/|vt. 重申； 再确认||
+glitter|/ˈglitə/|vi. 闪闪发光，闪耀 n. 闪光， 灿烂的光辉； 耀眼， 辉煌||
+destined||adj. 命中注定的， 预定的； 以…为目的地的||
+repression|/riˈpreʃən/|n. 压抑， 压制， 镇压||
+scale|/skeil/|n. 大小，规模；等级，级别；天平，磅秤；比例；刻度，标度；鳞 vt. 攀登， 爬越||
+vegetation|/ˌvedʒiˈteiʃən/|n. 植物， 草木||
+recovery|/riˈkʌvəri/|n. 恢复， 痊愈； 追回， 寻回， 收复||
+quart|/kwɒːt/|n. 夸脱||
+security|/siˈkjuriti/|n. 安全， 保障； 抵押品； 证券||
+feeble|/fiːbl/|adj. 虚弱的， 衰弱的， 无力的； 无效的， 无益的||
+passive|/ˈpæsiv/|adj. 被动的， 消极的||
+corresponding|/ˌkɒriˈspɒndiŋ/|adj. 相应的， 符合的||
+treaty|/ˈtriːti/|n. 条约， 协议， 协定||

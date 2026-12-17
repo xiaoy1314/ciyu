@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#eaf0ff" />
+  <title>下载词宇 App</title>
+  <link rel="icon" type="image/png" href="icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="liquid-glass.css" />
+  <style>
+    body { background-color: #eaf0ff; }
+    .dl-page { max-width: 860px; margin: 0 auto; padding: 26px 16px calc(60px + env(safe-area-inset-bottom, 0px)); }
+    .dl-hero { text-align: center; padding: 26px 18px 22px; border-radius: 28px; }
+    .dl-icon { width: 96px; height: 96px; border-radius: 24px; margin: 0 auto 14px; overflow: hidden; box-shadow: 0 14px 34px rgba(30, 45, 90, .22), inset 0 1px 0 rgba(255,255,255,.5); }
+    .dl-icon img { width: 100%; height: 100%; display: block; }
+    .dl-hero h1 { margin: 0 0 8px; font-size: 26px; font-weight: 720; letter-spacing: -0.02em; }
+    .dl-hero p { margin: 0 auto; max-width: 520px; color: var(--text-soft); font-size: 14px; line-height: 1.65; }
+    .dl-tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+    .dl-tag { font-size: 11.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: var(--chip); border: 1px solid var(--glass-border); color: var(--text-soft); }
+    .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+    .dl-card { border-radius: 24px; padding: 20px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .dl-card.wide { grid-column: 1 / -1; }
+    .dl-card-head { display: flex; align-items: center; gap: 12px; }
+    .dl-emoji { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 12.5px; font-weight: 720; color: var(--accent); background: var(--chip); border: 1px solid var(--glass-border); flex: none; letter-spacing: -0.01em; }
+    .dl-card h2 { margin: 0; font-size: 17px; font-weight: 680; }
+    .dl-card .meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .dl-card p { margin: 0; font-size: 13px; line-height: 1.65; color: var(--text-soft); }
+    .dl-btn { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; margin-top: 4px; padding: 13px 16px; border-radius: 16px; background: var(--accent-gradient); color: #fff; font-size: 14.5px; font-weight: 680; text-decoration: none; box-shadow: 0 10px 24px rgba(70, 120, 255, .28), inset 0 1px 0 rgba(255,255,255,.4); transition: transform .16s ease, box-shadow .16s ease; }
+    .dl-btn:active { transform: scale(.97); }
+    .dl-btn.ghost { background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.5)); color: var(--text); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 4px 12px rgba(20,42,92,.08); }
+    .dl-steps { margin: 2px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+    .dl-note { margin-top: 16px; padding: 14px 16px; border-radius: 18px; font-size: 12px; line-height: 1.7; color: var(--text-soft); }
+    .dl-note b { color: var(--text); }
+    .dl-foot { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 20px; line-height: 1.7; }
+    .dl-back { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--accent); font-size: 13px; font-weight: 620; margin-bottom: 12px; }
+    .dl-qr { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; padding: 10px 14px 10px 10px; border-radius: 18px; background: rgba(255,255,255,.5); border: 1px solid var(--glass-border); text-align: left; }
+    [data-theme="dark"] .dl-qr { background: rgba(255,255,255,.06); }
+    .dl-qr img { width: 84px; height: 84px; border-radius: 12px; display: block; flex: none; }
+    .dl-qr b { display: block; font-size: 13px; font-weight: 660; color: var(--text); }
+    .dl-qr span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+    .dl-smart { margin-top: 14px; padding: 14px 16px; border-radius: 20px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border); box-shadow: 0 8px 22px var(--glass-shadow), inset 0 1px 0 var(--inset); font-size: 13px; line-height: 1.65; color: var(--text); }
+    .dl-smart b { font-weight: 680; }
+    .dl-smart .smart-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .dl-smart .smart-actions a, .dl-smart .smart-actions button { padding: 8px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 640; text-decoration: none; border: 1px solid var(--glass-border); background: var(--chip); color: var(--text); }
+    .dl-smart .smart-actions a.primary { background: var(--accent-gradient); color: #fff; border-color: transparent; }
+    .dl-card.recommend { border-color: color-mix(in srgb, var(--accent) 55%, white); box-shadow: 0 16px 38px rgba(70,120,255,.18), var(--lg-inner); }
+    .dl-card.recommend .dl-card-head::after { content: '推荐'; font-size: 11px; font-weight: 700; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); padding: 3px 8px; border-radius: 999px; margin-left: auto; align-self: flex-start; }
+    @media (max-width: 640px) { .dl-grid { grid-template-columns: 1fr; } .dl-hero h1 { font-size: 23px; } .dl-qr { width: 100%; justify-content: center; text-align: left; } }
+  </style>
+</head>
+<body>
+  <div class="page-scroll">
+    <div class="dl-page">
+      <a class="dl-back" href="./">← 返回词宇</a>
+      <section class="dl-hero glass">
+        <div class="dl-icon"><img src="icons/icon-512-rounded.png" alt="词宇图标" /></div>
+        <h1>词宇 · 下载 App</h1>
+        <p>液态玻璃风格的轻量背单词应用：四六级 / 专四专八词库、自建单词本、图片识别导入、听音选词与听音默写智能混合背诵。安装后断网也能背单词。</p>
+        <div class="dl-tags"><span class="dl-tag">v1.3.12</span><span class="dl-tag">本地存储 · 无需注册</span><span class="dl-tag">支持 Android / iOS / 鸿蒙</span></div>
+        <div class="dl-qr"><img src="icons/app-qr.png" alt="扫码在手机上打开" /><div><b>手机扫码直接打开</b><span>扫一扫，在手机上打开本页面或词宇网页版</span></div></div>
+      </section>
+      <div class="dl-smart" id="smartTip" hidden></div>
+
+      <div class="dl-grid">
+        <section class="dl-card glass" data-plat="android">
+          <div class="dl-card-head">
+            <div class="dl-emoji">安卓</div>
+            <div><h2>Android 安装包</h2><div class="meta">APK · 11 MB · Android 7.0 及以上</div></div>
+          </div>
+          <p>完整离线内置词库与图标，安装即用；支持图片识别、真人发音、词表下载。鸿蒙 4 及以下设备也可直接安装此包。</p>
+          <a class="dl-btn" href="app-downloads/ciyu-v1.3.12.apk" download="词宇-v1.3.12.apk">下载 Android 安装包</a>
+          <ul class="dl-steps">
+            <li>下载后点击安装，首次需允许「安装未知来源应用」</li>
+            <li>如提示安全风险，点「更多详情 → 仍要安装」即可</li>
+            <li>同签名新版本可直接覆盖安装，数据保留</li>
+          </ul>
+        </section>
+
+        <section class="dl-card glass" data-plat="ios">
+          <div class="dl-card-head">
+            <div class="dl-emoji">iOS</div>
+            <div><h2>iPhone / iPad</h2><div class="meta">推荐：添加到主屏幕（免签名）</div></div>
+          </div>
+          <p>用 iPhone 的 <b>Safari</b> 打开词宇网页版，点底部「分享」→「添加到主屏幕」，即可像 App 一样全屏使用，带专属启动图和离线缓存。</p>
+          <a class="dl-btn" href="./">打开词宇网页版</a>
+          <a class="dl-btn ghost" href="app-downloads/ciyu-ios-project.zip" download="词宇-iOS工程.zip">下载 iOS 工程（需 Mac / Xcode 编译）</a>
+          <ul class="dl-steps">
+            <li>工程使用 Capacitor 打包，需在自己的 Mac 上用 Xcode 真机签名运行</li>
+            <li>普通朋友直接「添加到主屏幕」体验最方便</li>
+          </ul>
+        </section>
+
+        <section class="dl-card glass" data-plat="harmony">
+          <div class="dl-card-head">
+            <div class="dl-emoji">鸿蒙</div>
+            <div><h2>鸿蒙 HarmonyOS</h2><div class="meta">NEXT 工程源码 · 需 DevEco Studio</div></div>
+          </div>
+          <p><b>HarmonyOS 4 及更早</b>：直接下载上面的 Android 安装包安装即可。 <b>HarmonyOS NEXT</b>：可下载工程用 DevEco Studio 5.0+ 打开签名构建 HAP，或在浏览器打开网页版「添加到桌面」。</p>
+          <a class="dl-btn ghost" href="app-downloads/ciyu-harmony-next-project.zip" download="词宇-鸿蒙NEXT工程.zip">下载鸿蒙 NEXT 工程（ZIP）</a>
+        </section>
+
+        <section class="dl-card glass">
+          <div class="dl-card-head">
+            <div class="dl-emoji">网页</div>
+            <div><h2>网页版（所有设备）</h2><div class="meta">无需安装 · 打开即用</div></div>
+          </div>
+          <p>电脑、平板、安卓、iPhone、鸿蒙都可以直接使用；浏览器支持时还能「安装应用」，获得桌面图标与离线能力。</p>
+          <a class="dl-btn" href="./">打开词宇网页版</a>
+          <ul class="dl-steps">
+            <li>建议在浏览器中打开（微信内可点右上角「…」选择在浏览器打开）</li>
+            <li>学习数据保存在当前设备，支持导出备份换机恢复</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="dl-note glass">
+        <b>小提示：</b>安装包只申请联网权限（用于发音、在线词典补充与图片识别），单词本与学习进度全部保存在本机；应用仅供个人学习使用，请勿用于商业分发或售卖。下载遇到问题时，可换用系统浏览器或网盘重新下载。
+      </div>
+      <div class="dl-foot">词宇 · 让每个单词都记得住<br>开源组件：ECDICT · english-vocabulary · Tesseract.js · Liquid Glass</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      function fit() {
+        var h = window.innerHeight;
+        if (h > 200) document.documentElement.style.setProperty('--page-h', h + 'px');
+      }
+      fit(); window.addEventListener('resize', fit);
+      // 保留访问分享码，确保下载与返回链接可用
+      var qs = location.search || '';
+      if (qs) {
+        document.querySelectorAll('a[href]').forEach(function (a) {
+          var href = a.getAttribute('href') || '';
+          if (href.indexOf('http') === 0 || href.charAt(0) === '#' || href.indexOf('sharecode=') >= 0) return;
+          if (href === './' || href.indexOf('app-downloads/') === 0) a.setAttribute('href', href + qs);
+        });
+      }
+      // 智能识别设备，优先展示最方便的安装方式
+      var ua = navigator.userAgent || '';
+      var plat = 'desktop';
+      if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) plat = 'ios';
+      else if (/HarmonyOS|OpenHarmony|ArkWeb|HuaweiBrowser/i.test(ua)) plat = 'harmony';
+      else if (/Android/i.test(ua)) plat = 'android';
+      var wx = /MicroMessenger/i.test(ua);
+      var tip = document.getElementById('smartTip');
+      if (tip && (plat !== 'desktop' || wx)) {
+        var webLink = './' + qs;
+        var html = '';
+        if (wx) {
+          html = '<b>你正在微信内打开：</b>请点右上角「…」→「在浏览器打开」，再继续安装会更顺利（微信内无法直接安装）。';
+        } else if (plat === 'ios') {
+          html = '<b>检测到你在 iPhone / iPad 上：</b>最方便的方式是用 <b>Safari</b> 打开词宇网页版，点「分享」→「添加到主屏幕」，桌面就会出现水墨图标，无需下载安装包。' +
+            '<div class="smart-actions"><a class="primary" href="' + webLink + '">打开词宇网页版</a><a href="app-downloads/ciyu-ios-project.zip' + qs + '">下载 iOS 工程（需 Mac）</a></div>';
+        } else if (plat === 'harmony') {
+          html = '<b>检测到鸿蒙设备：</b>HarmonyOS 4 及以下可直接安装下方安卓安装包；HarmonyOS NEXT 建议用浏览器打开网页版并「添加到桌面」，或下载工程用 DevEco Studio 构建。' +
+            '<div class="smart-actions"><a class="primary" href="' + webLink + '">打开词宇网页版</a><a href="app-downloads/ciyu-v1.3.12.apk' + qs + '">下载安卓安装包</a></div>';
+        } else if (plat === 'android') {
+          html = '<b>检测到安卓设备：</b>可以直接下载安装包安装（首次需允许未知来源）；也可以打开网页版，在 Chrome 菜单里「安装应用」，免签名更方便。' +
+            '<div class="smart-actions"><a class="primary" href="app-downloads/ciyu-v1.3.12.apk' + qs + '">下载安卓安装包</a><a href="' + webLink + '">用 Chrome 安装网页应用</a></div>';
+        }
+        tip.innerHTML = html;
+        tip.hidden = false;
+        var card = document.querySelector('.dl-card[data-plat="' + plat + '"]');
+        if (card) card.classList.add('recommend');
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "appId": "com.ciyu.app",
+  "appName": "词宇",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "backgroundColor": "#EAF0FF",
+    "allowsLinkPreview": false
+  }
+}
