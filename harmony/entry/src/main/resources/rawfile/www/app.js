@@ -3879,6 +3879,12 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.3.19', code: 38, date: '2026-12-18', notes: [
+    '正式发布本阶段全部改进：设置与声明拆分为独立页面，声明新增作者署名（vs）',
+    '背诵 / 复习新增答题反馈动效（认识 / 不认识、答对 / 答错）与每次作答一次震动',
+    '新增「看义写词」题型，与听音选词 / 听音默写 / 语境默写按算法轮换搭配',
+    '连续 2 次听音题答错弹窗询问是否不便听音频，可选择不再推送听音题'
+  ] },
   { v: '1.3.18', code: 37, date: '2026-12-17', notes: [
     '「每组背诵单词数」选择从背诵页移到「设置」中',
     '「设置与声明」拆分为「设置」与「声明」两个独立页面',
@@ -5287,7 +5293,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 37, APP_VERSION_NAME = '1.3.18';
+var APP_VERSION_CODE = 38, APP_VERSION_NAME = '1.3.19';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
