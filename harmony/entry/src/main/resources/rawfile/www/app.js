@@ -561,16 +561,18 @@ function addDaily(known) {
 /* ==================== 渲染入口 ==================== */
 var lastRenderedView = null;
 /* 视图层级：用于判断页面切换是「推入」（进入更深的层级）还是「返回」 */
-var VIEW_DEPTH = { home: 0, library: 0, stats: 0, me: 0, detail: 1, study: 2, account: 1, backup: 1 };
+var VIEW_DEPTH = { home: 0, library: 0, me: 0, detail: 1, study: 2, account: 1, backup: 1, stats: 1 };
 /* 底部导航页签顺序（用于切换方向与滚动位置记忆） */
 var TAB_ORDER = { home: 0, library: 1, me: 2 };
 var viewScrollMem = {}, pendingScrollRestore = null;
+/* 页面转场辅助：来源记录 / 上一页 HTML 预览（用于手势返回）/ 跳过下一次转场动画 */
+var viewEnterFrom = {}, prevPageHtmlByView = {}, suppressNextTransition = false;
 
 /* 旧页面快照（转场期间临时克隆旧页面视觉，用于「向后退 + 压暗」）
    注意：需要挂在 #pageScroll 内部（与 #app 同一 stacking context），否则会被
    .page-scroll 的 will-change:opacity 形成的独立层叠上下文隔离，导致快照盖在
    新页面之上「悬浮挡视野」。 */
-function makePageSnapshot() {
+function makePageSnapshot(viewName) {
   var app = $('#app');
   var r = app.getBoundingClientRect();
   var host = pageScrollEl() || document.body;
@@ -591,7 +593,14 @@ function makePageSnapshot() {
       snapPressed[j].style.transform = pressedTransforms[j];
     }
   }
+  // 快照里的 sticky 元素（如详情页搜索条）改为静态定位，避免在固定快照层里吸顶造成「顶栏重复」
+  var stickies = snap.querySelectorAll('.search-sticky, .select-bar, .study-top');
+  for (var k = 0; k < stickies.length; k++) {
+    stickies[k].style.position = 'static';
+    stickies[k].style.top = 'auto';
+  }
   snap.style.cssText = 'position:fixed;top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + r.height + 'px;overflow:hidden;pointer-events:none;margin:0;';
+  snap.setAttribute('data-view', viewName || state.view);
   host.appendChild(snap);
   return snap;
 }
@@ -603,14 +612,20 @@ function render(preserveScroll) {
   // 判断本次切换是推入还是返回，并在替换内容前拍下旧页面快照
   var transType = '';
   var transSnap = null;
+  var skippingTransition = suppressNextTransition;
   if (state.view !== lastRenderedView && lastRenderedView) {
-    var pd = VIEW_DEPTH[lastRenderedView];
-    var cd = VIEW_DEPTH[state.view];
-    if (pd !== undefined && cd !== undefined && pd !== cd) {
-      transType = cd > pd ? 'push' : 'pop';
-      transSnap = makePageSnapshot();
+    viewEnterFrom[state.view] = lastRenderedView;
+    if (!skippingTransition) {
+      var pd = VIEW_DEPTH[lastRenderedView];
+      var cd = VIEW_DEPTH[state.view];
+      if (pd !== undefined && cd !== undefined && pd !== cd) {
+        transType = cd > pd ? 'push' : 'pop';
+        if (transType === 'push') prevPageHtmlByView[state.view] = app.innerHTML;
+        transSnap = makePageSnapshot(lastRenderedView);
+      }
     }
   }
+  suppressNextTransition = false;
   if (state.view === 'home') app.innerHTML = viewHome();
   else if (state.view === 'library') app.innerHTML = viewLibrary();
   else if (state.view === 'detail') app.innerHTML = viewDetail();
@@ -628,7 +643,7 @@ function render(preserveScroll) {
   var bn = $('#bottomNav');
   if (bn) {
     var showBottom = state.view === 'home' || state.view === 'library' || state.view === 'me';
-    bn.classList.toggle('hidden', !showBottom);
+    bn.classList.toggle('bn-hide', !showBottom);
     $$('.bn-item', bn).forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-page') === state.view);
     });
@@ -644,7 +659,9 @@ function render(preserveScroll) {
     lastRenderedView = state.view;
     app.classList.remove('view-enter', 'page-in-right', 'page-in-left', 'page-push-in', 'page-pop-in');
     void app.offsetWidth;
-    if (transType === 'push' && transSnap) {
+    if (skippingTransition) {
+      // 手势返回已完成滑出：不再重复播放转场
+    } else if (transType === 'push' && transSnap) {
       app.classList.add('page-push-in');
       transSnap.classList.add('page-push-out');
       var donePush = function () {
@@ -652,7 +669,7 @@ function render(preserveScroll) {
         if (transSnap && transSnap.parentNode) transSnap.parentNode.removeChild(transSnap);
       };
       transSnap.addEventListener('animationend', donePush, { once: true });
-      setTimeout(donePush, 380);
+      setTimeout(donePush, 340);
     } else if (transType === 'pop' && transSnap) {
       app.classList.add('page-pop-in');
       transSnap.classList.add('page-pop-out');
@@ -661,10 +678,9 @@ function render(preserveScroll) {
         if (transSnap && transSnap.parentNode) transSnap.parentNode.removeChild(transSnap);
       };
       transSnap.addEventListener('animationend', donePop, { once: true });
-      setTimeout(donePop, 380);
-    } else if (TAB_ORDER[prevView] != null && TAB_ORDER[state.view] != null) {
-      app.classList.add(TAB_ORDER[state.view] > TAB_ORDER[prevView] ? 'page-in-right' : 'page-in-left');
+      setTimeout(donePop, 340);
     } else {
+      // 底部导航三个主页面切换（以及其余无层级变化的切换）：淡入 + 轻微上移
       app.classList.add('view-enter');
     }
   }
@@ -687,6 +703,115 @@ function updateBottomNavIndicator(instant) {
   if (instant) { void ind.offsetWidth; ind.classList.remove('no-anim'); }
 }
 window.addEventListener('resize', function () { updateBottomNavIndicator(true); });
+
+/* ==================== 左边缘右滑返回手势（跟手 + 松手判定返回或弹回） ==================== */
+(function initSwipeBackGesture() {
+  var startX = 0, startY = 0, dx = 0, tracking = false, active = false;
+  var appEl = null, underlay = null, endTimer = 0;
+  var EDGE = 26;
+  function swipeTarget() {
+    if (!(VIEW_DEPTH[state.view] > 0)) return '';
+    return viewEnterFrom[state.view] || ({ detail: 'home', study: 'detail', account: 'me', backup: 'me', stats: 'me' })[state.view] || '';
+  }
+  function cleanup() {
+    clearTimeout(endTimer);
+    if (underlay && underlay.parentNode) underlay.parentNode.removeChild(underlay);
+    underlay = null;
+    if (appEl) {
+      appEl.style.transition = '';
+      appEl.style.transform = '';
+      appEl.style.background = '';
+      appEl.style.position = '';
+      appEl.style.zIndex = '';
+    }
+    appEl = null;
+    active = false;
+    dx = 0;
+  }
+  function begin() {
+    appEl = document.getElementById('app');
+    if (!appEl) return;
+    var r = appEl.getBoundingClientRect();
+    appEl.style.transition = 'none';
+    appEl.style.background = 'var(--page-solid-bg)';
+    appEl.style.position = 'relative';
+    appEl.style.zIndex = '18';
+    var u = document.createElement('div');
+    u.className = 'app page-snapshot swipe-underlay';
+    u.innerHTML = prevPageHtmlByView[state.view] || '';
+    var st = u.querySelectorAll('.search-sticky, .select-bar, .study-top');
+    for (var i = 0; i < st.length; i++) { st[i].style.position = 'static'; st[i].style.top = 'auto'; }
+    u.style.cssText = 'position:fixed;top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + r.height + 'px;overflow:hidden;pointer-events:none;margin:0;z-index:16;transform:translateX(-25vw);filter:brightness(.86);will-change:transform,filter;';
+    u.setAttribute('data-view', swipeTarget() || 'home');
+    (pageScrollEl() || document.body).appendChild(u);
+    underlay = u;
+  }
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) return;
+    if (document.body.classList.contains('modal-open')) return;
+    if (!swipeTarget()) return;
+    var t = e.touches[0];
+    if (t.clientX > EDGE) return;
+    tracking = true; active = false;
+    startX = t.clientX; startY = t.clientY; dx = 0;
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!tracking) return;
+    var t = e.touches[0];
+    var mx = t.clientX - startX, my = t.clientY - startY;
+    if (!active) {
+      if (mx > 12 && mx > Math.abs(my) * 1.3) {
+        active = true;
+        begin();
+      } else if (Math.abs(my) > 16 && Math.abs(my) > mx) {
+        tracking = false; return;
+      } else {
+        return;
+      }
+    }
+    if (e.cancelable) e.preventDefault();
+    var w = window.innerWidth || 390;
+    dx = Math.max(0, Math.min(w, mx));
+    var ratio = dx / w;
+    if (appEl) appEl.style.transform = 'translateX(' + dx + 'px)';
+    if (underlay) {
+      underlay.style.transform = 'translateX(' + (-25 + 25 * ratio) + 'vw)';
+      underlay.style.filter = 'brightness(' + (0.86 + 0.14 * ratio) + ')';
+    }
+  }, { passive: false });
+  function finish() {
+    if (!tracking) return;
+    tracking = false;
+    if (!active || !appEl) { cleanup(); return; }
+    var w = window.innerWidth || 390;
+    var shouldBack = dx > Math.min(110, w * 0.3);
+    if (shouldBack) {
+      var target = swipeTarget();
+      appEl.style.transition = 'transform .18s cubic-bezier(.2,.7,.2,1)';
+      appEl.style.transform = 'translateX(' + w + 'px)';
+      endTimer = setTimeout(function () {
+        cleanup();
+        if (state.view === 'study') stopStudyAudio();
+        if (target) {
+          suppressNextTransition = true;
+          state.view = target;
+          render();
+        }
+      }, 170);
+    } else {
+      appEl.style.transition = 'transform .26s cubic-bezier(.2,1.1,.4,1)';
+      appEl.style.transform = 'translateX(0)';
+      if (underlay) {
+        underlay.style.transition = 'transform .26s cubic-bezier(.2,1.1,.4,1), filter .26s ease';
+        underlay.style.transform = 'translateX(-25vw)';
+        underlay.style.filter = 'brightness(.86)';
+      }
+      endTimer = setTimeout(function () { cleanup(); }, 280);
+    }
+  }
+  document.addEventListener('touchend', finish);
+  document.addEventListener('touchcancel', finish);
+})();
 /* 词库分类标签横向滚动：右侧渐隐，提示还能继续往右滑 */
 function updateLibTabsFade() {
   var el = document.querySelector('.lib-tabs');
@@ -1086,7 +1211,7 @@ function viewDetail() {
       (custom ? '<div class="detail-admin"><button class="btn sm" data-action="edit-book">✎ 编辑词本</button><button class="btn sm danger" data-action="delete-book">删除词本</button></div>' : '') +
     '</div>' +
     '<div class="detail-actions" style="--accent:' + esc(b.color || '#5b8def') + '">' +
-      '<button class="btn primary" data-action="study" data-mode="due" style="background:linear-gradient(135deg,' + esc(b.color || '#5B8DEF') + ',#9b7cf0)">开始背诵' + (dueItems(b.id, 'due', curGroup).length ? ' · ' + dueItems(b.id, 'due', curGroup).length : '') + '</button>' +
+      '<button class="btn primary" data-action="study" data-mode="due">开始背诵' + (dueItems(b.id, 'due', curGroup).length ? ' · ' + dueItems(b.id, 'due', curGroup).length : '') + '</button>' +
       '<button class="btn" data-action="study" data-mode="review">复习</button>' +
       '<button class="btn" data-action="download-book">↓ 下载词表</button>' +
       (custom ? '<button class="btn" data-action="import-words">' + ICONS.upload + ' 导入单词</button>' : '') +
@@ -4086,6 +4211,12 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.3.22', code: 41, date: '2026-12-23', notes: [
+    '重做页面转场：详情 / 子页面进出改为不透明双页水平滑动（300ms 先快后慢），旧页同步左移 1/4 屏宽并略微变暗，去掉淡入淡出重叠与缩放',
+    '支持从屏幕左边缘右滑手势返回：页面跟随手指移动，松手按滑动距离决定返回或弹回',
+    '底部导航在进入子页面时平滑滑出隐藏、返回时滑入恢复；主页面切换改为淡入 + 轻微上移（250ms）',
+    '详情页「开始背诵」按钮改为黑白规范（浅色黑底白字 / 深色白底黑字），全局主按钮投影改为中性'
+  ] },
   { v: '1.3.21', code: 40, date: '2026-12-23', notes: [
     '「管理单词本」等操作与确认弹窗改为 iOS 风格底部弹出菜单：弹性滑入、遮罩渐显并模糊背景、支持下滑拖拽关闭、弹出与关闭带轻微震动',
     '「我的」改为正式页面：头像与账号信息、学习统计卡片、学习记录 / 设置 / 账号管理 / 数据备份 / 声明列表行，账号管理与数据备份为独立子页面，图标统一为黑白线条图标',
@@ -5539,7 +5670,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 40, APP_VERSION_NAME = '1.3.21';
+var APP_VERSION_CODE = 41, APP_VERSION_NAME = '1.3.22';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
