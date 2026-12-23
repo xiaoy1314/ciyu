@@ -40,7 +40,7 @@
     <div class="orb orb-4"></div>
   </div>
 
-  <div class="page-scroll" id="pageScroll">
+  <!-- 顶栏独立固定层：不参与滚动容器与页面转场，转场全程保持原样 -->
   <header class="topbar glass">
     <button class="brand" data-action="go-home" aria-label="返回首页">
       <span class="brand-mark">
@@ -57,7 +57,8 @@
     </div>
   </header>
 
-  <main id="app" class="app"></main>
+  <div class="page-scroll" id="pageScroll">
+    <main id="app" class="app"></main>
   </div>
 
   <nav class="bottom-nav bn-hide" id="bottomNav" aria-label="页面切换">

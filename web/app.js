@@ -13,7 +13,8 @@ var BASE_KEYS = {
   memProfile: 'spell_memory_profile_v1',
   memLog: 'spell_memory_log_v1',
   wallpaper: 'spell_wallpaper_v1',
-  wallpaperMeta: 'spell_wallpaper_meta_v1'
+  wallpaperMeta: 'spell_wallpaper_meta_v1',
+  dictQueue: 'spell_dict_queue_v1'
 };
 var USER_STORE = {
   users: 'spell_users_v1',
@@ -141,7 +142,7 @@ function initUserContext() {
   if (!exists) activeId = users[0].id;
   // 旧版单用户数据自动迁移到当前账号
   if (!lsGet(USER_STORE.migrated, false)) {
-    ['custom', 'progress', 'daily', 'fullPacks', 'selLib', 'dictBackfill'].forEach(function (k) {
+    ['custom', 'progress', 'daily', 'fullPacks', 'selLib', 'dictBackfill', 'dictQueue'].forEach(function (k) {
       var legacyKey = BASE_KEYS[k], scopedKey = legacyKey + '::' + activeId;
       try {
         if (localStorage.getItem(legacyKey) != null && localStorage.getItem(scopedKey) == null) {
@@ -169,7 +170,8 @@ var KEYS = {
   memProfile: userScopedKey(BASE_KEYS.memProfile),
   memLog: userScopedKey(BASE_KEYS.memLog),
   wallpaper: userScopedKey(BASE_KEYS.wallpaper),
-  wallpaperMeta: userScopedKey(BASE_KEYS.wallpaperMeta)
+  wallpaperMeta: userScopedKey(BASE_KEYS.wallpaperMeta),
+  dictQueue: userScopedKey(BASE_KEYS.dictQueue)
 };
 
 var state = {
@@ -567,52 +569,86 @@ var TAB_ORDER = { home: 0, library: 1, me: 2 };
 var viewScrollMem = {}, pendingScrollRestore = null;
 /* 页面转场辅助：来源记录 / 上一页 HTML 预览（用于手势返回）/ 跳过下一次转场动画 */
 var viewEnterFrom = {}, prevPageHtmlByView = {}, suppressNextTransition = false;
+/* 页面转场时长与缓动：280ms 先快后慢，与底部导航胶囊滑动保持一致 */
+var PAGE_TRANS_MS = 280;
+var PAGE_TRANS_EASE = 'cubic-bezier(.2,.7,.2,1)';
+var VIEWPORT_W = window.innerWidth || 390; // 缓存视口宽度：转场期间避免读取 innerWidth 触发强制同步布局
+var transState = { snap: null, anims: [], timer: 0 };
 
-/* 旧页面快照（转场期间临时克隆旧页面视觉，用于「向后退 + 压暗」）
-   注意：需要挂在 #pageScroll 内部（与 #app 同一 stacking context），否则会被
-   .page-scroll 的 will-change:opacity 形成的独立层叠上下文隔离，导致快照盖在
-   新页面之上「悬浮挡视野」。 */
-function makePageSnapshot(viewName) {
-  var app = $('#app');
+/* 结束当前进行中的转场：取消动画、移除旧页快照、恢复被临时关闭的模糊 */
+function finishActiveTransition() {
+  var root = document.documentElement;
+  var active = transState.timer || transState.anims.length || transState.snap || root.classList.contains('page-transitioning');
+  if (!active) return;
+  clearTimeout(transState.timer);
+  for (var i = 0; i < transState.anims.length; i++) {
+    try { transState.anims[i].cancel(); } catch (e) {}
+  }
+  if (transState.snap && transState.snap.parentNode) transState.snap.parentNode.removeChild(transState.snap);
+  transState.snap = null;
+  transState.anims = [];
+  transState.timer = 0;
+  root.classList.remove('page-transitioning');
+  var app = document.getElementById('app');
+  if (app) {
+    app.classList.remove('is-transitioning');
+    app.style.position = '';
+    app.style.zIndex = '';
+    var kids = app.children;
+    for (var b = kids.length - 1; b >= 0; b--) {
+      if (kids[b].classList && kids[b].classList.contains('page-bg')) app.removeChild(kids[b]);
+    }
+  }
+}
+
+/* 旧页面快照：直接把正在显示的 #app 原地转为 fixed 快照（不再 clone 整棵 DOM）
+   既省掉克隆/重新布局开销，也避免旧页文字重影；背景由 .page-bg 固定层提供。 */
+function makePageSnapshot(oldApp, viewName) {
+  var app = oldApp || $('#app');
   var r = app.getBoundingClientRect();
-  var host = pageScrollEl() || document.body;
-  // 记录旧页面里正在按压（press-pop）元素的当前缩放，供快照定格
+  // 记录旧页面里正在按压（press-pop）元素的当前缩放并定格
   var pressedEls = app.querySelectorAll('.press-pop');
   var pressedTransforms = [];
   for (var i = 0; i < pressedEls.length; i++) {
     pressedTransforms.push(getComputedStyle(pressedEls[i]).transform);
   }
-  var snap = document.createElement('div');
-  snap.className = 'app page-snapshot';
-  snap.innerHTML = app.innerHTML;
-  // 快照里去掉了 press-pop 类（避免克隆后按压动画从头重播），并定格按下时的缩放
-  var snapPressed = snap.querySelectorAll('.press-pop');
-  for (var j = 0; j < snapPressed.length; j++) {
-    snapPressed[j].classList.remove('press-pop');
+  // 粘性搜索条按当前视口位置转为绝对定位，快照内不吸顶、不跳动
+  var stickies = app.querySelectorAll('.search-sticky');
+  for (var k = 0; k < stickies.length; k++) {
+    var sr = stickies[k].getBoundingClientRect();
+    stickies[k].style.position = 'absolute';
+    stickies[k].style.top = (sr.top - r.top) + 'px';
+    stickies[k].style.left = (sr.left - r.left) + 'px';
+    stickies[k].style.width = sr.width + 'px';
+    stickies[k].style.margin = '0';
+  }
+  try {
+    if (document.activeElement && app.contains(document.activeElement)) document.activeElement.blur();
+  } catch (e) {}
+  for (var j = 0; j < pressedEls.length; j++) {
+    pressedEls[j].classList.remove('press-pop');
     if (pressedTransforms[j] && pressedTransforms[j] !== 'none') {
-      snapPressed[j].style.transform = pressedTransforms[j];
+      pressedEls[j].style.transform = pressedTransforms[j];
     }
   }
-  // 快照里的 sticky 元素（如详情页搜索条）改为静态定位，避免在固定快照层里吸顶造成「顶栏重复」
-  var stickies = snap.querySelectorAll('.search-sticky, .select-bar, .study-top');
-  for (var k = 0; k < stickies.length; k++) {
-    stickies[k].style.position = 'static';
-    stickies[k].style.top = 'auto';
-  }
-  snap.style.cssText = 'position:fixed;top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + r.height + 'px;overflow:hidden;pointer-events:none;margin:0;';
-  snap.setAttribute('data-view', viewName || state.view);
-  host.appendChild(snap);
-  return snap;
+  app.removeAttribute('id');
+  app.className = 'app page-snapshot';
+  app.style.cssText = 'position:fixed;top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + r.height + 'px;overflow:hidden;pointer-events:none;margin:0;z-index:16;background:transparent;';
+  app.__rect = { left: r.left, top: r.top, width: r.width, height: r.height };
+  app.setAttribute('data-view', viewName || state.view);
+  return app;
 }
 
 function render(preserveScroll) {
   hideWordTip();
+  finishActiveTransition();
   var app = $('#app');
   var savedY = getPageScrollY();
-  // 判断本次切换是推入还是返回，并在替换内容前拍下旧页面快照
+  // 判断本次切换是推入还是返回；旧页面原地转为快照，新页面用全新节点承接
   var transType = '';
   var transSnap = null;
   var skippingTransition = suppressNextTransition;
+  var promoteOld = false;
   if (state.view !== lastRenderedView && lastRenderedView) {
     viewEnterFrom[state.view] = lastRenderedView;
     if (!skippingTransition) {
@@ -621,11 +657,30 @@ function render(preserveScroll) {
       if (pd !== undefined && cd !== undefined && pd !== cd) {
         transType = cd > pd ? 'push' : 'pop';
         if (transType === 'push') prevPageHtmlByView[state.view] = app.innerHTML;
-        transSnap = makePageSnapshot(lastRenderedView);
+        promoteOld = true;
       }
     }
   }
   suppressNextTransition = false;
+  if (promoteOld) {
+    var prevViewName = lastRenderedView;
+    transSnap = makePageSnapshot(app, prevViewName);
+    var newApp = document.createElement('main');
+    newApp.id = 'app';
+    newApp.className = 'app';
+    (pageScrollEl() || document.body).appendChild(newApp);
+    app = newApp;
+  }
+  // 先确定本次滚动目标：0 时在旧内容上直接归零，避免新内容替换后 scrollTo 触发整页强制重排
+  var targetY = preserveScroll ? savedY : (pendingScrollRestore != null ? pendingScrollRestore : 0);
+  var restorePending = !preserveScroll && pendingScrollRestore != null;
+  pendingScrollRestore = null;
+  var newAppRect = null;
+  if (transSnap) {
+    var baseTop = transSnap.__rect.top + savedY;
+    newAppRect = { left: transSnap.__rect.left, top: baseTop - targetY, width: transSnap.__rect.width, height: transSnap.__rect.height };
+  }
+  if (targetY === 0 && savedY !== 0) setPageScrollY(0);
   if (state.view === 'home') app.innerHTML = viewHome();
   else if (state.view === 'library') app.innerHTML = viewLibrary();
   else if (state.view === 'detail') app.innerHTML = viewDetail();
@@ -647,84 +702,173 @@ function render(preserveScroll) {
     $$('.bn-item', bn).forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-page') === state.view);
     });
-    updateBottomNavIndicator();
   }
   if (state.view !== 'detail') { state.selectMode = false; state.selectedKeys = {}; }
-  document.body.setAttribute('data-view', state.view);
+  if (document.body.getAttribute('data-view') !== state.view) document.body.setAttribute('data-view', state.view);
   document.body.classList.toggle('on-study', state.view === 'study' && !!(state.studySession && !state.studySession.done));
   if (document.body.classList.contains('on-study')) scheduleStudySync();
   attachTilt();
   if (state.view !== lastRenderedView) {
-    var prevView = lastRenderedView;
     lastRenderedView = state.view;
-    app.classList.remove('view-enter', 'page-in-right', 'page-in-left', 'page-push-in', 'page-pop-in');
-    void app.offsetWidth;
     if (skippingTransition) {
       // 手势返回已完成滑出：不再重复播放转场
-    } else if (transType === 'push' && transSnap) {
-      app.classList.add('page-push-in');
-      transSnap.classList.add('page-push-out');
-      var donePush = function () {
-        app.classList.remove('page-push-in');
-        if (transSnap && transSnap.parentNode) transSnap.parentNode.removeChild(transSnap);
-      };
-      transSnap.addEventListener('animationend', donePush, { once: true });
-      setTimeout(donePush, 340);
-    } else if (transType === 'pop' && transSnap) {
-      app.classList.add('page-pop-in');
-      transSnap.classList.add('page-pop-out');
-      var donePop = function () {
-        app.classList.remove('page-pop-in');
-        if (transSnap && transSnap.parentNode) transSnap.parentNode.removeChild(transSnap);
-      };
-      transSnap.addEventListener('animationend', donePop, { once: true });
-      setTimeout(donePop, 340);
+      if (transSnap && transSnap.parentNode) transSnap.parentNode.removeChild(transSnap);
     } else {
-      // 底部导航三个主页面切换（以及其余无层级变化的切换）：淡入 + 轻微上移
-      app.classList.add('view-enter');
+      startPageTransition(transType, transSnap, newAppRect);
     }
   }
-  if (preserveScroll) setPageScrollY(savedY);
-  else if (pendingScrollRestore != null) { setPageScrollY(pendingScrollRestore); pendingScrollRestore = null; }
-  else setPageScrollY(0);
-  updateLibTabsFade();
-  updateBottomNavIndicator();
+  if (preserveScroll) {
+    if (savedY !== 0) setPageScrollY(savedY);
+  } else if (restorePending) {
+    if (targetY !== 0) setPageScrollY(targetY);
+  }
+  if (state.view === 'home' || state.view === 'library') requestAnimationFrame(updateLibTabsFade);
+  if (state.view === 'home' || state.view === 'library' || state.view === 'me') updateBottomNavIndicator();
 }
-/* 底部导航选中高光胶囊：平滑滑动到当前选中项 */
+/* 页面转场内部固定背景层：始终与 html 画布逐像素对齐 */
+function bgLayerTransform(rect, x) {
+  return 'translate3d(' + (-rect.left - x) + 'px,' + (-rect.top) + 'px,0)';
+}
+function createPageBg(host, rect) {
+  var bg = document.createElement('div');
+  bg.className = 'page-bg';
+  bg.style.transform = bgLayerTransform(rect, 0);
+  host.insertBefore(bg, host.firstChild);
+  return bg;
+}
+
+/* 启动页面转场：只用 transform 位移（GPU 合成），不修改宽高/边距/圆角/颜色 */
+function startPageTransition(type, snap, rect) {
+  var app = document.getElementById('app');
+  if (!app) { if (snap && snap.parentNode) snap.parentNode.removeChild(snap); return; }
+  var root = document.documentElement;
+  root.classList.add('page-transitioning');
+  app.classList.add('is-transitioning');
+  if (!app.animate) {
+    // 极旧内核兜底：直接落位，不做半透明动画
+    if (snap && snap.parentNode) snap.parentNode.removeChild(snap);
+    app.classList.remove('is-transitioning');
+    root.classList.remove('page-transitioning');
+    return;
+  }
+  var opts = { duration: PAGE_TRANS_MS, easing: PAGE_TRANS_EASE, fill: 'both' };
+  var anims = [];
+  app.style.position = 'relative';
+  var vw = VIEWPORT_W;
+  var shift = Math.round(vw * 0.25);
+  function addBgLayer(host, rect, parentStart, parentEnd) {
+    var bg = createPageBg(host, rect);
+    var tx0 = -rect.left - parentStart;
+    var tx1 = -rect.left - parentEnd;
+    var ty = -rect.top;
+    anims.push(bg.animate([
+      { transform: 'translate3d(' + tx0 + 'px,' + ty + 'px,0)' },
+      { transform: 'translate3d(' + tx1 + 'px,' + ty + 'px,0)' }
+    ], opts));
+  }
+  try {
+    if ((type === 'push' || type === 'pop') && snap) {
+      // 复用快照缓存的矩形，避免读取新页面布局造成强制同步重排
+      var ar = rect || snap.__rect;
+      var sr = snap.__rect || ar;
+      var appFrom, appTo, snapFrom, snapTo;
+      if (type === 'push') {
+        app.style.zIndex = '18';
+        snap.style.zIndex = '16';
+        appFrom = vw; appTo = 0;
+        snapFrom = 0; snapTo = -shift;
+      } else {
+        app.style.zIndex = '16';
+        snap.style.zIndex = '18';
+        appFrom = -shift; appTo = 0;
+        snapFrom = 0; snapTo = vw;
+      }
+      // 页面层与内部固定背景层同步反向位移：页面盒子滑动裁切，背景像素始终与画布对齐
+      addBgLayer(app, ar, appFrom, appTo);
+      addBgLayer(snap, sr, snapFrom, snapTo);
+      anims.push(app.animate([
+        { transform: 'translate3d(' + appFrom + 'px,0,0)' },
+        { transform: 'translate3d(' + appTo + 'px,0,0)' }
+      ], opts));
+      anims.push(snap.animate([
+        { transform: 'translate3d(' + snapFrom + 'px,0,0)' },
+        { transform: 'translate3d(' + snapTo + 'px,0,0)' }
+      ], opts));
+    } else {
+      // 主页面切换：不透明纯位移（轻微上移），禁止半透明淡入
+      app.style.zIndex = '18';
+      anims.push(app.animate([
+        { transform: 'translate3d(0,9px,0)' },
+        { transform: 'translate3d(0,0,0)' }
+      ], opts));
+    }
+  } catch (e) {
+    if (snap && snap.parentNode) snap.parentNode.removeChild(snap);
+    app.classList.remove('is-transitioning');
+    root.classList.remove('page-transitioning');
+    return;
+  }
+  transState.snap = snap || null;
+  transState.anims = anims;
+  transState.timer = setTimeout(finishActiveTransition, PAGE_TRANS_MS + 34);
+}
+
+/* 底部导航选中高光胶囊：仅位移滑动（280ms，与页面转场同步），宽度直接设置不参与过渡 */
+var bnGeoTab = null; // 缓存三个页签的位置，避免每次切换读取 offsetWidth 触发布局
 function updateBottomNavIndicator(instant) {
   var bn = document.getElementById('bottomNav');
   if (!bn) return;
   var ind = bn.querySelector('.bn-ind');
   var act = bn.querySelector('.bn-item.active');
-  if (!ind || !act || !act.offsetWidth) return;
+  if (!ind || !act) return;
+  var page = act.getAttribute('data-page');
+  if (instant || !bnGeoTab || !bnGeoTab[page]) {
+    bnGeoTab = {};
+    $$('.bn-item', bn).forEach(function (it) {
+      var pg = it.getAttribute('data-page');
+      if (it.offsetWidth) bnGeoTab[pg] = { left: it.offsetLeft, width: it.offsetWidth };
+    });
+  }
+  var geo = bnGeoTab[page];
+  if (!geo) return;
   if (instant) ind.classList.add('no-anim');
-  ind.style.width = act.offsetWidth + 'px';
-  ind.style.transform = 'translateX(' + act.offsetLeft + 'px)';
+  var w = geo.width + 'px';
+  if (ind.style.width !== w) ind.style.width = w;
+  ind.style.transform = 'translate3d(' + geo.left + 'px,0,0)';
   if (instant) { void ind.offsetWidth; ind.classList.remove('no-anim'); }
 }
-window.addEventListener('resize', function () { updateBottomNavIndicator(true); });
+window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth || 390; bnGeoTab = null; updateBottomNavIndicator(true); });
 
 /* ==================== 左边缘右滑返回手势（跟手 + 松手判定返回或弹回） ==================== */
 (function initSwipeBackGesture() {
   var startX = 0, startY = 0, dx = 0, tracking = false, active = false;
-  var appEl = null, underlay = null, endTimer = 0;
+  var appEl = null, underlay = null, appBg = null, underlayBg = null, appRect = null, endTimer = 0;
   var EDGE = 26;
   function swipeTarget() {
     if (!(VIEW_DEPTH[state.view] > 0)) return '';
     return viewEnterFrom[state.view] || ({ detail: 'home', study: 'detail', account: 'me', backup: 'me', stats: 'me' })[state.view] || '';
   }
+  function removeBg(host, bg) {
+    if (bg && bg.parentNode) bg.parentNode.removeChild(bg);
+  }
   function cleanup() {
     clearTimeout(endTimer);
+    document.documentElement.classList.remove('page-transitioning');
+    removeBg(appEl, appBg);
+    appBg = null;
     if (underlay && underlay.parentNode) underlay.parentNode.removeChild(underlay);
     underlay = null;
+    underlayBg = null;
     if (appEl) {
+      appEl.classList.remove('swiping');
       appEl.style.transition = '';
       appEl.style.transform = '';
-      appEl.style.background = '';
+      appEl.style.willChange = '';
       appEl.style.position = '';
       appEl.style.zIndex = '';
     }
     appEl = null;
+    appRect = null;
     active = false;
     dx = 0;
   }
@@ -732,19 +876,26 @@ window.addEventListener('resize', function () { updateBottomNavIndicator(true); 
     appEl = document.getElementById('app');
     if (!appEl) return;
     var r = appEl.getBoundingClientRect();
+    appRect = { left: r.left, top: r.top, width: r.width, height: r.height };
+    document.documentElement.classList.add('page-transitioning');
+    appEl.classList.add('swiping');
     appEl.style.transition = 'none';
-    appEl.style.background = 'var(--page-solid-bg)';
     appEl.style.position = 'relative';
     appEl.style.zIndex = '18';
+    appBg = createPageBg(appEl, appRect);
     var u = document.createElement('div');
     u.className = 'app page-snapshot swipe-underlay';
     u.innerHTML = prevPageHtmlByView[state.view] || '';
     var st = u.querySelectorAll('.search-sticky, .select-bar, .study-top');
     for (var i = 0; i < st.length; i++) { st[i].style.position = 'static'; st[i].style.top = 'auto'; }
-    u.style.cssText = 'position:fixed;top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + r.height + 'px;overflow:hidden;pointer-events:none;margin:0;z-index:16;transform:translateX(-25vw);filter:brightness(.86);will-change:transform,filter;';
+    u.style.cssText = 'position:fixed;top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + r.height + 'px;overflow:hidden;pointer-events:none;margin:0;z-index:16;transform:translate3d(-25vw,0,0);will-change:transform;';
     u.setAttribute('data-view', swipeTarget() || 'home');
     (pageScrollEl() || document.body).appendChild(u);
     underlay = u;
+    var w = VIEWPORT_W;
+    underlayBg = createPageBg(underlay, appRect);
+    underlayBg.style.transition = 'none';
+    underlayBg.style.transform = bgLayerTransform(appRect, -0.25 * w);
   }
   document.addEventListener('touchstart', function (e) {
     if (e.touches.length !== 1) return;
@@ -773,11 +924,11 @@ window.addEventListener('resize', function () { updateBottomNavIndicator(true); 
     var w = window.innerWidth || 390;
     dx = Math.max(0, Math.min(w, mx));
     var ratio = dx / w;
-    if (appEl) appEl.style.transform = 'translateX(' + dx + 'px)';
-    if (underlay) {
-      underlay.style.transform = 'translateX(' + (-25 + 25 * ratio) + 'vw)';
-      underlay.style.filter = 'brightness(' + (0.86 + 0.14 * ratio) + ')';
-    }
+    if (appEl) appEl.style.transform = 'translate3d(' + dx + 'px,0,0)';
+    if (appBg) appBg.style.transform = bgLayerTransform(appRect, dx);
+    var ux = (-25 + 25 * ratio) * w / 100;
+    if (underlay) underlay.style.transform = 'translate3d(' + ux + 'px,0,0)';
+    if (underlayBg) underlayBg.style.transform = bgLayerTransform(appRect, ux);
   }, { passive: false });
   function finish() {
     if (!tracking) return;
@@ -787,8 +938,20 @@ window.addEventListener('resize', function () { updateBottomNavIndicator(true); 
     var shouldBack = dx > Math.min(110, w * 0.3);
     if (shouldBack) {
       var target = swipeTarget();
-      appEl.style.transition = 'transform .18s cubic-bezier(.2,.7,.2,1)';
-      appEl.style.transform = 'translateX(' + w + 'px)';
+      appEl.style.transition = 'transform .2s cubic-bezier(.2,.7,.2,1)';
+      appEl.style.transform = 'translate3d(' + w + 'px,0,0)';
+      if (appBg) {
+        appBg.style.transition = 'transform .2s cubic-bezier(.2,.7,.2,1)';
+        appBg.style.transform = bgLayerTransform(appRect, w);
+      }
+      if (underlay) {
+        underlay.style.transition = 'transform .2s cubic-bezier(.2,.7,.2,1)';
+        underlay.style.transform = 'translate3d(0,0,0)';
+      }
+      if (underlayBg) {
+        underlayBg.style.transition = 'transform .2s cubic-bezier(.2,.7,.2,1)';
+        underlayBg.style.transform = bgLayerTransform(appRect, 0);
+      }
       endTimer = setTimeout(function () {
         cleanup();
         if (state.view === 'study') stopStudyAudio();
@@ -797,16 +960,23 @@ window.addEventListener('resize', function () { updateBottomNavIndicator(true); 
           state.view = target;
           render();
         }
-      }, 170);
+      }, 190);
     } else {
-      appEl.style.transition = 'transform .26s cubic-bezier(.2,1.1,.4,1)';
-      appEl.style.transform = 'translateX(0)';
-      if (underlay) {
-        underlay.style.transition = 'transform .26s cubic-bezier(.2,1.1,.4,1), filter .26s ease';
-        underlay.style.transform = 'translateX(-25vw)';
-        underlay.style.filter = 'brightness(.86)';
+      appEl.style.transition = 'transform .28s cubic-bezier(.2,1.1,.4,1)';
+      appEl.style.transform = 'translate3d(0,0,0)';
+      if (appBg) {
+        appBg.style.transition = 'transform .28s cubic-bezier(.2,1.1,.4,1)';
+        appBg.style.transform = bgLayerTransform(appRect, 0);
       }
-      endTimer = setTimeout(function () { cleanup(); }, 280);
+      if (underlay) {
+        underlay.style.transition = 'transform .28s cubic-bezier(.2,1.1,.4,1)';
+        underlay.style.transform = 'translate3d(-25vw,0,0)';
+      }
+      if (underlayBg) {
+        underlayBg.style.transition = 'transform .28s cubic-bezier(.2,1.1,.4,1)';
+        underlayBg.style.transform = bgLayerTransform(appRect, -0.25 * w);
+      }
+      endTimer = setTimeout(function () { cleanup(); }, 300);
     }
   }
   document.addEventListener('touchend', finish);
@@ -814,7 +984,8 @@ window.addEventListener('resize', function () { updateBottomNavIndicator(true); 
 })();
 /* 词库分类标签横向滚动：右侧渐隐，提示还能继续往右滑 */
 function updateLibTabsFade() {
-  var el = document.querySelector('.lib-tabs');
+  var app = document.getElementById('app');
+  var el = app ? app.querySelector('.lib-tabs') : null;
   if (!el) return;
   var more = (el.scrollWidth - el.scrollLeft - el.clientWidth) > 6;
   el.classList.toggle('scroll-more', more);
@@ -1233,6 +1404,7 @@ function viewDetail() {
     '<div class="stat-box"><div class="n">' + st.mastered + '</div><div class="l">已掌握</div></div>' +
   '</div>' +
 
+  (custom ? dictStatusPanelHtml(b) : '') +
   (custom ? groupsPanelHtml(b, curGroup) : '') +
 
   (custom ?
@@ -1390,7 +1562,9 @@ function hapticOnce(ms) {
 }
 function attachTilt() {
   if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
-  $$('.book-card, .flashcard').forEach(function (card) {
+  var app = document.getElementById('app');
+  if (!app) return;
+  $$('.book-card, .flashcard', app).forEach(function (card) {
     card.addEventListener('mousemove', function (e) {
       var r = card.getBoundingClientRect();
       var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
@@ -1489,34 +1663,35 @@ function pickWordGroup(key, gid) {
   var gname = groupOf(b, gid);
   toast('已移入「' + (gname ? gname.name : '分组') + '」');
 }
+function wordRowHtml(b, w, selecting) {
+  var key = wordKey(w);
+  var names = { new: '未学', learning: '学习中', review: '复习中', mastered: '已掌握' };
+  if (selecting) {
+    var on = !!(state.selectedKeys && state.selectedKeys[key]);
+    return '<div class="word-row selectable' + (on ? ' selected' : '') + '" data-action="toggle-select" data-key="' + esc(key) + '">' +
+      '<span class="row-check">✓</span>' +
+      '<div class="w">' + esc(w.word) + (w.phonetic ? '<span class="ph-in">' + esc(w.phonetic) + '</span>' : '') + '</div>' +
+      '<div class="mean">' + esc(displayMeaning(w)) + '</div>' +
+    '</div>';
+  }
+  var stt = statusOf(b.id, key);
+  return '<div class="word-row" data-key="' + esc(key) + '">' +
+    '<div class="w">' + esc(w.word) + (b.builtin ? '' : groupPickBtnHtml(b, w)) + '</div>' +
+    '<div class="ph">' + esc(w.phonetic) + '</div>' +
+    '<div class="mean">' + wordMeaningHtml(w) + wordDictExtraHtml(w) + (w.example ? '<div class="ex">' + esc(w.example) + '</div>' : '') + '</div>' +
+    '<div class="word-actions"><span class="badge ' + stt + '">' + (names[stt] || stt) + '</span>' +
+      (b.builtin ? '' : ' <button class="edit-word" data-action="edit-word" data-key="' + esc(key) + '" title="编辑">✎</button><button class="remove-word" data-action="remove-word" data-key="' + esc(key) + '" title="移除">×</button>') +
+    '</div>' +
+  '</div>';
+}
 function wordListHtml(b) {
   var words = filteredWords(b);
   if (!words.length) return '<div class="empty">没有匹配的单词</div>';
-  var names = { new: '未学', learning: '学习中', review: '复习中', mastered: '已掌握' };
   var searching = !!state.search.trim();
   var limit = searching ? Math.min(state.listLimit || 100, 30) : (state.listLimit || 100);
   var shown = words.slice(0, limit);
   var selecting = state.selectMode && !b.builtin;
-  var rows = shown.map(function (w) {
-    var key = wordKey(w);
-    if (selecting) {
-      var on = !!(state.selectedKeys && state.selectedKeys[key]);
-      return '<div class="word-row selectable' + (on ? ' selected' : '') + '" data-action="toggle-select" data-key="' + esc(key) + '">' +
-        '<span class="row-check">✓</span>' +
-        '<div class="w">' + esc(w.word) + (w.phonetic ? '<span class="ph-in">' + esc(w.phonetic) + '</span>' : '') + '</div>' +
-        '<div class="mean">' + esc(w.meaning) + '</div>' +
-      '</div>';
-    }
-    var stt = statusOf(b.id, key);
-    return '<div class="word-row" data-key="' + esc(key) + '">' +
-      '<div class="w">' + esc(w.word) + (b.builtin ? '' : groupPickBtnHtml(b, w)) + '</div>' +
-      '<div class="ph">' + esc(w.phonetic) + '</div>' +
-      '<div class="mean">' + esc(w.meaning) + (w.example ? '<div class="ex">' + esc(w.example) + '</div>' : '') + '</div>' +
-      '<div class="word-actions"><span class="badge ' + stt + '">' + (names[stt] || stt) + '</span>' +
-        (b.builtin ? '' : ' <button class="edit-word" data-action="edit-word" data-key="' + esc(key) + '" title="编辑">✎</button><button class="remove-word" data-action="remove-word" data-key="' + esc(key) + '" title="移除">×</button>') +
-      '</div>' +
-    '</div>';
-  }).join('');
+  var rows = shown.map(function (w) { return wordRowHtml(b, w, selecting); }).join('');
   if (words.length > shown.length) {
     rows += '<button class="btn sm load-more" data-action="load-more">显示更多（还有 ' + (words.length - shown.length) + ' 词）</button>';
   }
@@ -2202,7 +2377,7 @@ function buildLocalClue(rec) {
     if (masked && clueContainsTarget(masked, w) === false && masked.indexOf('____') >= 0) return masked;
   }
   var meaning = String((rec && rec.meaning) || '').replace(/\s+/g, ' ').trim();
-  if (meaning && meaning !== '（暂无释义）') return 'A word that means: ' + meaning;
+  if (meaning && !isMeaningPlaceholder(meaning)) return 'A word that means: ' + meaning;
   return 'A word you have learned before. Try to recall its spelling.';
 }
 function fetchContextClueOnline(word) {
@@ -2426,7 +2601,7 @@ function viewStudy() {
     body = '<div class="study-card mode-spell mode-meaning glass">' +
       '<div class="mode-badge">' + label + '</div>' + freqTag +
       '<div class="study-prompt">看中文释义，写出对应的英文单词</div>' +
-      '<div class="clue-box meaning-box"><div class="meaning-text">' + esc(item.w.meaning || '（暂无释义）') + '</div></div>' +
+      '<div class="clue-box meaning-box"><div class="meaning-text">' + esc(displayMeaning(item.w)) + '</div></div>' +
       '<div class="spell-row">' +
         '<input id="spellInput" class="spell-input" type="text" inputmode="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="输入英文单词" />' +
         '<button class="btn primary spell-submit" data-action="study-spell-submit">提交</button>' +
@@ -2546,7 +2721,7 @@ function ensureStudyPhoneticAsync(w, k) {
   p.then(function (ok) {
     if (ok) return true;
     if (typeof fetchOnlineWordInfo !== 'function') return false;
-    return fetchOnlineWordInfo(k).then(function (oinfo) {
+    return fetchOnlineWordInfo(k, { forPhonetic: true }).then(function (oinfo) {
       return apply(oinfo && oinfo.phonetic ? oinfo.phonetic : '');
     });
   }).catch(function () {}).then(function () {
@@ -2591,7 +2766,7 @@ function wordPosOf(w) {
 var wordTipTimer = 0;
 function hideWordTip() {
   var tip = document.getElementById('wordTip');
-  if (tip) { tip.classList.add('hidden'); tip.classList.remove('show'); }
+  if (tip && !tip.classList.contains('hidden')) { tip.classList.add('hidden'); tip.classList.remove('show'); }
   if (wordTipTimer) { clearTimeout(wordTipTimer); wordTipTimer = 0; }
 }
 var wordTipWordText = '';
@@ -3278,17 +3453,77 @@ function parseDictEntry(val) {
   var idx = val.indexOf('\u0001');
   return { phonetic: val.slice(0, idx), meaning: val.slice(idx + 1) };
 }
+/* 常见不规则词形还原表（复数 / 过去式 / 过去分词 / 比较级等） */
+var IRREGULAR_LEMMA = {
+  am: 'be', is: 'be', are: 'be', was: 'be', were: 'be', been: 'be',
+  went: 'go', gone: 'go', did: 'do', done: 'do', had: 'have', has: 'have',
+  made: 'make', said: 'say', found: 'find', took: 'take', taken: 'take',
+  came: 'come', saw: 'see', seen: 'see', gave: 'give', given: 'give',
+  knew: 'know', known: 'know', grew: 'grow', grown: 'grow', drew: 'draw', drawn: 'draw',
+  wrote: 'write', written: 'write', spoke: 'speak', spoken: 'speak',
+  broke: 'break', broken: 'break', chose: 'choose', chosen: 'choose',
+  drove: 'drive', driven: 'drive', ate: 'eat', eaten: 'eat', fell: 'fall', fallen: 'fall',
+  felt: 'feel', kept: 'keep', slept: 'sleep', met: 'meet', paid: 'pay',
+  told: 'tell', sold: 'sell', sent: 'send', spent: 'spend', built: 'build',
+  bought: 'buy', brought: 'bring', thought: 'think', caught: 'catch', taught: 'teach',
+  fought: 'fight', flew: 'fly', flown: 'fly', ran: 'run', began: 'begin', begun: 'begin',
+  drank: 'drink', drunk: 'drink', sang: 'sing', sung: 'sing', swam: 'swim', swum: 'swim',
+  rang: 'ring', rung: 'ring', rose: 'rise', risen: 'rise', threw: 'throw', thrown: 'throw',
+  wore: 'wear', worn: 'wear', bore: 'bear', born: 'bear', borne: 'bear',
+  tore: 'tear', torn: 'tear', swore: 'swear', sworn: 'swear',
+  children: 'child', men: 'man', women: 'woman', feet: 'foot', teeth: 'tooth',
+  mice: 'mouse', geese: 'goose', oxen: 'ox', people: 'person',
+  wives: 'wife', knives: 'knife', wolves: 'wolf', leaves: 'leaf', halves: 'half',
+  shelves: 'shelf', thieves: 'thief', loaves: 'loaf', calves: 'calf', selves: 'self',
+  lives: 'life',
+  better: 'good', best: 'good', worse: 'bad', worst: 'bad', further: 'far', farthest: 'far',
+  lay: 'lie', lain: 'lie', laid: 'lay', led: 'lead', fed: 'feed', held: 'hold',
+  stood: 'stand', understood: 'understand', won: 'win', lost: 'lose',
+  forgot: 'forget', forgotten: 'forget', hid: 'hide', hidden: 'hide',
+  rode: 'ride', ridden: 'ride', shone: 'shine', froze: 'freeze', frozen: 'freeze',
+  stole: 'steal', stolen: 'steal', woke: 'wake', woken: 'wake',
+  dealt: 'deal', meant: 'mean', heard: 'hear', dreamt: 'dream', learnt: 'learn', burnt: 'burn',
+  beat: 'beat', beaten: 'beat', became: 'become', could: 'can', might: 'may', should: 'shall', would: 'will', must: 'must'
+};
 function wordFormCandidates(k) {
-  var out = [];
-  if (/ied$/.test(k)) out.push(k.slice(0, -3) + 'y');
-  if (/ies$/.test(k)) out.push(k.slice(0, -3) + 'y');
-  if (/es$/.test(k)) out.push(k.slice(0, -2));
-  if (/s$/.test(k)) out.push(k.slice(0, -1));
-  if (/ed$/.test(k)) { out.push(k.slice(0, -1)); out.push(k.slice(0, -2)); }
-  if (/ing$/.test(k)) { out.push(k.slice(0, -3)); out.push(k.slice(0, -3) + 'e'); }
-  if (/ly$/.test(k)) out.push(k.slice(0, -2));
-  if (/er$/.test(k)) out.push(k.slice(0, -2));
-  if (/est$/.test(k)) out.push(k.slice(0, -3));
+  var out = [], seen = {};
+  function add(v) {
+    if (!v || v === k || v.length < 2 || seen[v]) return;
+    seen[v] = 1; out.push(v);
+  }
+  if (IRREGULAR_LEMMA[k]) add(IRREGULAR_LEMMA[k]);
+  if (/ied$/.test(k)) add(k.slice(0, -3) + 'y');
+  if (/ies$/.test(k)) add(k.slice(0, -3) + 'y');
+  if (/(ses|xes|zes|ches|shes|oes)$/.test(k)) add(k.slice(0, -2));
+  if (/es$/.test(k)) { add(k.slice(0, -1)); add(k.slice(0, -2)); }
+  if (/s$/.test(k) && !/ss$/.test(k)) add(k.slice(0, -1));
+  if (/ed$/.test(k)) {
+    add(k.slice(0, -2));
+    add(k.slice(0, -1));
+    if (/([bcdfghjklmnpqrstvwxz])\1ed$/.test(k)) add(k.slice(0, -3));
+  }
+  if (/ing$/.test(k)) {
+    add(k.slice(0, -3));
+    add(k.slice(0, -3) + 'e');
+    if (/ying$/.test(k)) add(k.slice(0, -4) + 'ie');
+    if (/([bcdfghjklmnpqrstvwxz])\1ing$/.test(k)) add(k.slice(0, -4));
+  }
+  if (/ving$/.test(k)) add(k.slice(0, -4) + 'fe');
+  if (/ier$/.test(k)) add(k.slice(0, -3) + 'y');
+  if (/ier$/.test(k)) add(k.slice(0, -3) + 'y');
+  if (/er$/.test(k)) {
+    add(k.slice(0, -2));
+    add(k.slice(0, -1));
+    if (/([bcdfghjklmnpqrstvwxz])\1er$/.test(k)) add(k.slice(0, -3));
+  }
+  if (/iest$/.test(k)) add(k.slice(0, -4) + 'y');
+  if (/est$/.test(k)) {
+    add(k.slice(0, -3));
+    add(k.slice(0, -2));
+    if (/([bcdfghjklmnpqrstvwxz])\1est$/.test(k)) add(k.slice(0, -4));
+  }
+  if (/ily$/.test(k)) add(k.slice(0, -3) + 'y');
+  if (/ly$/.test(k)) add(k.slice(0, -2));
   return out;
 }
 function lookupWordDict(word) {
@@ -3308,7 +3543,10 @@ function lookupWordDict(word) {
           if (base && base.phonetic) { direct.phonetic = base.phonetic; break; }
         }
       }
-      if (direct.phonetic || direct.meaning) return direct;
+      if (direct.phonetic || direct.meaning) {
+        direct.base = v; direct.exact = true;
+        return direct;
+      }
     }
     // 词形变化（复数、过去式、进行时等）回退到原形
     var forms = wordFormCandidates(v);
@@ -3316,7 +3554,7 @@ function lookupWordDict(word) {
       var be = parseDictEntry(wordDictMap[forms[f]]);
       if (be) {
         var note = '（' + forms[f] + ' 的词形变化）';
-        return { phonetic: be.phonetic || '', meaning: (be.meaning || '') + note };
+        return { phonetic: be.phonetic || '', meaning: (be.meaning || '') + note, base: forms[f], lemma: true };
       }
     }
     // 复合词：tree-like / bamboo-like 等按部分拼接
@@ -3329,7 +3567,7 @@ function lookupWordDict(word) {
           if (e.meaning) means.push(e.meaning.split('；')[0].replace(/^[a-z]+\.\s*/i, '').slice(0, 16));
         } else if (segs[si]) means.push(segs[si]);
       }
-      if (phs.length || means.length) return { phonetic: phs.join(' '), meaning: means.join(' + ') };
+      if (phs.length || means.length) return { phonetic: phs.join(' '), meaning: means.join(' + '), base: v, compound: true };
     }
   }
   return null;
@@ -3343,6 +3581,72 @@ function getExamWordIndex() {
   examWordIndex = idx;
   return idx;
 }
+/* 释义占位判定与展示文案 */
+function isMeaningPlaceholder(m) {
+  var t = String(m == null ? '' : m).trim();
+  return !t || t === '（暂无释义）' || t === '释义待补充' || t === '暂未查到释义';
+}
+function displayMeaning(w) {
+  if (!w) return '';
+  if (!isMeaningPlaceholder(w.meaning)) return String(w.meaning);
+  if (w.dictState === 'missing') return '暂未查到释义';
+  if (w.dictState === 'candidate' || w.onlineCand) return '释义待补充（有候选）';
+  return '释义待补充';
+}
+/* 基于 ECDICT 的拼写纠正：仅接受编辑距离 1、且为高频共用词或考试词库收录的候选，
+   优先同首字母、词频更高的词，避免把正确拼写误改成生僻词。 */
+function buildDictEditCandidates(w) {
+  var letters = 'abcdefghijklmnopqrstuvwxyz', out = [], seen = {}, i, j, c;
+  function add(v) {
+    if (!v || v === w || seen[v] || v.length < 2) return;
+    seen[v] = 1; out.push(v);
+  }
+  for (i = 0; i < w.length - 1; i++) {
+    if (w.charAt(i) !== w.charAt(i + 1)) add(w.slice(0, i) + w.charAt(i + 1) + w.charAt(i) + w.slice(i + 2));
+  }
+  for (i = 0; i < w.length; i++) add(w.slice(0, i) + w.slice(i + 1));
+  for (i = 0; i < w.length; i++) for (j = 0; j < 26; j++) {
+    c = letters.charAt(j);
+    if (c !== w.charAt(i)) add(w.slice(0, i) + c + w.slice(i + 1));
+  }
+  for (i = 0; i <= w.length; i++) for (j = 0; j < 26; j++) {
+    c = letters.charAt(j);
+    add(w.slice(0, i) + c + w.slice(i));
+  }
+  return out;
+}
+function correctWordByDict(w) {
+  if (!wordDictMap || !w || w.length < 3 || !/^[a-z]+$/.test(w)) return '';
+  var lex = getOcrLex();
+  var cands = buildDictEditCandidates(w);
+  var best = '', bestScore = 1e18;
+  for (var i = 0; i < cands.length; i++) {
+    var c = cands[i];
+    if (!wordDictMap[c]) continue;
+    var rank = lex.rank[c];
+    var isExam = lex.exam[c] !== undefined;
+    if (rank === undefined && !isExam) continue;
+    var score = (rank === undefined ? 30000 : rank) + (c.charAt(0) === w.charAt(0) ? 0 : 8000);
+    if (score < bestScore) { bestScore = score; best = c; }
+  }
+  return best;
+}
+/* 本地优先解析：精确词条 → 词形还原 → ECDICT 拼写纠正；命中则无需联网 */
+function localResolveWord(word) {
+  var k = String(word || '').trim().toLowerCase();
+  if (!k || !wordDictMap) return null;
+  var info = lookupWordDict(k);
+  if (info) {
+    return { hit: true, info: info, word: k, corrected: false, base: info.base || k, via: info.lemma ? 'lemma' : 'exact' };
+  }
+  var fixed = correctWordByDict(k);
+  if (fixed) {
+    var finfo = lookupWordDict(fixed);
+    if (finfo) return { hit: true, info: finfo, word: fixed, corrected: true, from: k, base: fixed, via: 'spell' };
+  }
+  return null;
+}
+
 /* 为一条单词记录补全缺失的音标、词性、释义与例句；已手动填写的内容不覆盖 */
 function enrichWordRecord(w) {
   if (!w || !w.word) return w;
@@ -3357,7 +3661,7 @@ function enrichWordRecord(w) {
     if (info && info.phonetic) w.phonetic = info.phonetic;
     else if (exam && exam.phonetic) w.phonetic = exam.phonetic;
   }
-  var placeholder = !w.meaning || !String(w.meaning).trim() || w.meaning === '（暂无释义）';
+  var placeholder = isMeaningPlaceholder(w.meaning);
   if (placeholder) {
     if (exam && exam.meaning && exam.example) w.meaning = exam.meaning;
     else if (info && info.meaning) w.meaning = info.meaning;
@@ -3377,21 +3681,80 @@ function enrichWordRecord(w) {
   return w;
 }
 
-/* ===== 联网词典补充：本地词典未收录的单词，在线查询音标 / 词性 / 释义 / 例句 ===== */
-var ONLINE_CACHE_KEY = 'spell_online_dict_v1';
-var onlineWordCache = null;
+/* ===== 联网词典补充 ============================================================
+   本地优先：导入前先做词形还原 + ECDICT 拼写纠正，本地能解决的不联网；
+   缓存：联网成功结果永久保存在本机；查不到写负缓存 30 天内不重复查询；设备内同一单词只查询一次；
+   网络：只发送单个英文单词（不上传图片与单词本），限并发 3、单请求 3 秒超时、失败最多重试 2 次且间隔递增；
+   队列：导入不等待联网，未命中词标记「释义待补充」写入持久队列，后台补齐后自动更新；离线等待恢复网络；
+   校验：在线返回词与原词相似度不足时不自动采用，只作为候选交由用户选择。
+   ========================================================================== */
+var ONLINE_CACHE_KEY = 'spell_online_dict_v2';
+var ONLINE_LEGACY_CACHE_KEY = 'spell_online_dict_v1';
+var ONLINE_NEG_KEY = 'spell_online_dict_neg_v1';
+var ONLINE_NEG_TTL = 30 * 24 * 60 * 60 * 1000;
+var ONLINE_TIMEOUT_MS = 3000;
+var ONLINE_MAX_RETRIES = 2;
+var ONLINE_RETRY_BASE_MS = 500;
+var ONLINE_SIM_THRESHOLD = 0.78;
+var DICT_CONCURRENCY = 3;
+var ONLINE_REQ_CONCURRENCY = 3;
+var onlineWordCache = null, onlineNegCache = null, onlineInflight = {};
+var onlineStats = { requests: 0, retries: 0, maxConcurrent: 0 };
+var onlineReqActive = 0, onlineReqQueue = [];
+
+function dictSleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 function getOnlineWordCache() {
   if (!onlineWordCache) {
-    var c = lsGet(ONLINE_CACHE_KEY, {});
-    onlineWordCache = (c && typeof c === 'object') ? c : {};
+    var c = lsGet(ONLINE_CACHE_KEY, null);
+    if (!c || typeof c !== 'object') c = {};
+    var migrated = false;
+    var legacy = lsGet(ONLINE_LEGACY_CACHE_KEY, {});
+    if (legacy && typeof legacy === 'object') {
+      Object.keys(legacy).forEach(function (k) {
+        var e = legacy[k];
+        if (!c[k] && e && (e.phonetic || e.meaning || e.example)) {
+          c[k] = { phonetic: e.phonetic || '', meaning: e.meaning || '', example: e.example || '', ts: Date.now(), source: 'legacy', candidate: false };
+          migrated = true;
+        }
+      });
+    }
+    onlineWordCache = c;
+    if (migrated) lsSet(ONLINE_CACHE_KEY, c);
   }
   return onlineWordCache;
 }
 function saveOnlineWordCache() { try { lsSet(ONLINE_CACHE_KEY, onlineWordCache || {}); } catch (e) {} }
+function getOnlineNegCache() {
+  if (!onlineNegCache) {
+    var c = lsGet(ONLINE_NEG_KEY, {});
+    var now = Date.now(), out = {}, changed = false;
+    if (c && typeof c === 'object') {
+      Object.keys(c).forEach(function (k) {
+        var t = +c[k] || 0;
+        if (t && now - t < ONLINE_NEG_TTL) out[k] = t; else changed = true;
+      });
+    }
+    onlineNegCache = out;
+    if (changed) lsSet(ONLINE_NEG_KEY, out);
+  }
+  return onlineNegCache;
+}
+function isNegCached(word) {
+  var c = getOnlineNegCache(), k = String(word || '').toLowerCase();
+  var t = c[k];
+  if (!t) return false;
+  if (Date.now() - t >= ONLINE_NEG_TTL) { delete c[k]; lsSet(ONLINE_NEG_KEY, c); return false; }
+  return true;
+}
+function markNegCached(word) {
+  var c = getOnlineNegCache(), k = String(word || '').toLowerCase();
+  c[k] = Date.now(); lsSet(ONLINE_NEG_KEY, c);
+}
 function hasLocalDictData(word) {
   var k = String(word || '').trim().toLowerCase();
   if (!k) return false;
   if (lookupWordDict(k)) return true;
+  if (wordDictMap && correctWordByDict(k)) return true;
   var idx = getExamWordIndex();
   if (idx[k]) return true;
   var forms = wordFormCandidates(k);
@@ -3400,56 +3763,163 @@ function hasLocalDictData(word) {
 }
 function needsOnlineEnrich(w) {
   if (!w || !w.word) return false;
-  var placeholder = !w.meaning || !String(w.meaning).trim() || w.meaning === '（暂无释义）';
+  var placeholder = isMeaningPlaceholder(w.meaning);
   var noPh = !w.phonetic || !String(w.phonetic).trim();
   if (placeholder) return true;
   if (noPh && !hasLocalDictData(w.word)) return true;
   return false;
 }
-function fetchJsonTimeout(url, ms) {
+
+/* ---------- 结果相似度校验 ---------- */
+function normDictWord(s) { return String(s || '').trim().toLowerCase().replace(/[^a-z'-]/g, '').replace(/^['-]+|['-]+$/g, ''); }
+function lemmaMatches(a, b) {
+  if (a === b) return true;
+  var fa = wordFormCandidates(a);
+  if (fa.indexOf(b) >= 0) return true;
+  var fb = wordFormCandidates(b);
+  return fb.indexOf(a) >= 0;
+}
+function onlineSimilarity(a, b) {
+  a = normDictWord(a); b = normDictWord(b);
+  if (!a || !b) return 0;
+  if (a === b) return 1;
+  if (lemmaMatches(a, b)) return 0.95;
+  var maxLen = Math.max(a.length, b.length);
+  if (!maxLen) return 0;
+  var d = editDist(a, b, maxLen);
+  return Math.max(0, 1 - d / maxLen);
+}
+
+/* ---------- 网络请求：限并发 + 3s 超时 + 最多 2 次递增退避重试 ---------- */
+function drainOnlineReqQueue() {
+  while (onlineReqActive < ONLINE_REQ_CONCURRENCY && onlineReqQueue.length) {
+    var fn = onlineReqQueue.shift();
+    fn();
+  }
+}
+function withOnlineReqSlot(task) {
   return new Promise(function (resolve) {
-    var done = false, ctrl = window.AbortController ? new AbortController() : null;
+    function run() {
+      onlineReqActive++;
+      onlineStats.requests++;
+      if (onlineReqActive > onlineStats.maxConcurrent) onlineStats.maxConcurrent = onlineReqActive;
+      var p;
+      try { p = Promise.resolve(task()); } catch (e) { p = Promise.resolve({ ok: false, status: 0, error: 'network', retryable: true }); }
+      p.then(function (r) {
+        onlineReqActive--;
+        drainOnlineReqQueue();
+        resolve(r || { ok: false, status: 0, error: 'network', retryable: true });
+      }, function () {
+        onlineReqActive--;
+        drainOnlineReqQueue();
+        resolve({ ok: false, status: 0, error: 'network', retryable: true });
+      });
+    }
+    if (onlineReqActive < ONLINE_REQ_CONCURRENCY) run(); else onlineReqQueue.push(run);
+  });
+}
+function retryOnlineOnce(runOnce) {
+  var attempt = 0;
+  function attemptOnce() {
+    attempt++;
+    return withOnlineReqSlot(runOnce).then(function (res) {
+      if (res.ok || res.miss || res.status === 400 || res.status === 403 || res.retryable === false) return res;
+      if (attempt > ONLINE_MAX_RETRIES) return res;
+      onlineStats.retries++;
+      var delay = ONLINE_RETRY_BASE_MS * Math.pow(2, attempt - 1); // 0.5s → 1s
+      return dictSleep(delay).then(attemptOnce);
+    });
+  }
+  return attemptOnce();
+}
+function fetchDictApiOnce(word) {
+  return new Promise(function (resolve) {
+    if (!window.fetch) { resolve({ ok: false, status: 0, error: 'network', retryable: true }); return; }
+    var done = false;
+    var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () {
       if (done) return;
       done = true;
       if (ctrl) { try { ctrl.abort(); } catch (e) {} }
-      resolve(null);
-    }, ms);
+      resolve({ ok: false, status: 0, error: 'timeout', retryable: true });
+    }, ONLINE_TIMEOUT_MS);
+    function finish(res) { if (done) return; done = true; clearTimeout(timer); resolve(res); }
     try {
-      fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function (r) {
-        return r.ok ? r.json() : null;
-      }).then(function (j) {
+      var opts = ctrl ? { signal: ctrl.signal } : {};
+      fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word), opts).then(function (r) {
         if (done) return;
-        done = true; clearTimeout(timer); resolve(j);
-      }).catch(function () {
-        if (done) return;
-        done = true; clearTimeout(timer); resolve(null);
-      });
-    } catch (e) { done = true; clearTimeout(timer); resolve(null); }
+        if (r.status === 404) { finish({ ok: false, status: 404, miss: true }); return; }
+        if (!r.ok) {
+          finish({ ok: false, status: r.status, retryable: r.status === 408 || r.status === 429 || r.status >= 500 });
+          return;
+        }
+        return r.json().then(function (j) { finish({ ok: true, status: r.status, data: j }); }, function () { finish({ ok: false, status: r.status, error: 'json', retryable: true }); });
+      }, function () { finish({ ok: false, status: 0, error: 'network', retryable: true }); });
+    } catch (e) { finish({ ok: false, status: 0, error: 'network', retryable: true }); }
   });
 }
-function parseDictionaryApi(data) {
-  if (!Array.isArray(data) || !data.length) return null;
+function parseYoudaoPayload(query, data) {
+  var entries = (data && data.data && data.data.entries) || (data && data.entries) || [];
+  if (!entries.length) return null;
+  var best = null;
+  for (var i = 0; i < entries.length; i++) {
+    var e = entries[i];
+    if (!e || !e.explain) continue;
+    var rawEntry = String(e.entry || '').trim();
+    if (!rawEntry || /\s/.test(rawEntry)) continue; // 跳过词组 / 例句条目（只查单个单词）
+    var score = onlineSimilarity(rawEntry, query);
+    if (!best || score > best.score) best = { word: rawEntry, explain: String(e.explain).trim(), score: score };
+  }
+  return best;
+}
+function fetchYoudaoOnce(word) {
+  return new Promise(function (resolve) {
+    if (typeof document === 'undefined') { resolve({ ok: false, status: 0, retryable: false }); return; }
+    var cbName = '__yd_cb_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    var script = document.createElement('script');
+    var done = false;
+    var timer = setTimeout(function () { finish({ ok: false, status: 0, error: 'timeout', retryable: true }); }, ONLINE_TIMEOUT_MS);
+    function finish(res) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (script.parentNode) script.parentNode.removeChild(script);
+      setTimeout(function () { try { delete window[cbName]; } catch (e) { window[cbName] = undefined; } }, 3500);
+      resolve(res);
+    }
+    window[cbName] = function (data) {
+      if (done) return;
+      var parsed = null;
+      try { parsed = parseYoudaoPayload(word, data); } catch (e) { parsed = null; }
+      if (!parsed) { finish({ ok: true, status: 200, data: null }); return; }
+      finish({ ok: true, status: 200, data: parsed });
+    };
+    script.onerror = function () { finish({ ok: false, status: 0, error: 'network', retryable: true }); };
+    script.src = 'https://dict.youdao.com/suggest?num=3&doctype=json&q=' + encodeURIComponent(word) + '&callback=' + encodeURIComponent(cbName);
+    document.head.appendChild(script);
+  });
+}
+
+/* ---------- 结果解析与相似度校验 ---------- */
+function parseDictionaryEntry(entry) {
   var phonetic = '', parts = [], example = '';
   var posMap = { noun: 'n.', verb: 'v.', adjective: 'adj.', adverb: 'adv.', preposition: 'prep.', conjunction: 'conj.', pronoun: 'pron.', interjection: 'int.', exclamation: 'int.', numeral: 'num.', article: 'art.', determiner: 'det.', auxiliary: 'aux.' };
-  data.forEach(function (entry) {
-    if (!entry) return;
-    if (!phonetic && entry.phonetic) phonetic = entry.phonetic;
-    (entry.phonetics || []).forEach(function (p) { if (!phonetic && p && p.text) phonetic = p.text; });
-    (entry.meanings || []).forEach(function (m) {
-      var pos = posMap[String(m.partOfSpeech || '').toLowerCase()] || '';
-      var defs = (m.definitions || []).filter(function (d) { return d && d.definition; });
-      if (defs.length) {
-        var d0 = String(defs[0].definition).replace(/\s+/g, ' ').trim();
-        if (d0.length > 110) d0 = d0.slice(0, 108) + '…';
-        if (parts.length < 3) parts.push((pos ? pos + ' ' : '') + d0);
-        if (!example) {
-          for (var i = 0; i < defs.length; i++) {
-            if (defs[i].example) { example = String(defs[i].example).trim(); break; }
-          }
+  if (!entry) return { phonetic: '', meaning: '', example: '' };
+  if (entry.phonetic) phonetic = entry.phonetic;
+  (entry.phonetics || []).forEach(function (p) { if (!phonetic && p && p.text) phonetic = p.text; });
+  (entry.meanings || []).forEach(function (m) {
+    var pos = posMap[String(m.partOfSpeech || '').toLowerCase()] || '';
+    var defs = (m.definitions || []).filter(function (d) { return d && d.definition; });
+    if (defs.length) {
+      var d0 = String(defs[0].definition).replace(/\s+/g, ' ').trim();
+      if (d0.length > 110) d0 = d0.slice(0, 108) + '…';
+      if (parts.length < 3) parts.push((pos ? pos + ' ' : '') + d0);
+      if (!example) {
+        for (var i = 0; i < defs.length; i++) {
+          if (defs[i].example) { example = String(defs[i].example).trim(); break; }
         }
       }
-    });
+    }
   });
   if (phonetic) {
     phonetic = String(phonetic).trim();
@@ -3457,108 +3927,566 @@ function parseDictionaryApi(data) {
   }
   return { phonetic: phonetic, meaning: parts.join('；'), example: example };
 }
-function fetchYoudaoExplain(word) {
-  return new Promise(function (resolve) {
-    if (typeof document === 'undefined') { resolve(''); return; }
-    var cbName = '__yd_cb_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    var script = document.createElement('script');
-    var done = false;
-    function finish(val) {
-      if (done) return;
-      done = true;
-      clearTimeout(timer);
-      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
-      if (script.parentNode) script.parentNode.removeChild(script);
-      resolve(val || '');
-    }
-    var timer = setTimeout(function () { finish(''); }, 3000);
-    window[cbName] = function (data) {
-      var out = '';
-      try {
-        var entries = (data && data.data && data.data.entries) || [];
-        var target = String(word).toLowerCase();
-        for (var i = 0; i < entries.length; i++) {
-          var e = entries[i];
-          if (!e) continue;
-          var k = String(e.entry || '').toLowerCase();
-          if (k === target && e.explain) { out = String(e.explain).trim(); break; }
-          if (!out && k.indexOf(target + ' ') === 0 && e.explain) continue; // 跳过词组
-          if (!out && e.explain && k === target) out = String(e.explain).trim();
-        }
-        if (!out) {
-          for (var j = 0; j < entries.length; j++) {
-            if (entries[j] && entries[j].explain) { out = String(entries[j].explain).trim(); break; }
-          }
-        }
-      } catch (e2) {}
-      finish(out);
+function evalDictResult(key, res) {
+  if (!res || res.miss || res.status === 404) return { state: 'miss' };
+  if (!res.ok) return { state: 'error' };
+  var data = res.data;
+  if (!Array.isArray(data) || !data.length) return { state: 'miss' };
+  var best = null;
+  for (var i = 0; i < data.length; i++) {
+    var e = data[i]; if (!e) continue;
+    var w = normDictWord(e.word || key) || key;
+    var score = onlineSimilarity(w, key);
+    if (!best || score > best.score) best = { entry: e, word: w, score: score };
+  }
+  if (!best) return { state: 'miss' };
+  var info = parseDictionaryEntry(best.entry);
+  if (!info.phonetic && !info.meaning && !info.example) return { state: 'miss' };
+  if (best.score >= ONLINE_SIM_THRESHOLD) return { state: 'hit', info: info, score: best.score, source: 'dictionaryapi', word: best.word };
+  return { state: 'candidate', candidate: { word: best.word, phonetic: info.phonetic, meaning: info.meaning, example: info.example, score: best.score }, score: best.score };
+}
+function evalYoudaoResult(key, res) {
+  if (!res) return { state: 'error' };
+  if (res.miss) return { state: 'miss' };
+  if (!res.ok) return { state: 'error' };
+  var best = res.data;
+  if (!best || !best.explain) return { state: 'miss' };
+  var info = { phonetic: '', meaning: best.explain, example: '' };
+  if (best.score >= ONLINE_SIM_THRESHOLD) return { state: 'hit', info: info, score: best.score, source: 'youdao', word: best.word };
+  return { state: 'candidate', candidate: { word: best.word, phonetic: '', meaning: best.explain, example: '', score: best.score }, score: best.score };
+}
+function combineOnlineResults(key, dRes, yRes) {
+  var dr = evalDictResult(key, dRes), yr = evalYoudaoResult(key, yRes);
+  var hitD = dr.state === 'hit', hitY = yr.state === 'hit';
+  if (hitD || hitY) {
+    var info = {
+      phonetic: (hitD && dr.info.phonetic) || (hitY && yr.info.phonetic) || '',
+      meaning: (hitY && yr.info.meaning) || (hitD && dr.info.meaning) || '',
+      example: (hitD && dr.info.example) || (hitY && yr.info.example) || ''
     };
-    script.onerror = function () { finish(''); };
-    script.src = 'https://dict.youdao.com/suggest?num=3&doctype=json&q=' + encodeURIComponent(word) + '&callback=' + encodeURIComponent(cbName);
-    document.head.appendChild(script);
+    return { status: 'hit', info: info, score: Math.max(dr.score || 0, yr.score || 0), source: (hitD ? 'dictionaryapi' : '') + (hitY ? (hitD ? '+youdao' : 'youdao') : '') };
+  }
+  if (dr.state === 'candidate' || yr.state === 'candidate') {
+    var pick = (dr.state === 'candidate' && yr.state === 'candidate') ? ((dr.score || 0) >= (yr.score || 0) ? dr : yr) : (dr.state === 'candidate' ? dr : yr);
+    var c = pick.candidate;
+    var other = pick === dr ? yr : dr;
+    if (other.state === 'candidate' && normDictWord(other.candidate.word) === normDictWord(c.word)) {
+      c.phonetic = c.phonetic || other.candidate.phonetic || '';
+      // 同一候选词时优先使用有道中文释义，音标/例句由 Free Dictionary 补齐
+      var zhMeaning = (yr.state === 'candidate' && yr.candidate.meaning) || '';
+      var enMeaning = (dr.state === 'candidate' && dr.candidate.meaning) || '';
+      if (yr.state === 'candidate' && dr.state === 'candidate') c.meaning = zhMeaning || enMeaning || c.meaning || '';
+      else c.meaning = c.meaning || other.candidate.meaning || '';
+      c.example = c.example || other.candidate.example || '';
+    }
+    return { status: 'candidate', candidate: c };
+  }
+  if (dr.state === 'miss' && yr.state === 'miss') return { status: 'miss' };
+  return { status: 'error' };
+}
+
+function lookupOnlineWord(word, opts) {
+  var key = String(word || '').trim().toLowerCase();
+  if (!key || !/^[a-z][a-z'-]{1,30}$/.test(key)) return Promise.resolve({ status: 'miss' });
+  // 网关层再次兜底本地解析：本地词典 / 词形还原 / ECDICT 纠正能解决的绝不再联网
+  var localRes = wordDictMap ? localResolveWord(key) : null;
+  if (localRes && localRes.hit && localRes.info && (localRes.info.phonetic || localRes.info.meaning)) {
+    if (!(opts && opts.forPhonetic && !localRes.info.phonetic)) {
+      return Promise.resolve({ status: 'local', info: localRes.info, word: localRes.word });
+    }
+  }
+  var cache = getOnlineWordCache();
+  if (cache[key]) {
+    var ce = cache[key];
+    if (ce.candidate) {
+      return Promise.resolve({ status: 'candidate', candidate: { word: ce.word || key, phonetic: ce.phonetic || '', meaning: ce.meaning || '', example: ce.example || '', score: ce.score || 0 } });
+    }
+    return Promise.resolve({ status: 'hit', info: { phonetic: ce.phonetic || '', meaning: ce.meaning || '', example: ce.example || '' } });
+  }
+  if (isNegCached(key)) return Promise.resolve({ status: 'neg' });
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return Promise.resolve({ status: 'offline' });
+  if (!window.fetch) return Promise.resolve({ status: 'offline' });
+  if (onlineInflight[key]) return onlineInflight[key];
+  var p = Promise.all([
+    retryOnlineOnce(function () { return fetchDictApiOnce(key); }),
+    retryOnlineOnce(function () { return fetchYoudaoOnce(key); })
+  ]).then(function (res) {
+    return combineOnlineResults(key, res[0], res[1]);
+  }).catch(function () { return { status: 'error' }; }).then(function (result) {
+    delete onlineInflight[key];
+    if (result.status === 'hit' && result.info) {
+      cache[key] = { phonetic: result.info.phonetic || '', meaning: result.info.meaning || '', example: result.info.example || '', ts: Date.now(), source: result.source || 'online', candidate: false };
+      saveOnlineWordCache();
+    } else if (result.status === 'candidate' && result.candidate) {
+      var c = result.candidate;
+      cache[key] = { word: c.word || key, phonetic: c.phonetic || '', meaning: c.meaning || '', example: c.example || '', score: c.score || 0, ts: Date.now(), source: 'online', candidate: true };
+      saveOnlineWordCache();
+    } else if (result.status === 'miss') {
+      markNegCached(key);
+    }
+    return result;
+  });
+  onlineInflight[key] = p;
+  return p;
+}
+/* 兼容旧调用：仅返回可自动采用的结果（候选/查不到/失败返回 null） */
+function fetchOnlineWordInfo(word, opts) {
+  return lookupOnlineWord(word, opts).then(function (res) {
+    if (res && res.status === 'hit' && res.info) return res.info;
+    return null;
   });
 }
-function fetchOnlineWordInfo(word) {
-  var key = String(word || '').trim().toLowerCase();
-  if (!key) return Promise.resolve(null);
-  var cache = getOnlineWordCache();
-  if (cache[key]) return Promise.resolve(cache[key]);
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) return Promise.resolve(null);
-  var dictUrl = 'https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(key);
-  return Promise.all([fetchJsonTimeout(dictUrl, 3200), fetchYoudaoExplain(key)]).then(function (res) {
-    var dict = parseDictionaryApi(res[0]) || { phonetic: '', meaning: '', example: '' };
-    var zh = res[1] || '';
-    var info = {
-      phonetic: dict.phonetic || '',
-      meaning: zh || dict.meaning || '',
-      example: dict.example || ''
-    };
-    if (info.phonetic || info.meaning || info.example) {
-      cache[key] = info;
-      saveOnlineWordCache();
-      return info;
+function applyOnlineInfoToWord(w, info) {
+  if (!w || !info) return false;
+  var changed = false;
+  if ((!w.phonetic || !String(w.phonetic).trim()) && info.phonetic) { w.phonetic = info.phonetic; changed = true; }
+  if (isMeaningPlaceholder(w.meaning) && info.meaning) { w.meaning = info.meaning; changed = true; }
+  else if (!isMeaningPlaceholder(w.meaning) && info.meaning) {
+    var m = String(info.meaning).match(/^((?:n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|interj|aux|abbr|pl)\.)/i);
+    if (m && !/^(?:n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|interj|aux|abbr|pl)\./i.test(String(w.meaning).trim())) {
+      w.meaning = m[1] + ' ' + String(w.meaning).trim();
+      changed = true;
     }
-    return null;
-  }).catch(function () { return null; });
+  }
+  if (!w.example && info.example) { w.example = info.example; changed = true; }
+  return changed;
 }
-function enrichWordOnline(w) {
-  if (!needsOnlineEnrich(w)) return Promise.resolve(false);
-  return fetchOnlineWordInfo(w.word).then(function (info) {
-    if (!info) return false;
-    var changed = false;
-    if (!w.phonetic && info.phonetic) { w.phonetic = info.phonetic; changed = true; }
-    var placeholder = !w.meaning || !String(w.meaning).trim() || w.meaning === '（暂无释义）';
-    if (placeholder && info.meaning) { w.meaning = info.meaning; changed = true; }
-    else if (!placeholder && info.meaning) {
-      var m = String(info.meaning).match(/^((?:n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|interj|aux|abbr|pl)\.)/i);
-      if (m && !/^(?:n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|interj|aux|abbr|pl)\./i.test(String(w.meaning).trim())) {
-        w.meaning = m[1] + ' ' + String(w.meaning).trim();
-        changed = true;
+
+/* ---------- 导入前本地处理：精确/词形还原/拼写纠正 + 应用本地缓存 ---------- */
+function prepareWordsLocally(words) {
+  var stats = { filled: 0, localFilled: 0, fixed: 0, pending: [] };
+  (words || []).forEach(function (w) {
+    if (!w || !w.word) return;
+    var beforeKey = wordKey(w);
+    var beforePlaceholder = isMeaningPlaceholder(w.meaning);
+    var res = localResolveWord(beforeKey);
+    if (res && res.corrected) {
+      w.word = res.word;
+      w.localCorrection = beforeKey;
+      stats.fixed++;
+    }
+    enrichWordRecord(w);
+    if (beforePlaceholder && !isMeaningPlaceholder(w.meaning)) stats.localFilled++;
+    var key = wordKey(w);
+    if (needsOnlineEnrich(w)) {
+      var cache = getOnlineWordCache();
+      var ce = cache[key];
+      if (ce) {
+        if (ce.candidate) {
+          w.onlineCand = { word: ce.word || key, phonetic: ce.phonetic || '', meaning: ce.meaning || '', example: ce.example || '', score: ce.score || 0 };
+          w.dictState = 'candidate'; w.dictAt = Date.now();
+        } else {
+          applyOnlineInfoToWord(w, ce);
+          w.dictState = 'filled'; w.dictAt = Date.now();
+          stats.filled++;
+        }
+      } else if (isNegCached(key)) {
+        w.dictState = 'missing'; w.dictAt = Date.now();
+      } else {
+        w.dictState = 'pending';
+        stats.pending.push(w);
       }
     }
-    if (!w.example && info.example) { w.example = info.example; changed = true; }
-    return changed;
-  }).catch(function () { return false; });
+  });
+  return stats;
 }
-function enrichWordsOnline(words) {
-  var list = (words || []).filter(needsOnlineEnrich);
-  if (!list.length) return Promise.resolve(0);
-  var idx = 0, done = 0, changed = 0, total = list.length;
-  return new Promise(function (resolve) {
-    function worker() {
-      if (idx >= total) return;
-      var w = list[idx++];
-      var finish = function (ch) {
-        if (ch) changed++;
-        done++;
-        if (done >= total) resolve(changed);
-        else worker();
-      };
-      enrichWordOnline(w).then(finish, function () { finish(false); });
+
+function queueDictForWords(bookId, words) {
+  var n = 0;
+  (words || []).forEach(function (w) {
+    if (!w || !needsOnlineEnrich(w)) return;
+    if (w.onlineCand || w.dictState === 'candidate' || w.dictState === 'missing') return;
+    w.dictState = 'pending';
+    enqueueDictWord(bookId, w.word);
+    n++;
+  });
+  return n;
+}
+function dedupeWordsByKey(words, existingMap) {
+  var out = [], skipped = 0;
+  (words || []).forEach(function (w) {
+    var k = wordKey(w);
+    if (!k || existingMap[k]) { skipped++; return; }
+    existingMap[k] = 1;
+    out.push(w);
+  });
+  return { list: out, skipped: skipped };
+}
+
+/* ---------- 待补充队列（持久化，后台限并发 3 逐个补齐，离线自动等待恢复） ---------- */
+var dictQueue = null, dictQueueRunning = false, dictQueuePaused = false;
+var dictQueueState = 'idle', dictQueueWaitUntil = 0, dictQueueTimer = 0;
+var dictRunStats = { filled: 0, missing: 0, candidate: 0 };
+function getDictQueue() {
+  if (!dictQueue) {
+    var q = lsGet(KEYS.dictQueue, []);
+    dictQueue = Array.isArray(q) ? q.filter(function (t) { return t && t.bookId && t.word; }) : [];
+  }
+  return dictQueue;
+}
+function saveDictQueue() { try { lsSet(KEYS.dictQueue, dictQueue || []); } catch (e) {} }
+function enqueueDictWord(bookId, word) {
+  var k = wordKey({ word: word });
+  if (!bookId || !k) return;
+  var q = getDictQueue();
+  for (var i = 0; i < q.length; i++) if (q[i].bookId === bookId && q[i].word === k) return;
+  q.push({ bookId: bookId, word: k, ts: Date.now() });
+  saveDictQueue();
+}
+function removeDictQueueForWord(bookId, key) {
+  var q = getDictQueue(), out = q.filter(function (t) { return !(t.bookId === bookId && t.word === key); });
+  if (out.length !== q.length) { dictQueue = out; saveDictQueue(); }
+}
+function removeDictQueueForBook(bookId) {
+  var q = getDictQueue(), out = q.filter(function (t) { return t.bookId !== bookId; });
+  if (out.length !== q.length) { dictQueue = out; saveDictQueue(); }
+}
+function findBookWord(bookId, key) {
+  var b = getBook(bookId);
+  if (!b || b.builtin) return null;
+  for (var i = 0; i < b.words.length; i++) {
+    if (wordKey(b.words[i]) === key) return { book: b, word: b.words[i] };
+  }
+  return null;
+}
+function setDictQueueState(st) {
+  if (dictQueueState !== st) {
+    var wasRunning = dictQueueState === 'running';
+    dictQueueState = st;
+    if (wasRunning && st === 'idle') {
+      var s = dictRunStats;
+      if (s.filled || s.missing || s.candidate) {
+        var parts = [];
+        if (s.filled) parts.push('补齐 ' + s.filled + ' 个');
+        if (s.candidate) parts.push('候选待确认 ' + s.candidate + ' 个');
+        if (s.missing) parts.push('查不到 ' + s.missing + ' 个');
+        toast('释义补充完成：' + parts.join('，'));
+      }
+      dictRunStats = { filled: 0, missing: 0, candidate: 0 };
     }
-    for (var i = 0; i < Math.min(5, total); i++) worker();
+  }
+  updateDictStatusUI();
+}
+function scheduleDictQueueRetry(ms) {
+  if (dictQueueTimer) clearTimeout(dictQueueTimer);
+  dictQueueTimer = setTimeout(function () {
+    dictQueueTimer = 0;
+    dictQueueWaitUntil = 0;
+    dictQueuePaused = false;
+    pumpDictQueue();
+  }, Math.max(500, ms || 1500));
+}
+function kickDictQueue(force) {
+  if (force) {
+    dictQueuePaused = false;
+    dictQueueWaitUntil = 0;
+    if (dictQueueTimer) { clearTimeout(dictQueueTimer); dictQueueTimer = 0; }
+  }
+  pumpDictQueue();
+}
+function processDictQueueTask(task) {
+  var found = findBookWord(task.bookId, task.word);
+  if (!found) return Promise.resolve('done');
+  if (!needsOnlineEnrich(found.word)) {
+    if (found.word.dictState === 'pending') {
+      found.word.dictState = 'filled';
+      found.word.dictAt = Date.now();
+      lsSet(KEYS.custom, state.customBooks);
+      updateDictWordUI(found.book.id, task.word);
+    }
+    return Promise.resolve('done');
+  }
+  return lookupOnlineWord(found.word.word).then(function (res) {
+    var f = findBookWord(task.bookId, task.word);
+    if (!f) return 'done';
+    var w = f.word;
+    if ((res.status === 'hit' || res.status === 'local') && res.info) {
+      var oldKey = wordKey(w);
+      var newKey = oldKey;
+      if (res.status === 'local' && res.word && res.word !== oldKey) {
+        // 历史遗留的拼写错误词：本地纠正后同步迁移学习进度
+        newKey = res.word;
+        w.word = res.word;
+        w.localCorrection = oldKey;
+        if (state.progress[f.book.id] && state.progress[f.book.id][oldKey] && !state.progress[f.book.id][newKey]) {
+          state.progress[f.book.id][newKey] = state.progress[f.book.id][oldKey];
+          delete state.progress[f.book.id][oldKey];
+          lsSet(KEYS.progress, state.progress);
+        }
+      }
+      applyOnlineInfoToWord(w, res.info);
+      w.dictState = 'filled'; w.dictAt = Date.now();
+      delete w.onlineCand;
+      dictRunStats.filled++;
+      lsSet(KEYS.custom, state.customBooks);
+      updateDictWordUI(f.book.id, newKey);
+      return 'done';
+    }
+    if (res.status === 'candidate' && res.candidate) {
+      w.onlineCand = res.candidate;
+      w.dictState = 'candidate'; w.dictAt = Date.now();
+      dictRunStats.candidate++;
+      lsSet(KEYS.custom, state.customBooks);
+      updateDictWordUI(f.book.id, task.word);
+      return 'done';
+    }
+    if (res.status === 'miss' || res.status === 'neg') {
+      w.dictState = 'missing'; w.dictAt = Date.now();
+      dictRunStats.missing++;
+      lsSet(KEYS.custom, state.customBooks);
+      updateDictWordUI(f.book.id, task.word);
+      return 'done';
+    }
+    w.dictState = 'pending';
+    lsSet(KEYS.custom, state.customBooks);
+    updateDictWordUI(f.book.id, task.word);
+    return res.status === 'offline' ? 'offline' : 'retry';
+  }).catch(function () { return 'retry'; });
+}
+function pumpDictQueue() {
+  if (dictQueueRunning) return;
+  var q = getDictQueue();
+  if (!q.length) { dictQueueRunning = false; setDictQueueState('idle'); return; }
+  if (navigator.onLine === false) { dictQueueRunning = false; setDictQueueState('offline'); return; }
+  if (Date.now() < dictQueueWaitUntil && !dictQueuePaused) { setDictQueueState('waiting'); scheduleDictQueueRetry(dictQueueWaitUntil - Date.now()); return; }
+  if (dictQueuePaused) { dictQueueRunning = false; setDictQueueState('waiting'); scheduleDictQueueRetry(Math.max(1000, dictQueueWaitUntil - Date.now())); return; }
+  dictQueueRunning = true;
+  setDictQueueState('running');
+  var active = 0;
+  function terminate() {
+    dictQueueRunning = false;
+    var q2 = getDictQueue();
+    if (!q2.length) { dictQueuePaused = false; setDictQueueState('idle'); return; }
+    if (navigator.onLine === false) { setDictQueueState('offline'); return; }
+    if (dictQueuePaused || Date.now() < dictQueueWaitUntil) {
+      setDictQueueState('waiting');
+      scheduleDictQueueRetry(Math.max(1000, dictQueueWaitUntil - Date.now()));
+      return;
+    }
+    setDictQueueState('pending');
+    setTimeout(pumpDictQueue, 0);
+  }
+  function launch() {
+    while (active < DICT_CONCURRENCY && !dictQueuePaused) {
+      var qq = getDictQueue();
+      if (!qq.length) break;
+      var task = qq.shift();
+      saveDictQueue();
+      active++;
+      (function (task) {
+        processDictQueueTask(task).then(function (outcome) {
+          active--;
+          if (outcome === 'retry' || outcome === 'offline') {
+            var q3 = getDictQueue();
+            q3.unshift(task); saveDictQueue();
+            dictQueuePaused = true;
+            dictQueueWaitUntil = Date.now() + (outcome === 'offline' ? 15000 : 12000);
+          }
+          if (active === 0) terminate(); else launch();
+        }, function () {
+          active--;
+          var q4 = getDictQueue();
+          q4.unshift(task); saveDictQueue();
+          dictQueuePaused = true;
+          dictQueueWaitUntil = Date.now() + 12000;
+          if (active === 0) terminate(); else launch();
+        });
+      })(task);
+    }
+    if (active === 0) terminate();
+  }
+  launch();
+}
+
+/* ---------- 释义状态 UI ---------- */
+function getBookDictCounts(b) {
+  var c = { filled: 0, pending: 0, missing: 0, candidate: 0, fixed: 0 };
+  ((b && b.words) || []).forEach(function (w) {
+    if (!w) return;
+    if (w.localCorrection) c.fixed++;
+    if (w.onlineCand || w.dictState === 'candidate') c.candidate++;
+    else if (isMeaningPlaceholder(w.meaning)) {
+      if (w.dictState === 'missing') c.missing++; else c.pending++;
+    } else c.filled++;
+  });
+  return c;
+}
+function dictQueueStatusLine(c) {
+  var q = getDictQueue();
+  if (c.pending > 0) {
+    if (navigator.onLine === false) return '无网络：已进入待补充队列，恢复网络后自动继续';
+    if (dictQueueRunning) return '后台联网补充中，可先正常使用';
+    if (q.length && (dictQueuePaused || Date.now() < dictQueueWaitUntil)) return '网络异常，稍后自动重试';
+    return '待补充词将在后台自动联网补齐';
+  }
+  if (c.candidate > 0) return '有在线候选释义待确认，请点击查看';
+  if (c.missing > 0) return '查不到的词 30 天内不再重复联网查询';
+  return '本地词典与在线补充已全部完成';
+}
+function dictStatusInnerHtml(b) {
+  var c = getBookDictCounts(b);
+  var chips = '<span class="ds-chip filled">已补齐 ' + c.filled + '</span>' +
+    '<span class="ds-chip pending' + (c.pending ? ' on' : '') + '">待补充 ' + c.pending + '</span>' +
+    '<span class="ds-chip missing' + (c.missing ? ' on' : '') + '">查不到 ' + c.missing + '</span>' +
+    (c.candidate ? '<span class="ds-chip cand on">候选 ' + c.candidate + '</span>' : '') +
+    (c.fixed ? '<span class="ds-chip fix">已纠正拼写 ' + c.fixed + '</span>' : '');
+  return '<div class="ds-head"><span class="ds-title">释义补充</span>' +
+    '<span class="ds-status">' + esc(dictQueueStatusLine(c)) + '</span>' +
+    (c.pending ? '<button type="button" class="ds-action" data-action="retry-dict-queue">立即补充</button>' : '') +
+  '</div><div class="ds-chips">' + chips + '</div>';
+}
+function dictStatusPanelHtml(b) {
+  if (!b || b.builtin || !b.words || !b.words.length) return '';
+  return '<div class="dict-status glass" id="dictStatus">' + dictStatusInnerHtml(b) + '</div>';
+}
+function wordMeaningHtml(w) {
+  if (isMeaningPlaceholder(w.meaning)) {
+    if (w.dictState === 'missing') return '<span class="dict-placeholder missing">暂未查到释义</span>';
+    if (w.dictState === 'candidate' || w.onlineCand) return '<span class="dict-placeholder cand">释义待补充</span>';
+    return '<span class="dict-placeholder pending">释义待补充</span>';
+  }
+  var h = esc(w.meaning);
+  if (w.dictState === 'filled') h += ' <span class="dict-tag filled">已补齐</span>';
+  if (w.localCorrection) h += '<div class="dict-note">已纠正拼写：' + esc(w.localCorrection) + ' → ' + esc(w.word) + '</div>';
+  return h;
+}
+function wordDictExtraHtml(w) {
+  var h = '';
+  if (w.onlineCand) {
+    var c = w.onlineCand;
+    var preview = String(c.meaning || '').replace(/\s+/g, ' ');
+    if (preview.length > 26) preview = preview.slice(0, 24) + '…';
+    h += '<div class="dict-cand-line"><span class="dict-tag cand">候选释义</span> ' +
+      '<span class="dc-word">' + esc(c.word || '') + '</span> ' + esc(preview) +
+      ' <button type="button" class="dict-link-btn" data-action="open-dict-cand" data-key="' + esc(wordKey(w)) + '">查看并选择</button></div>';
+  }
+  if (w.dictState === 'missing' && isMeaningPlaceholder(w.meaning)) {
+    h += '<div class="dict-note">在线未查到匹配释义，30 天内不再重复查询，可点 ✎ 手动补充</div>';
+  }
+  return h;
+}
+function updateDictStatusUI() {
+  var el = document.getElementById('dictStatus');
+  if (!el) return;
+  var b = getBook(state.bookId);
+  if (!b || b.builtin) return;
+  el.innerHTML = dictStatusInnerHtml(b);
+}
+function updateDictWordUI(bookId, key) {
+  updateDictStatusUI();
+  if (state.view !== 'detail' || state.bookId !== bookId || state.selectMode) return;
+  var b = getBook(bookId);
+  if (!b || b.builtin) return;
+  var w = null;
+  for (var i = 0; i < b.words.length; i++) if (wordKey(b.words[i]) === key) { w = b.words[i]; break; }
+  if (!w) return;
+  var rows = document.querySelectorAll('#wordList .word-row');
+  for (var j = 0; j < rows.length; j++) {
+    if (rows[j].getAttribute('data-key') === key) {
+      var tmp = document.createElement('div');
+      tmp.innerHTML = wordRowHtml(b, w, false);
+      if (tmp.firstChild) rows[j].parentNode.replaceChild(tmp.firstChild, rows[j]);
+      break;
+    }
+  }
+}
+function retryPendingDictForBook(bookId) {
+  var b = getBook(bookId);
+  if (!b || b.builtin) return 0;
+  var n = 0, changed = false;
+  (b.words || []).forEach(function (w) {
+    if (!w || !needsOnlineEnrich(w)) return;
+    if (w.onlineCand || w.dictState === 'missing' || w.dictState === 'candidate') return;
+    if (w.dictState !== 'pending') { w.dictState = 'pending'; changed = true; }
+    enqueueDictWord(b.id, w.word);
+    n++;
+  });
+  if (changed) lsSet(KEYS.custom, state.customBooks);
+  return n;
+}
+function openDictCandSheet(key) {
+  var b = getBook(state.bookId);
+  if (!b || b.builtin) return;
+  var w = null;
+  for (var i = 0; i < b.words.length; i++) if (wordKey(b.words[i]) === key) { w = b.words[i]; break; }
+  if (!w || !w.onlineCand) { toast('没有待确认的候选释义'); return; }
+  var c = w.onlineCand;
+  var pct = Math.round((c.score || 0) * 100);
+  openSheet(
+    '<div class="sheet-title">确认在线候选释义</div>' +
+    '<div class="sheet-sub">在线返回的「' + esc(c.word || '') + '」与「' + esc(w.word) + '」相似度约 ' + pct + '%，未达到自动采用标准，请确认是否使用。</div>' +
+    '<div class="dict-cand-card">' +
+      '<div class="dcc-word">' + esc(c.word || w.word) + (c.phonetic ? '<span class="dcc-ph">' + esc(c.phonetic) + '</span>' : '') + '</div>' +
+      '<div class="dcc-mean">' + esc(c.meaning || '（无释义）') + '</div>' +
+      (c.example ? '<div class="dcc-ex">' + esc(c.example) + '</div>' : '') +
+    '</div>' +
+    '<div class="sheet-actions">' +
+      '<button class="sheet-btn primary" data-action="accept-dict-cand" data-key="' + esc(key) + '">采用此释义</button>' +
+      '<button class="sheet-btn danger" data-action="dismiss-dict-cand" data-key="' + esc(key) + '">忽略，标记查不到</button>' +
+    '</div>' +
+    '<button class="sheet-btn cancel" data-action="close-modal">关闭</button>'
+  );
+}
+function acceptDictCandidate(key) {
+  var b = getBook(state.bookId);
+  if (!b || b.builtin) { closeModal(); return; }
+  var w = null;
+  for (var i = 0; i < b.words.length; i++) if (wordKey(b.words[i]) === key) { w = b.words[i]; break; }
+  if (!w || !w.onlineCand) { closeModal(); return; }
+  var c = w.onlineCand;
+  applyOnlineInfoToWord(w, c);
+  w.dictState = 'filled'; w.dictAt = Date.now();
+  delete w.onlineCand;
+  var cache = getOnlineWordCache();
+  cache[key] = { phonetic: c.phonetic || '', meaning: c.meaning || '', example: c.example || '', ts: Date.now(), source: 'candidate-accepted', candidate: false };
+  saveOnlineWordCache();
+  lsSet(KEYS.custom, state.customBooks);
+  closeModal();
+  render(true);
+  toast('已采用候选释义');
+}
+function dismissDictCandidate(key) {
+  var b = getBook(state.bookId);
+  if (!b || b.builtin) { closeModal(); return; }
+  var w = null;
+  for (var i = 0; i < b.words.length; i++) if (wordKey(b.words[i]) === key) { w = b.words[i]; break; }
+  if (w) {
+    delete w.onlineCand;
+    w.dictState = 'missing'; w.dictAt = Date.now();
+    var cache = getOnlineWordCache();
+    if (cache[key]) { delete cache[key]; saveOnlineWordCache(); }
+    markNegCached(key);
+    lsSet(KEYS.custom, state.customBooks);
+  }
+  closeModal();
+  render(true);
+  toast('已忽略候选释义');
+}
+
+function initDictQueueEvents() {
+  window.addEventListener('online', function () {
+    dictQueuePaused = false; dictQueueWaitUntil = 0;
+    if (dictQueueTimer) { clearTimeout(dictQueueTimer); dictQueueTimer = 0; }
+    updateDictStatusUI();
+    kickDictQueue(true);
+  });
+  window.addEventListener('offline', function () {
+    updateDictStatusUI();
   });
 }
+initDictQueueEvents();
+window.CiyuDict = {
+  resolveLocal: localResolveWord,
+  lookupOnline: lookupOnlineWord,
+  similarity: onlineSimilarity,
+  prepareLocally: prepareWordsLocally,
+  queueSize: function () { return getDictQueue().length; },
+  queueState: function () { return dictQueueState; },
+  stats: function () { return { requests: onlineStats.requests, retries: onlineStats.retries, maxConcurrent: onlineStats.maxConcurrent, requestsActive: onlineReqActive }; },
+  cache: function () { return getOnlineWordCache(); },
+  negCache: function () { return getOnlineNegCache(); },
+  retryPending: function (bookId) { var n = retryPendingDictForBook(bookId || state.bookId); kickDictQueue(true); return n; }
+};
 
 /* ===== 图片 OCR 识别（Tesseract.js，常驻 worker + 预加载） ===== */
 var TESS_CDN = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
@@ -4205,12 +5133,23 @@ function exportCurrentUserData() {
   toast('已导出当前账号的数据备份');
 }
 function deleteUserDataKeys(uid) {
-  ['custom', 'progress', 'daily', 'fullPacks', 'selLib', 'dictBackfill'].forEach(function (k) {
+  ['custom', 'progress', 'daily', 'fullPacks', 'selLib', 'dictBackfill', 'dictQueue'].forEach(function (k) {
     try { localStorage.removeItem(BASE_KEYS[k] + '::' + uid); } catch (e) {}
   });
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.3.23', code: 42, date: '2026-12-23', notes: [
+    '顶栏与底部导航改为独立固定层，不参与页面转场；「词宇」Logo 与文字颜色全视图统一、转场全程不变，不再重复渲染',
+    '背景统一为固定不透明画布，转场页面层使用同色不透明背景层并随页面位移裁切，切换全程背景颜色不变、不露底、不重影',
+    '转场改为纯 transform 位移（280ms 先快后慢）：新页右侧滑入、旧页左移 1/4 屏宽，去掉透明度交叉淡入与变暗滤镜',
+    '转场性能优化：旧页原地复用为快照不再克隆重建，转场期间关闭内容区实时模糊并简化阴影，消除强制同步布局与布局读取；支持连续快速切换与快速进出不卡死',
+    '底部导航高光胶囊与页面转场 280ms 同步，仅位移动画不缩放宽度；修复主题切换时顶栏淡入淡出衔接',
+    '在线词典补充改为本地优先：联网前先做词形还原与基于 ECDICT 的拼写纠正，本地能解决的词不再发起网络请求',
+    '新增本地词典缓存：联网结果永久复用，查不到的词负缓存 30 天不重复查询，同一单词在同一设备只联网查询一次；相似度不足的在线结果只作为候选由用户确认',
+    '联网请求只发送单个英文单词，限制并发 3、单请求 3 秒超时、失败最多自动重试 2 次且间隔递增；隐私声明同步补充说明',
+    '导入不再等待联网：本地命中词立即导入，未命中词标记「释义待补充」进入持久队列后台补齐并自动更新；无网络时恢复后自动继续；详情页新增释义状态面板与单词行状态标签'
+  ] },
   { v: '1.3.22', code: 41, date: '2026-12-23', notes: [
     '重做页面转场：详情 / 子页面进出改为不透明双页水平滑动（300ms 先快后慢），旧页同步左移 1/4 屏宽并略微变暗，去掉淡入淡出重叠与缩放',
     '支持从屏幕左边缘右滑手势返回：页面跟随手指移动，松手按滑动距离决定返回或弹回',
@@ -4420,6 +5359,7 @@ function statementModal() {
     '<div class="about-sec"><h3>数据与隐私</h3>' +
       '<p>单词本、学习进度、账号与所有设置都只保存在本机（浏览器或 App 的本地存储），不会上传到我们的服务器，也没有账号云同步。</p>' +
       '<p>只有在你主动使用联网功能时，页面会直接向第三方发起请求：在线发音（有道词典）、在线词典补充（Free Dictionary API / 有道公开接口）、图片识别（Tesseract.js CDN）、公开词库下载（jsDelivr / GitHub 开源词表文件）、上传单词的在线词频分类（Datamuse 公开词频接口）。这些请求只用于获取学习资源或词频数据，不包含你的单词本内容。</p>' +
+      '<p>在线词典补充仅在本地词典（含词形还原与拼写纠正）查不到时触发，每次请求只发送单个英文单词（通过 URL 查询参数或路径传递），不会上传图片、单词本、学习记录或任何账号信息；查询到的释义与音标缓存在本机永久复用，查不到的结果在本机记录 30 天内不重复查询，同一单词在同一设备只联网查询一次；待补充队列也只保存在本机，用于恢复网络后自动继续。</p>' +
       '<p>记忆模型会在本机记录每次复习的间隔、记忆稳定性估计、预测回忆概率与作答结果，仅用于在本机校准记忆模型与重新求解复习策略，不会上传到任何服务器。</p>' +
       '<p>应用不会申请通讯录、定位、麦克风等权限；使用图片识别时仅读取你主动选择的图片，识别在本机完成（识别引擎脚本从公共 CDN 加载）；自定义背景图片仅保存在本机。本机账号的数据可随时在「账号与数据」中导出备份或删除；卸载 App、清理浏览器数据或更换设备后数据可能丢失且无法恢复。</p>' +
     '</div>' +
@@ -4673,6 +5613,16 @@ document.addEventListener('click', function (e) {
   var a = t.getAttribute('data-action');
   if (a === 'open-group-pick') { openGroupPick(t); return; }
   if (a === 'pick-word-group') { pickWordGroup(t.getAttribute('data-key'), t.getAttribute('data-gid')); return; }
+  if (a === 'open-dict-cand') { openDictCandSheet(t.getAttribute('data-key')); return; }
+  if (a === 'accept-dict-cand') { acceptDictCandidate(t.getAttribute('data-key')); return; }
+  if (a === 'dismiss-dict-cand') { dismissDictCandidate(t.getAttribute('data-key')); return; }
+  if (a === 'retry-dict-queue') {
+    var rn = retryPendingDictForBook(state.bookId);
+    if (navigator.onLine === false) { toast('当前无网络，单词已留在待补充队列，恢复网络后自动继续'); return; }
+    kickDictQueue(true);
+    if (rn) toast('已重新开始后台补充（' + rn + ' 个单词）');
+    return;
+  }
 
   if (a === 'toggle-theme') { toggleTheme(e); return; }
   if (a === 'open-ext') {
@@ -5006,25 +5956,29 @@ document.addEventListener('click', function (e) {
     var words = getTypedWords();
     var oldLabel = t.innerHTML;
     t.disabled = true;
-    if (words.length) t.textContent = '正在补充词典信息…';
-    var needOnline = 0;
+    if (words.length) t.textContent = '正在核对本地词典…';
     var ready = words.length ? loadWordDict() : Promise.resolve();
     ready.then(function () {
-      words.forEach(function (w) { enrichWordRecord(w); w.groupId = 'g_default'; });
-      needOnline = words.filter(needsOnlineEnrich).length;
-      if (needOnline) t.textContent = '正在联网补充 ' + needOnline + ' 个单词…';
-      return enrichWordsOnline(words);
-    }).then(function (onlineChanged) {
       try {
+        var stats = words.length ? prepareWordsLocally(words) : { filled: 0, localFilled: 0, fixed: 0, pending: [] };
+        var ded = dedupeWordsByKey(words, {});
+        words = ded.list;
+        words.forEach(function (w) { w.groupId = 'g_default'; });
         var book = { id: uid(), name: name, sub: '自建词库', desc: '我的自定义词库', color: PALETTE[state.customBooks.length % PALETTE.length], words: words, groups: [{ id: 'g_default', name: '默认分组' }], createdAt: Date.now(), builtin: false };
+        var pendingCount = queueDictForWords(book.id, words);
         state.customBooks.push(book);
         lsSet(KEYS.custom, state.customBooks);
-        scheduleClassify(book.id, words);
+        if (words.length) scheduleClassify(book.id, words);
+        if (pendingCount) { lsSet(KEYS.custom, state.customBooks); kickDictQueue(); }
         closeModal();
         state.bookId = book.id; state.view = 'detail'; state.search = '';
         render();
-        var extra = needOnline ? (onlineChanged ? '，联网补充 ' + onlineChanged + ' 个单词' : '，部分单词未获取到释义') : '';
-        toast('已创建「' + name + '」' + (words.length ? '，导入 ' + words.length + ' 个单词并补全词典信息' + extra : '，可继续导入单词'));
+        var parts = [];
+        if (stats.fixed) parts.push('纠正拼写 ' + stats.fixed + ' 个');
+        if (stats.localFilled) parts.push('本地补全 ' + stats.localFilled + ' 个');
+        if (stats.filled) parts.push('应用缓存释义 ' + stats.filled + ' 个');
+        if (pendingCount) parts.push(pendingCount + ' 个释义待补充（后台自动联网补齐）');
+        toast('已创建「' + name + '」' + (words.length ? '，导入 ' + words.length + ' 个单词' + (parts.length ? '：' + parts.join('，') : '') : '，可继续导入单词'));
       } catch (err) {
         t.disabled = false; t.innerHTML = oldLabel;
         toast('创建失败，请重试');
@@ -5038,35 +5992,31 @@ document.addEventListener('click', function (e) {
     if (!words2.length) { toast('没有识别到单词，请检查格式'); return; }
     var b2 = getBook(state.bookId);
     if (!b2) return;
-    var existing = {};
-    b2.words.forEach(function (w) { existing[wordKey(w)] = 1; });
-    var fresh = words2.filter(function (w) { return !existing[wordKey(w)]; });
     var targetGroup = getCurrentGroup(b2.id);
     if (targetGroup === 'all') targetGroup = (b2.groups && b2.groups[0] && b2.groups[0].id) || 'g_default';
     var oldLabel2 = t.innerHTML;
     t.disabled = true;
-    if (fresh.length) t.textContent = '正在补充词典信息…';
-    var needOnline2 = 0;
-    var ready2 = fresh.length ? loadWordDict() : Promise.resolve();
-    ready2.then(function () {
-      fresh.forEach(function (w) { enrichWordRecord(w); });
-      needOnline2 = fresh.filter(needsOnlineEnrich).length;
-      if (needOnline2) t.textContent = '正在联网补充 ' + needOnline2 + ' 个单词…';
-      return enrichWordsOnline(fresh);
-    }).then(function (onlineChanged2) {
+    t.textContent = '正在核对本地词典…';
+    loadWordDict().then(function () {
       try {
-        var added = 0;
-        fresh.forEach(function (w) {
-          w.groupId = targetGroup;
-          b2.words.push(w);
-          existing[wordKey(w)] = 1;
-          added++;
-        });
+        var existing = {};
+        b2.words.forEach(function (w) { existing[wordKey(w)] = 1; });
+        var stats2 = prepareWordsLocally(words2);
+        var ded2 = dedupeWordsByKey(words2, existing);
+        var fresh = ded2.list;
+        fresh.forEach(function (w) { w.groupId = targetGroup; b2.words.push(w); });
+        var pendingCount2 = queueDictForWords(b2.id, fresh);
         lsSet(KEYS.custom, state.customBooks);
-        scheduleClassify(b2.id, fresh);
+        if (fresh.length) scheduleClassify(b2.id, fresh);
+        if (pendingCount2) { lsSet(KEYS.custom, state.customBooks); kickDictQueue(); }
         closeModal(); render();
-        var extra2 = needOnline2 ? (onlineChanged2 ? '，联网补充 ' + onlineChanged2 + ' 个单词' : '，部分单词未获取到释义') : '';
-        toast('已导入 ' + added + ' 个单词' + (words2.length - added ? '，跳过 ' + (words2.length - added) + ' 个重复' : '') + (added ? '，已补全音标词性释义' + extra2 : ''));
+        var parts2 = [];
+        if (stats2.fixed) parts2.push('纠正拼写 ' + stats2.fixed + ' 个');
+        if (stats2.localFilled) parts2.push('本地补全 ' + stats2.localFilled + ' 个');
+        if (stats2.filled) parts2.push('应用缓存释义 ' + stats2.filled + ' 个');
+        if (pendingCount2) parts2.push(pendingCount2 + ' 个释义待补充（后台自动联网补齐）');
+        var skippedCount = words2.length - fresh.length;
+        toast('已导入 ' + fresh.length + ' 个单词' + (skippedCount ? '，跳过 ' + skippedCount + ' 个重复' : '') + (fresh.length && parts2.length ? '：' + parts2.join('，') : ''));
       } catch (err) {
         t.disabled = false; t.innerHTML = oldLabel2;
         toast('导入失败，请重试');
@@ -5113,8 +6063,19 @@ document.addEventListener('click', function (e) {
       delete state.progress[ewBook.id][oldKey];
       lsSet(KEYS.progress, state.progress);
     }
+    if (ewNewKey !== oldKey) removeDictQueueForWord(ewBook.id, oldKey);
+    ew.meaning = ewMean;
+    if (!isMeaningPlaceholder(ewMean)) {
+      delete ew.dictState; delete ew.onlineCand; delete ew.localCorrection;
+    } else {
+      delete ew.onlineCand;
+    }
     loadWordDict().then(function () {
       enrichWordRecord(ew);
+      if (needsOnlineEnrich(ew)) {
+        var qn = queueDictForWords(ewBook.id, [ew]);
+        if (qn) { lsSet(KEYS.custom, state.customBooks); kickDictQueue(); }
+      }
       lsSet(KEYS.custom, state.customBooks);
       closeModal(); render(true); toast('已保存修改');
     });
@@ -5158,6 +6119,7 @@ document.addEventListener('click', function (e) {
     var key = pendingDeleteWordKey;
     if (!b5 || !key) { closeModal(); return; }
     b5.words = b5.words.filter(function (x) { return wordKey(x) !== key; });
+    removeDictQueueForWord(b5.id, key);
     if (state.progress[b5.id] && state.progress[b5.id][key]) {
       delete state.progress[b5.id][key];
       lsSet(KEYS.progress, state.progress);
@@ -5182,6 +6144,7 @@ document.addEventListener('click', function (e) {
     keysToDel.forEach(function (k) { delMap[k] = 1; });
     var before = bs.words.length;
     bs.words = bs.words.filter(function (x) { return !delMap[wordKey(x)]; });
+    keysToDel.forEach(function (k) { removeDictQueueForWord(bs.id, k); });
     var removed = before - bs.words.length;
     if (state.progress[bs.id]) {
       keysToDel.forEach(function (k) { if (state.progress[bs.id][k]) delete state.progress[bs.id][k]; });
@@ -5204,6 +6167,7 @@ document.addEventListener('click', function (e) {
   if (a === 'confirm-delete') {
     var delId = pendingDeleteBookId || state.bookId;
     state.customBooks = state.customBooks.filter(function (b) { return b.id !== delId; });
+    removeDictQueueForBook(delId);
     delete state.progress[delId];
     lsSet(KEYS.custom, state.customBooks); lsSet(KEYS.progress, state.progress);
     if (state.selLib === delId) state.selLib = BUILTIN_BOOKS[0].id;
@@ -5561,14 +6525,42 @@ window.addEventListener('resize', syncViewportVars);
 window.addEventListener('orientationchange', function () { setTimeout(syncViewportVars, 150); });
 syncViewportVars();
 
-/* 已有自建词本后台补全一次词典信息（升级前导入的单词也能自动补齐） */
+/* 已有自建词本后台补全本地释义，并把仍缺释义的词加入待补充队列（升级前导入的单词也能自动补齐） */
 function backfillExistingBooks() {
-  var changed = false;
+  var changed = false, addedPending = 0;
   (state.customBooks || []).forEach(function (b) {
+    if (!b || b.builtin) return;
     (b.words || []).forEach(function (w) {
-      var beforePh = w.phonetic || '', beforeMe = w.meaning || '';
+      if (!w || !w.word) return;
+      var beforePh = w.phonetic || '', beforeMe = w.meaning || '', beforeState = w.dictState || '';
       enrichWordRecord(w);
       if (w.phonetic !== beforePh || w.meaning !== beforeMe) changed = true;
+      if (needsOnlineEnrich(w)) {
+        var key = wordKey(w);
+        var cache = getOnlineWordCache();
+        var ce = cache[key];
+        if (ce) {
+          if (ce.candidate) {
+            if (!w.onlineCand) {
+              w.onlineCand = { word: ce.word || key, phonetic: ce.phonetic || '', meaning: ce.meaning || '', example: ce.example || '', score: ce.score || 0 };
+              w.dictState = 'candidate'; w.dictAt = Date.now(); changed = true;
+            }
+          } else {
+            applyOnlineInfoToWord(w, ce);
+            w.dictState = 'filled'; w.dictAt = Date.now(); delete w.onlineCand;
+            changed = true;
+          }
+        } else if (isNegCached(key)) {
+          if (w.dictState !== 'missing') { w.dictState = 'missing'; w.dictAt = Date.now(); changed = true; }
+        } else if (!w.onlineCand && w.dictState !== 'candidate') {
+          if (w.dictState !== 'pending') { w.dictState = 'pending'; changed = true; }
+          enqueueDictWord(b.id, w.word);
+          addedPending++;
+        }
+      } else if (w.dictState === 'pending') {
+        w.dictState = 'filled'; w.dictAt = Date.now(); changed = true;
+      }
+      if ((w.dictState || '') !== beforeState) changed = true;
     });
   });
   if (changed) {
@@ -5577,6 +6569,7 @@ function backfillExistingBooks() {
     var typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
     if (!document.querySelector('#overlay') && !typing) render(true);
   }
+  if (addedPending) kickDictQueue();
 }
 
 /* ==================== App 安装提示（PWA） ==================== */
@@ -5670,7 +6663,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 41, APP_VERSION_NAME = '1.3.22';
+var APP_VERSION_CODE = 42, APP_VERSION_NAME = '1.3.23';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
@@ -5754,16 +6747,18 @@ try {
   var __flash = sessionStorage.getItem('spell_flash');
   if (__flash) { sessionStorage.removeItem('spell_flash'); setTimeout(function () { toast(__flash); }, 350); }
 } catch (e) {}
-if (state.customBooks && state.customBooks.length && lsGet(KEYS.dictBackfill, 0) !== 1) {
-  setTimeout(function () {
-    loadWordDict().then(function () {
-      if (wordDictMap && wordDictMap['apple']) {
-        backfillExistingBooks();
-        lsSet(KEYS.dictBackfill, 1);
-      }
-    });
-  }, 1800);
-}
+setTimeout(function () {
+  loadWordDict().then(function () {
+    if (wordDictMap && wordDictMap['apple']) {
+      try { backfillExistingBooks(); } catch (e) {}
+      try { lsSet(KEYS.dictBackfill, 1); } catch (e) {}
+      try { kickDictQueue(); } catch (e) {}
+    }
+  });
+}, 1500);
+setTimeout(function () {
+  try { if (getDictQueue().length) kickDictQueue(); } catch (e) {}
+}, 600);
 
 /* ==================== 页面左右滑动切换（背诵页 ↔ 词库页） ==================== */
 (function initPageSwipe() {

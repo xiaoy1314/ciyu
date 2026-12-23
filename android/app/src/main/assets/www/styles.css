@@ -55,11 +55,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(-
 body {
   font-family: var(--font);
   color: var(--text);
-  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
-  background-attachment: fixed;
+  background: transparent;
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
-  transition: background .5s ease, color .35s ease;
+  transition: color .35s ease;
 }
 /* 独立滚动容器：键盘弹出时锁定其像素高度，页面内容不重排、滚动位置不跳动 */
 .page-scroll {
@@ -741,18 +740,26 @@ button:focus, a:focus, [data-action]:focus, .book-card:focus, .group-item:focus 
 
 /* ============ 主题切换过渡 ============ */
 /* 平滑过渡方案（参考开源 theme-transition 的 fade 预设并针对手机 WebView 优化）：
-   切换时先让页面滚动层以纯 opacity 快速淡出（独立合成层，不触发重排/重绘），
+   切换时先让页面滚动层/顶栏/底部导航以纯 opacity 快速淡出（独立合成层，不触发重排/重绘），
    在完全不可见的一帧内切换主题并临时关闭所有元素过渡（避免玻璃背景模糊逐帧重算导致掉帧），
    再让新主题整层淡入。全程只有合成层 opacity 变化，稳定跟手不掉帧。 */
-.page-scroll, .bottom-nav { transition: opacity .16s ease; will-change: opacity; }
+.page-scroll, .bottom-nav, .topbar { transition: opacity .16s ease; }
 html.theme-fade-out .page-scroll,
-html.theme-fade-out .bottom-nav {
+html.theme-fade-out .bottom-nav,
+html.theme-fade-out .topbar,
+html.theme-fade-in .page-scroll,
+html.theme-fade-in .bottom-nav,
+html.theme-fade-in .topbar { will-change: opacity; }
+html.theme-fade-out .page-scroll,
+html.theme-fade-out .bottom-nav,
+html.theme-fade-out .topbar {
   opacity: 0;
   transition: opacity .12s cubic-bezier(0.4, 0, 1, 1);
   pointer-events: none;
 }
 html.theme-fade-in .page-scroll,
-html.theme-fade-in .bottom-nav {
+html.theme-fade-in .bottom-nav,
+html.theme-fade-in .topbar {
   opacity: 1;
   transition: opacity .26s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -765,8 +772,11 @@ html.theme-swap *::after {
 @media (prefers-reduced-motion: reduce) {
   .page-scroll,
   .bottom-nav,
+  .topbar,
   html.theme-fade-out .page-scroll,
   html.theme-fade-out .bottom-nav,
+  html.theme-fade-out .topbar,
   html.theme-fade-in .page-scroll,
-  html.theme-fade-in .bottom-nav { transition: none !important; }
+  html.theme-fade-in .bottom-nav,
+  html.theme-fade-in .topbar { transition: none !important; }
 }
