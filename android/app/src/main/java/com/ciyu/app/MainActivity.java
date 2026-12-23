@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         // 状态栏透明（edge-to-edge），背景由网页端铺满并延伸到状态栏
         getWindow().setStatusBarColor(Color.TRANSPARENT);
-        getWindow().setNavigationBarColor(Color.parseColor("#EAF0FF"));
+        getWindow().setNavigationBarColor(Color.parseColor("#FFFFFF"));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             getWindow().getDecorView().setSystemUiVisibility(
                     View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
@@ -60,10 +60,10 @@ public class MainActivity extends Activity {
         }
 
         FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(Color.parseColor("#EAF0FF"));
+        root.setBackgroundColor(Color.parseColor("#FFFFFF"));
         webView = new WebView(this);
         webView.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        webView.setBackgroundColor(Color.parseColor("#EAF0FF"));
+        webView.setBackgroundColor(Color.parseColor("#FFFFFF"));
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         webView.setFitsSystemWindows(false);
         root.addView(webView);
@@ -190,7 +190,7 @@ public class MainActivity extends Activity {
             }
         }
         getWindow().getDecorView().setSystemUiVisibility(flags);
-        final int nav = Color.parseColor(dark ? "#10142A" : "#EAF0FF");
+        final int nav = Color.parseColor(dark ? "#000000" : "#FFFFFF");
         getWindow().setNavigationBarColor(nav);
         if (webView != null) webView.setBackgroundColor(Color.TRANSPARENT);
     }

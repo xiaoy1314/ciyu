@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual" />
-  <meta name="theme-color" content="#eaf0ff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#10142a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -52,13 +52,7 @@
       <span class="brand-name">词<span class="brand-dot">宇</span></span>
     </button>
 
-    <nav class="nav">
-      <button class="nav-btn active" data-action="go-home" data-nav="home">背诵</button>
-      <button class="nav-btn" data-action="go-stats" data-nav="stats">学习记录</button>
-    </nav>
-
     <div class="top-actions">
-      <button class="icon-btn user-btn" data-action="open-users" id="userBtn" aria-label="账号与数据" title="账号与数据"><span id="userAvatar">我</span></button>
       <button class="icon-btn" data-action="toggle-theme" id="themeBtn" aria-label="切换主题" title="切换明暗主题"></button>
     </div>
   </header>
@@ -74,6 +68,10 @@
     <button class="bn-item" data-action="nav-page" data-page="library" aria-label="词库">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"></rect></svg>
       <span>词库</span>
+    </button>
+    <button class="bn-item" data-action="open-users" data-page="me" aria-label="我的">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20c1.6-3.4 4.4-5 7.5-5s5.9 1.6 7.5 5"></path></svg>
+      <span>我的</span>
     </button>
   </nav>
   <div id="modalRoot"></div>

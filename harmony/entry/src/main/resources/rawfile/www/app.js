@@ -308,7 +308,7 @@ function applyTheme() {
   if (btn) btn.innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
   // 状态栏颜色统一：有自定义背景时取背景顶部主色，否则用主题色
   var meta = state.wallpaper && state.wallpaperMeta;
-  var color = (meta && meta.color) ? meta.color : (state.theme === 'dark' ? '#10142a' : '#eaf0ff');
+  var color = (meta && meta.color) ? meta.color : (state.theme === 'dark' ? '#000000' : '#ffffff');
   // 同步浏览器/系统状态栏颜色（PWA 与 Android WebView 壳均生效）
   $$('meta[name="theme-color"]').forEach(function (m) {
     m.removeAttribute('media');
@@ -628,6 +628,7 @@ function render(preserveScroll) {
     });
   }
   if (state.view !== 'detail') { state.selectMode = false; state.selectedKeys = {}; }
+  document.body.setAttribute('data-view', state.view);
   document.body.classList.toggle('on-study', state.view === 'study' && !!(state.studySession && !state.studySession.done));
   if (document.body.classList.contains('on-study')) scheduleStudySync();
   attachTilt();
@@ -662,7 +663,18 @@ function render(preserveScroll) {
   }
   if (preserveScroll) setPageScrollY(savedY);
   else setPageScrollY(0);
+  updateLibTabsFade();
 }
+/* 词库分类标签横向滚动：右侧渐隐，提示还能继续往右滑 */
+function updateLibTabsFade() {
+  var el = document.querySelector('.lib-tabs');
+  if (!el) return;
+  var more = (el.scrollWidth - el.scrollLeft - el.clientWidth) > 6;
+  el.classList.toggle('scroll-more', more);
+}
+document.addEventListener('scroll', function (e) {
+  if (e.target && e.target.classList && e.target.classList.contains('lib-tabs')) updateLibTabsFade();
+}, true);
 function switchPage(page) {
   if (page !== 'home' && page !== 'library') return;
   if (state.view === page) return;
@@ -784,10 +796,12 @@ function switchLib(id) {
 function viewHome() {
   var due = totalDue(), mastered = totalMastered(), streak = calcStreak();
   var totalBuiltin = BUILTIN_BOOKS.reduce(function (n, b) { return n + b.words.length; }, 0);
-  var customHtml = state.customBooks.map(bookCardHtml).join('') +
-    '<div class="book-card add-card" data-action="create-book"><div class="plus">＋</div><div>' +
-      (state.customBooks.length ? '创建新单词本' : '新建你的第一个单词本') +
-    '</div></div>';
+  // 待背诵口径拆分：内置词库 + 自建词本（避免与「内置共 824 词」看起来矛盾）
+  var customDue = state.customBooks.reduce(function (n, b) { return n + dueItems(b.id, 'due').length; }, 0);
+  var builtinDue = Math.max(0, due - customDue);
+  var dueNote = state.customBooks.length ? '（内置 ' + builtinDue + ' + 自建 ' + customDue + '）' : '';
+  var customHtml = state.customBooks.map(bookCardHtml).join('') ||
+    '<div class="empty home-empty">还没有单词本，点击右上角「新建单词本」开始</div>';
 
   var installTip = '';
   if (!isAppEnv() && !lsGet('spell_install_dismissed', false)) {
@@ -805,7 +819,7 @@ function viewHome() {
   installTip +
   '<section class="section home-books">' +
     '<div class="section-head">' +
-      '<div><h2>我的单词本</h2><span class="sub">待背诵 ' + due + ' · 已掌握 ' + mastered + ' · 连续 ' + streak + ' 天</span></div>' +
+      '<div><h2>我的单词本</h2><span class="sub"><span class="sub-line">待背诵 ' + due + dueNote + '</span><span class="sub-line">已掌握 ' + mastered + ' · 连续 ' + streak + ' 天</span></span></div>' +
       '<button class="btn sm primary" data-action="create-book">＋ 新建单词本</button>' +
     '</div>' +
     '<div class="book-grid">' + customHtml + '</div>' +
@@ -850,12 +864,15 @@ function publicBookCardHtml(pb) {
     '<div class="pub-top">' +
       '<div class="book-icon" style="--accent-color:' + esc(pb.color || '#5B8DEF') + '">' + esc((pb.sub || '公开').slice(0, 2)) + '</div>' +
       '<div class="pub-title"><h3>' + esc(pb.name) + '</h3>' +
-        '<div class="pub-meta">' + pb.count + ' 词 · ' + esc(pb.size || '') + ' · ' + esc(pb.source || '公开词库') + '</div></div>' +
+        '<div class="pub-meta">' + pb.count + ' 词 · ' + esc(pb.size || '') + '</div></div>' +
     '</div>' +
     '<p class="pub-desc">' + esc(pb.desc || '') + '</p>' +
     (pb.sample ? '<div class="pub-sample">' + esc(pb.sample) + ' …</div>' : '') +
-    '<div class="pub-source"><a href="' + esc(pb.page || '#') + '" target="_blank" rel="noopener" data-action="open-ext" data-url="' + esc(pb.page || '') + '">来源：' +
-      esc(pb.repo || '查看来源') + ' ↗</a> · 点击下载后联网保存到本地</div>' +
+    '<details class="pub-more">' +
+      '<summary>来源与协议</summary>' +
+      '<div class="pub-source">来源：<a href="' + esc(pb.page || '#') + '" target="_blank" rel="noopener" data-action="open-ext" data-url="' + esc(pb.page || '') + '">' +
+        esc(pb.repo || '查看来源') + ' ↗</a> · 协议：' + esc(pb.license || '见仓库') + ' · 点击下载后联网保存到本地</div>' +
+    '</details>' +
     '<div class="pub-actions">' + actions + '</div>' +
   '</div>';
 }
@@ -1017,14 +1034,14 @@ function importPublicBook(pid, startStudyAfter) {
 function bookCardHtml(b) {
   var st = bookStats(b.id);
   return '<div class="book-card" data-action="open-book" data-id="' + esc(b.id) + '" style="--accent-color:' + esc(b.color || '#5B8DEF') + '">' +
-    '<div class="book-chevron">›</div>' +
+    '<button type="button" class="card-more" data-action="book-more" data-id="' + esc(b.id) + '" aria-label="更多操作">···</button>' +
     '<div class="book-icon">' + esc(b.sub ? b.sub.slice(0, 2) : 'MY') + '</div>' +
     '<h3>' + esc(b.name) + '</h3>' +
     '<div class="sub">' + esc(b.sub || '自建词库') + ' · ' + st.total + ' 词</div>' +
     '<div class="desc">' + esc(b.desc || '我的自定义词库') + '</div>' +
     '<div class="progress-track"><i style="width:' + st.pct + '%"></i></div>' +
     '<div class="pct"><span>已掌握 ' + st.mastered + ' / ' + st.total + '</span><span>' + st.pct + '%</span></div>' +
-    (b.builtin ? '' : '<div class="card-admin"><button class="mini-btn" data-action="edit-book" data-id="' + esc(b.id) + '">✎ 编辑</button><button class="mini-btn danger" data-action="delete-book" data-id="' + esc(b.id) + '">删除</button></div>') +
+    (b.builtin ? '' : '<div class="card-admin"><button class="mini-btn" data-action="edit-book" data-id="' + esc(b.id) + '">✎ 编辑</button></div>') +
   '</div>';
 }
 
@@ -2877,7 +2894,8 @@ function viewStats() {
     '<button class="btn sm ghost" data-action="reset-memory-model">重置模型校准</button>' +
   '</div>';
   return '<section class="section">' +
-    '<div class="section-head"><h2>学习记录</h2><span class="sub">坚持的力量看得见</span></div>' +
+    '<div class="section-head"><div><h2>学习记录</h2><span class="sub">坚持的力量看得见</span></div>' +
+      '<button class="btn sm" data-action="go-home">← 返回</button></div>' +
     '<div class="stats-grid">' +
       '<div class="stat-box"><div class="n">' + totalKnown + '</div><div class="l">累计认识</div></div>' +
       '<div class="stat-box"><div class="n">' + totalUnknown + '</div><div class="l">累计巩固</div></div>' +
@@ -2921,6 +2939,8 @@ function closeModal() {
   } catch (e) {}
   if (wasOpen) setPageScrollY(modalOpenScrollY);
   if (typeof syncViewportVars === 'function') syncViewportVars();
+  // 关闭弹窗后，底部导航高亮回到当前视图
+  $$('.bn-item').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-page') === state.view); });
 }
 
 function modalHead(title, desc) {
@@ -3843,6 +3863,7 @@ function usersModal() {
       (appEnv ? '' :
         '<button class="btn sm primary" data-action="install-app">📲 安装到桌面</button>' +
         '<a class="btn sm" href="app.html' + esc(location.search || '') + '" style="text-decoration:none">📦 下载 App</a>') +
+      '<button class="btn sm" data-action="go-stats">📊 学习记录</button>' +
       '<button class="btn sm" data-action="open-settings">⚙ 设置</button>' +
       '<button class="btn sm" data-action="open-about">📄 声明</button>' +
       '<button class="btn sm" data-action="export-data">⬇ 导出当前账号数据</button>' +
@@ -3851,6 +3872,10 @@ function usersModal() {
       '<input type="file" id="userImportInput" accept=".json,application/json" hidden />' +
     '</div>' +
     '<div class="modal-actions"><button class="btn primary" data-action="close-modal">完成</button></div>');
+  // 底部导航「我的」高亮
+  $$('.bn-item').forEach(function (b) {
+    b.classList.toggle('active', b.getAttribute('data-page') === 'me');
+  });
 }
 function exportCurrentUserData() {
   var u = currentUser();
@@ -3879,6 +3904,12 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.3.20', code: 39, date: '2026-12-23', notes: [
+    '首页 / 词库页视觉升级为 Liquid Glass 黑白灰规范：白到浅灰渐变与灰光斑、半透明毛玻璃卡片（高光描边、顶部光泽、24dp 圆角）',
+    '导航精简：顶栏只保留 Logo 与深色模式按钮；底部改为「背诵 / 词库 / 我的」三项，学习记录移入个人中心',
+    '首页单词本卡片压缩高度，右上角「···」菜单收纳编辑与删除；词库卡片来源仓库与协议折叠显示',
+    '自定义背景下辅助文字自动加深/提亮并加玻璃底；词库分类标签横向滚动右侧渐隐；列表底部留白不被导航遮挡'
+  ] },
   { v: '1.3.19', code: 38, date: '2026-12-18', notes: [
     '正式发布本阶段全部改进：设置与声明拆分为独立页面，声明新增作者署名（vs）',
     '背诵 / 复习新增答题反馈动效（认识 / 不认识、答对 / 答错）与每次作答一次震动',
@@ -4145,6 +4176,16 @@ function editWordModal(key) {
     '<div class="modal-actions"><button class="btn ghost" data-action="close-modal">取消</button>' +
     '<button class="btn primary" data-action="submit-edit-word" data-key="' + esc(key) + '">保存修改</button></div>');
 }
+function bookMoreModal(bookId) {
+  var b = getBook(bookId);
+  if (!b || b.builtin) return;
+  openModal(modalHead('管理「' + esc(b.name) + '」', '删除后该单词本及全部单词、学习进度将一并移除，无法恢复。') +
+    '<div class="card-menu-actions">' +
+      '<button class="btn" data-action="edit-book" data-id="' + esc(b.id) + '">✎ 编辑单词本</button>' +
+      '<button class="btn danger" data-action="delete-book" data-id="' + esc(b.id) + '">删除单词本</button>' +
+    '</div>' +
+    '<div class="modal-actions"><button class="btn primary" data-action="close-modal">取消</button></div>');
+}
 function deleteBookModal(bookId) {
   var b = getBook(bookId || state.bookId);
   if (!b || b.builtin) return;
@@ -4358,7 +4399,7 @@ document.addEventListener('click', function (e) {
     return;
   }
   if (a === 'go-home') { closeModal(); if (state.view === 'study') stopStudyAudio(); state.view = 'home'; render(); return; }
-  if (a === 'go-stats') { state.view = 'stats'; render(); return; }
+  if (a === 'go-stats') { closeModal(); state.view = 'stats'; render(); return; }
   if (a === 'go-book' || a === 'open-book') {
     var goBook = function () {
       state.bookId = t.getAttribute('data-id');
@@ -4537,6 +4578,7 @@ document.addEventListener('click', function (e) {
   if (a === 'export-data') { exportCurrentUserData(); return; }
   if (a === 'pick-import-data') { var ufi = $('#userImportInput'); if (ufi) ufi.click(); return; }
   if (a === 'rename-book') { renameModal(); return; }
+  if (a === 'book-more') { bookMoreModal(t.getAttribute('data-id')); return; }
   if (a === 'edit-book') { editBookModal(t.getAttribute('data-id') || state.bookId); return; }
   if (a === 'pick-color') {
     var cc = t.getAttribute('data-color');
@@ -5293,7 +5335,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 38, APP_VERSION_NAME = '1.3.19';
+var APP_VERSION_CODE = 39, APP_VERSION_NAME = '1.3.20';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
