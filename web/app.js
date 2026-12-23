@@ -506,32 +506,47 @@ function setSrs(bookId, key, s) {
   state.progress[bookId][key] = s;
   lsSet(KEYS.progress, state.progress);
 }
+/* 统计口径（全站统一）：
+   - 单词本词数 = 本内实际存储的单词总数（b.words.length，本内导入/添加时已按单词去重）
+   - 待背 / 未掌握 = 状态不是 mastered 的单词数（new + learning + review）
+   - 跨词本不去重：同一个词出现在几个自建词本里就分别计数几次（每个词本有独立学习进度）
+   所有界面数字统一走 bookWordCount / bookPendingCount / dueItems 这几个函数 */
+function bookWordCount(b) { return b && b.words ? b.words.length : 0; }
+function bookPendingCount(b, groupId) {
+  if (!b || !b.words) return 0;
+  var list = (groupId && groupId !== 'all') ? wordsInGroup(b, groupId) : b.words;
+  var n = 0;
+  for (var i = 0; i < list.length; i++) {
+    if (statusOf(b.id, wordKey(list[i])) !== 'mastered') n++;
+  }
+  return n;
+}
 function bookStats(bookId) {
   var book = getBook(bookId);
-  var out = { total: 0, new: 0, learning: 0, review: 0, mastered: 0, learned: 0, pct: 0 };
+  var out = { total: 0, new: 0, learning: 0, review: 0, mastered: 0, learned: 0, pending: 0, pct: 0 };
   if (!book) return out;
-  out.total = book.words.length;
+  out.total = bookWordCount(book);
   book.words.forEach(function (w) {
     var st = statusOf(bookId, wordKey(w));
     if (out[st] != null) out[st]++;
   });
   out.learned = out.learning + out.review + out.mastered;
+  out.pending = out.total - out.mastered;
   out.pct = out.total ? Math.round(out.mastered / out.total * 100) : 0;
   return out;
 }
 function dueItems(bookId, mode, groupId) {
   var book = getBook(bookId);
   if (!book) return [];
-  var now = Date.now();
   return book.words.map(function (w) { return { w: w, key: wordKey(w) }; }).filter(function (o) {
     if (groupId && groupId !== 'all' && o.w.groupId !== groupId) return false;
-    var s = getSrs(bookId, o.key);
     var st = statusOf(bookId, o.key);
     if (mode === 'new') return st === 'new';
     if (mode === 'all') return true;
     // 复习：所有已学过的单词（未学过的除外），不受到期时间限制，可随时主动复习
     if (mode === 'review') return st !== 'new';
-    return st === 'new' || (!s || s.nextReview <= now);
+    // 待背 / 开始背诵：本内所有未掌握的词（已掌握的不再计入；不再按到期时间隐藏未掌握词）
+    return st !== 'mastered';
   });
 }
 function totalDue() {
@@ -582,7 +597,7 @@ function finishActiveTransition() {
   if (!active) return;
   clearTimeout(transState.timer);
   for (var i = 0; i < transState.anims.length; i++) {
-    try { transState.anims[i].cancel(); } catch (e) {}
+    try { transState.anims[i].onfinish = null; transState.anims[i].cancel(); } catch (e) {}
   }
   if (transState.snap && transState.snap.parentNode) transState.snap.parentNode.removeChild(transState.snap);
   transState.snap = null;
@@ -594,6 +609,9 @@ function finishActiveTransition() {
     app.classList.remove('is-transitioning');
     app.style.position = '';
     app.style.zIndex = '';
+    app.style.transform = '';
+    app.style.willChange = '';
+    app.style.background = '';
     var kids = app.children;
     for (var b = kids.length - 1; b >= 0; b--) {
       if (kids[b].classList && kids[b].classList.contains('page-bg')) app.removeChild(kids[b]);
@@ -633,7 +651,7 @@ function makePageSnapshot(oldApp, viewName) {
   }
   app.removeAttribute('id');
   app.className = 'app page-snapshot';
-  app.style.cssText = 'position:fixed;top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + r.height + 'px;overflow:hidden;pointer-events:none;margin:0;z-index:16;background:transparent;';
+  app.style.cssText = 'position:fixed;top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + r.height + 'px;overflow:hidden;pointer-events:none;margin:0;z-index:16;transform:none;will-change:auto;background:transparent;';
   app.__rect = { left: r.left, top: r.top, width: r.width, height: r.height };
   app.setAttribute('data-view', viewName || state.view);
   return app;
@@ -737,80 +755,51 @@ function createPageBg(host, rect) {
   return bg;
 }
 
-/* 启动页面转场：只用 transform 位移（GPU 合成），不修改宽高/边距/圆角/颜色 */
+/* 启动页面转场：只移动新页面（translateX，GPU 合成），旧页快照完全静止在下方，滑入完成后立即移除。
+   新页面自带不透明背景层；转场期间不透明覆盖旧页，杜绝半透明叠加与文字重影。 */
 function startPageTransition(type, snap, rect) {
   var app = document.getElementById('app');
   if (!app) { if (snap && snap.parentNode) snap.parentNode.removeChild(snap); return; }
   var root = document.documentElement;
   root.classList.add('page-transitioning');
   app.classList.add('is-transitioning');
-  if (!app.animate) {
-    // 极旧内核兜底：直接落位，不做半透明动画
-    if (snap && snap.parentNode) snap.parentNode.removeChild(snap);
-    app.classList.remove('is-transitioning');
-    root.classList.remove('page-transitioning');
-    return;
-  }
+  if (!app.animate) { if (snap && snap.parentNode) snap.parentNode.removeChild(snap); finishActiveTransition(); return; }
   var opts = { duration: PAGE_TRANS_MS, easing: PAGE_TRANS_EASE, fill: 'both' };
   var anims = [];
   app.style.position = 'relative';
-  var vw = VIEWPORT_W;
-  var shift = Math.round(vw * 0.25);
-  function addBgLayer(host, rect, parentStart, parentEnd) {
-    var bg = createPageBg(host, rect);
-    var tx0 = -rect.left - parentStart;
-    var tx1 = -rect.left - parentEnd;
-    var ty = -rect.top;
-    anims.push(bg.animate([
-      { transform: 'translate3d(' + tx0 + 'px,' + ty + 'px,0)' },
-      { transform: 'translate3d(' + tx1 + 'px,' + ty + 'px,0)' }
-    ], opts));
-  }
+  var ar = rect || (snap && snap.__rect) || { left: 0, top: 0, width: VIEWPORT_W, height: 0 };
   try {
-    if ((type === 'push' || type === 'pop') && snap) {
-      // 复用快照缓存的矩形，避免读取新页面布局造成强制同步重排
-      var ar = rect || snap.__rect;
-      var sr = snap.__rect || ar;
-      var appFrom, appTo, snapFrom, snapTo;
-      if (type === 'push') {
-        app.style.zIndex = '18';
-        snap.style.zIndex = '16';
-        appFrom = vw; appTo = 0;
-        snapFrom = 0; snapTo = -shift;
-      } else {
-        app.style.zIndex = '16';
-        snap.style.zIndex = '18';
-        appFrom = -shift; appTo = 0;
-        snapFrom = 0; snapTo = vw;
-      }
-      // 页面层与内部固定背景层同步反向位移：页面盒子滑动裁切，背景像素始终与画布对齐
-      addBgLayer(app, ar, appFrom, appTo);
-      addBgLayer(snap, sr, snapFrom, snapTo);
+    if (snap) {
+      app.style.zIndex = '18';
+      snap.style.zIndex = '16';
+      snap.style.transform = 'none';
+      // 仅给新页面铺一层不透明背景（随页面移动），旧页快照保持静止透明，不重复计算背景
+      createPageBg(app, ar);
+      var from = type === 'pop' ? '-100%' : '100%';
+      app.style.willChange = 'transform';
       anims.push(app.animate([
-        { transform: 'translate3d(' + appFrom + 'px,0,0)' },
-        { transform: 'translate3d(' + appTo + 'px,0,0)' }
-      ], opts));
-      anims.push(snap.animate([
-        { transform: 'translate3d(' + snapFrom + 'px,0,0)' },
-        { transform: 'translate3d(' + snapTo + 'px,0,0)' }
+        { transform: 'translate3d(' + from + ',0,0)' },
+        { transform: 'translate3d(0,0,0)' }
       ], opts));
     } else {
-      // 主页面切换：不透明纯位移（轻微上移），禁止半透明淡入
+      // 主页面切换（无旧页叠加）：单页轻微横向位移
       app.style.zIndex = '18';
+      app.style.willChange = 'transform';
       anims.push(app.animate([
-        { transform: 'translate3d(0,9px,0)' },
+        { transform: 'translate3d(10px,0,0)' },
         { transform: 'translate3d(0,0,0)' }
       ], opts));
     }
   } catch (e) {
     if (snap && snap.parentNode) snap.parentNode.removeChild(snap);
-    app.classList.remove('is-transitioning');
-    root.classList.remove('page-transitioning');
+    finishActiveTransition();
     return;
   }
   transState.snap = snap || null;
   transState.anims = anims;
-  transState.timer = setTimeout(finishActiveTransition, PAGE_TRANS_MS + 34);
+  var done = function () { finishActiveTransition(); };
+  if (anims[0]) anims[0].onfinish = done;
+  transState.timer = setTimeout(done, PAGE_TRANS_MS + 40);
 }
 
 /* 底部导航选中高光胶囊：仅位移滑动（280ms，与页面转场同步），宽度直接设置不参与过渡 */
@@ -842,23 +831,19 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
 /* ==================== 左边缘右滑返回手势（跟手 + 松手判定返回或弹回） ==================== */
 (function initSwipeBackGesture() {
   var startX = 0, startY = 0, dx = 0, tracking = false, active = false;
-  var appEl = null, underlay = null, appBg = null, underlayBg = null, appRect = null, endTimer = 0;
+  var appEl = null, underlay = null, appBg = null, appRect = null, endTimer = 0;
   var EDGE = 26;
   function swipeTarget() {
     if (!(VIEW_DEPTH[state.view] > 0)) return '';
     return viewEnterFrom[state.view] || ({ detail: 'home', study: 'detail', account: 'me', backup: 'me', stats: 'me' })[state.view] || '';
   }
-  function removeBg(host, bg) {
-    if (bg && bg.parentNode) bg.parentNode.removeChild(bg);
-  }
   function cleanup() {
     clearTimeout(endTimer);
     document.documentElement.classList.remove('page-transitioning');
-    removeBg(appEl, appBg);
+    if (appBg && appBg.parentNode) appBg.parentNode.removeChild(appBg);
     appBg = null;
     if (underlay && underlay.parentNode) underlay.parentNode.removeChild(underlay);
     underlay = null;
-    underlayBg = null;
     if (appEl) {
       appEl.classList.remove('swiping');
       appEl.style.transition = '';
@@ -883,19 +868,16 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
     appEl.style.position = 'relative';
     appEl.style.zIndex = '18';
     appBg = createPageBg(appEl, appRect);
+    // 上一页预览固定在下方静止不动；只有当前页跟手指向右滑出，避免两页同时位移
     var u = document.createElement('div');
     u.className = 'app page-snapshot swipe-underlay';
     u.innerHTML = prevPageHtmlByView[state.view] || '';
     var st = u.querySelectorAll('.search-sticky, .select-bar, .study-top');
     for (var i = 0; i < st.length; i++) { st[i].style.position = 'static'; st[i].style.top = 'auto'; }
-    u.style.cssText = 'position:fixed;top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + r.height + 'px;overflow:hidden;pointer-events:none;margin:0;z-index:16;transform:translate3d(-25vw,0,0);will-change:transform;';
+    u.style.cssText = 'position:fixed;top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + r.height + 'px;overflow:hidden;pointer-events:none;margin:0;z-index:16;transform:none;background:transparent;';
     u.setAttribute('data-view', swipeTarget() || 'home');
     (pageScrollEl() || document.body).appendChild(u);
     underlay = u;
-    var w = VIEWPORT_W;
-    underlayBg = createPageBg(underlay, appRect);
-    underlayBg.style.transition = 'none';
-    underlayBg.style.transform = bgLayerTransform(appRect, -0.25 * w);
   }
   document.addEventListener('touchstart', function (e) {
     if (e.touches.length !== 1) return;
@@ -921,20 +903,16 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
       }
     }
     if (e.cancelable) e.preventDefault();
-    var w = window.innerWidth || 390;
+    var w = VIEWPORT_W || 390;
     dx = Math.max(0, Math.min(w, mx));
-    var ratio = dx / w;
     if (appEl) appEl.style.transform = 'translate3d(' + dx + 'px,0,0)';
     if (appBg) appBg.style.transform = bgLayerTransform(appRect, dx);
-    var ux = (-25 + 25 * ratio) * w / 100;
-    if (underlay) underlay.style.transform = 'translate3d(' + ux + 'px,0,0)';
-    if (underlayBg) underlayBg.style.transform = bgLayerTransform(appRect, ux);
   }, { passive: false });
   function finish() {
     if (!tracking) return;
     tracking = false;
     if (!active || !appEl) { cleanup(); return; }
-    var w = window.innerWidth || 390;
+    var w = VIEWPORT_W || 390;
     var shouldBack = dx > Math.min(110, w * 0.3);
     if (shouldBack) {
       var target = swipeTarget();
@@ -943,14 +921,6 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
       if (appBg) {
         appBg.style.transition = 'transform .2s cubic-bezier(.2,.7,.2,1)';
         appBg.style.transform = bgLayerTransform(appRect, w);
-      }
-      if (underlay) {
-        underlay.style.transition = 'transform .2s cubic-bezier(.2,.7,.2,1)';
-        underlay.style.transform = 'translate3d(0,0,0)';
-      }
-      if (underlayBg) {
-        underlayBg.style.transition = 'transform .2s cubic-bezier(.2,.7,.2,1)';
-        underlayBg.style.transform = bgLayerTransform(appRect, 0);
       }
       endTimer = setTimeout(function () {
         cleanup();
@@ -968,20 +938,13 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
         appBg.style.transition = 'transform .28s cubic-bezier(.2,1.1,.4,1)';
         appBg.style.transform = bgLayerTransform(appRect, 0);
       }
-      if (underlay) {
-        underlay.style.transition = 'transform .28s cubic-bezier(.2,1.1,.4,1)';
-        underlay.style.transform = 'translate3d(-25vw,0,0)';
-      }
-      if (underlayBg) {
-        underlayBg.style.transition = 'transform .28s cubic-bezier(.2,1.1,.4,1)';
-        underlayBg.style.transform = bgLayerTransform(appRect, -0.25 * w);
-      }
       endTimer = setTimeout(function () { cleanup(); }, 300);
     }
   }
   document.addEventListener('touchend', finish);
   document.addEventListener('touchcancel', finish);
 })();
+
 /* 词库分类标签横向滚动：右侧渐隐，提示还能继续往右滑 */
 function updateLibTabsFade() {
   var app = document.getElementById('app');
@@ -1045,7 +1008,7 @@ function libBodyInnerHtml(cur) {
       '<div class="book-icon">' + esc(cur.sub ? cur.sub.slice(0, 2) : 'MY') + '</div>' +
       '<div class="lib-meta-text">' +
         '<h3>' + esc(cur.name) + '</h3>' +
-        '<p>' + esc(cur.sub || '自建词库') + ' · 共 ' + st.total + ' 词 · 已掌握 ' + st.mastered + '（' + st.pct + '%）</p>' +
+        '<p>' + esc(cur.sub || '自建词库') + ' · 共 ' + st.total + ' 词 · 待背 ' + st.pending + ' · 已掌握 ' + st.mastered + '（' + st.pct + '%）</p>' +
         '<div class="progress-track"><i style="width:' + st.pct + '%"></i></div>' +
       '</div>' +
     '</div>' +
@@ -1115,12 +1078,15 @@ function switchLib(id) {
 
 /* ---------- 首页 ---------- */
 function viewHome() {
-  var due = totalDue(), mastered = totalMastered(), streak = calcStreak();
-  var totalBuiltin = BUILTIN_BOOKS.reduce(function (n, b) { return n + b.words.length; }, 0);
-  // 待背诵口径拆分：内置词库 + 自建词本（避免与「内置共 824 词」看起来矛盾）
-  var customDue = state.customBooks.reduce(function (n, b) { return n + dueItems(b.id, 'due').length; }, 0);
-  var builtinDue = Math.max(0, due - customDue);
-  var dueNote = state.customBooks.length ? '（内置 ' + builtinDue + ' + 自建 ' + customDue + '）' : '';
+  var mastered = totalMastered(), streak = calcStreak();
+  var totalBuiltin = BUILTIN_BOOKS.reduce(function (n, b) { return n + bookWordCount(b); }, 0);
+  // 口径统一：待背诵 = 内置待背 + 自建待背；自建词数 = 所有自建词本总词数之和（按词本累计，跨本不去重）
+  var builtinDue = BUILTIN_BOOKS.reduce(function (n, b) { return n + bookPendingCount(b); }, 0);
+  var customDue = state.customBooks.reduce(function (n, b) { return n + bookPendingCount(b); }, 0);
+  var due = builtinDue + customDue;
+  var customTotal = state.customBooks.reduce(function (n, b) { return n + bookWordCount(b); }, 0);
+  var customBooksCount = state.customBooks.length;
+  var dueNote = customBooksCount ? '（内置待背 ' + builtinDue + ' + 自建待背 ' + customDue + '）' : '（内置待背 ' + builtinDue + '）';
   var customHtml = state.customBooks.map(bookCardHtml).join('') ||
     '<div class="empty home-empty">还没有单词本，点击右上角「新建单词本」开始</div>';
 
@@ -1140,7 +1106,11 @@ function viewHome() {
   installTip +
   '<section class="section home-books">' +
     '<div class="section-head">' +
-      '<div><h2>我的单词本</h2><span class="sub"><span class="sub-line">待背诵 ' + due + dueNote + '</span><span class="sub-line">已掌握 ' + mastered + ' · 连续 ' + streak + ' 天</span></span></div>' +
+      '<div><h2>我的单词本</h2><span class="sub">' +
+        '<span class="sub-line">待背诵 ' + due + dueNote + '</span>' +
+        '<span class="sub-line">已掌握 ' + mastered + ' · 连续 ' + streak + ' 天</span>' +
+        (customBooksCount ? '<span class="sub-line">自建 ' + customBooksCount + ' 本共 ' + customTotal + ' 词（按词本累计）</span>' : '') +
+      '</span></div>' +
       '<button class="btn sm primary" data-action="create-book">＋ 新建单词本</button>' +
     '</div>' +
     '<div class="book-grid">' + customHtml + '</div>' +
@@ -1358,7 +1328,7 @@ function bookCardHtml(b) {
     '<button type="button" class="card-more" data-action="book-more" data-id="' + esc(b.id) + '" aria-label="更多操作">···</button>' +
     '<div class="book-icon">' + esc(b.sub ? b.sub.slice(0, 2) : 'MY') + '</div>' +
     '<h3>' + esc(b.name) + '</h3>' +
-    '<div class="sub">' + esc(b.sub || '自建词库') + ' · ' + st.total + ' 词</div>' +
+    '<div class="sub">' + esc(b.sub || '自建词库') + ' · 共 ' + st.total + ' 词 · 待背 ' + st.pending + '</div>' +
     '<div class="desc">' + esc(b.desc || '我的自定义词库') + '</div>' +
     '<div class="progress-track"><i style="width:' + st.pct + '%"></i></div>' +
     '<div class="pct"><span>已掌握 ' + st.mastered + ' / ' + st.total + '</span><span>' + st.pct + '%</span></div>' +
@@ -1373,16 +1343,18 @@ function viewDetail() {
   var st = bookStats(b.id);
   var custom = !b.builtin;
   var curGroup = getCurrentGroup(b.id);
+  var pendingAll = bookPendingCount(b);
+  var pendingScope = bookPendingCount(b, curGroup);
   return '' +
   '<section class="detail-head glass" style="--accent-color:' + esc(b.color || '#5B8DEF') + '">' +
     '<button class="back-btn" data-action="go-home">← 词库</button>' +
     '<div class="detail-title">' +
       '<h1>' + esc(b.name) + '</h1>' +
-      '<p>' + esc(b.sub || '自建词库') + ' · 共 ' + st.total + ' 个单词' + (custom ? ' · 可编辑' : '') + ' · 智能混合背诵</p>' +
+      '<p>' + esc(b.sub || '自建词库') + ' · 共 ' + st.total + ' 个单词 · 待背 ' + pendingAll + (curGroup !== 'all' ? ' · 当前分组待背 ' + pendingScope : '') + (custom ? ' · 可编辑' : '') + ' · 智能混合背诵</p>' +
       (custom ? '<div class="detail-admin"><button class="btn sm" data-action="edit-book">✎ 编辑词本</button><button class="btn sm danger" data-action="delete-book">删除词本</button></div>' : '') +
     '</div>' +
     '<div class="detail-actions" style="--accent:' + esc(b.color || '#5b8def') + '">' +
-      '<button class="btn primary" data-action="study" data-mode="due">开始背诵' + (dueItems(b.id, 'due', curGroup).length ? ' · ' + dueItems(b.id, 'due', curGroup).length : '') + '</button>' +
+      '<button class="btn primary" data-action="study" data-mode="due">开始背诵' + (pendingScope ? ' · 待背 ' + pendingScope : '') + '</button>' +
       '<button class="btn" data-action="study" data-mode="review">复习</button>' +
       '<button class="btn" data-action="download-book">↓ 下载词表</button>' +
       (custom ? '<button class="btn" data-action="import-words">' + ICONS.upload + ' 导入单词</button>' : '') +
@@ -1437,12 +1409,13 @@ function viewDetail() {
 }
 function groupsPanelHtml(b, cur) {
   var rows = '<div class="group-item' + (cur === 'all' ? ' active' : '') + '" data-action="select-group" data-group="all">' +
-    '<span class="gi-icon all">全</span><span class="gi-name">全部单词</span><span class="gi-count">' + b.words.length + ' 词</span>' +
+    '<span class="gi-icon all">全</span><span class="gi-name">全部单词</span><span class="gi-count">共 ' + b.words.length + ' 词 · 待背 ' + bookPendingCount(b) + '</span>' +
     '<button class="btn sm primary gi-study" data-action="study-group" data-group="all">背诵</button></div>';
   (b.groups || []).forEach(function (g) {
+    var gCount = wordsInGroup(b, g.id).length;
     rows += '<div class="group-item' + (cur === g.id ? ' active' : '') + '" data-action="select-group" data-group="' + esc(g.id) + '">' +
       '<span class="gi-icon">' + esc(String(g.name).slice(0, 1)) + '</span>' +
-      '<span class="gi-name">' + esc(g.name) + '</span><span class="gi-count">' + wordsInGroup(b, g.id).length + ' 词</span>' +
+      '<span class="gi-name">' + esc(g.name) + '</span><span class="gi-count">共 ' + gCount + ' 词 · 待背 ' + bookPendingCount(b, g.id) + '</span>' +
       '<button class="btn sm gi-study" data-action="study-group" data-group="' + esc(g.id) + '">背诵</button></div>';
   });
   return '<section class="panel groups-panel">' +
@@ -1656,10 +1629,7 @@ function pickWordGroup(key, gid) {
   if (!changed) return;
   lsSet(KEYS.custom, state.customBooks);
   haptic(10);
-  var list = $('#wordList');
-  var keep = list ? list.scrollTop : 0;
-  renderWordList();
-  if (list) list.scrollTop = keep;
+  refreshDetailKeepListScroll();
   var gname = groupOf(b, gid);
   toast('已移入「' + (gname ? gname.name : '分组') + '」');
 }
@@ -1717,6 +1687,14 @@ function renderWordList() {
   }
   updateSearchMeta(b);
   updateSelectBar();
+}
+/* 详情页数字联动刷新：删除单词 / 移动分组后，标题总词数、待背数、分组计数一起更新 */
+function refreshDetailKeepListScroll() {
+  var list = $('#wordList');
+  var top = list ? list.scrollTop : 0;
+  render(true);
+  var list2 = $('#wordList');
+  if (list2) list2.scrollTop = top;
 }
 /* ---------- 单词多选 / 批量分组 ---------- */
 function selectedKeysInBook(b) {
@@ -2892,7 +2870,7 @@ function studyCompleteHtml(s) {
       '<div><div class="n">' + rate + '%</div><div class="l">正确率</div></div>' +
     '</div>' +
     '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">' +
-      (nextDue ? '<button class="btn primary" data-action="study" data-mode="due" data-book="' + esc(s.bookId) + '">继续背诵（' + nextDue + '）</button>' :
+      (nextDue ? '<button class="btn primary" data-action="study" data-mode="due" data-book="' + esc(s.bookId) + '">继续背诵 · 待背 ' + nextDue + '</button>' :
         (reviewLeft ? '<button class="btn primary" data-action="study" data-mode="review" data-book="' + esc(s.bookId) + '">继续复习已学单词</button>' : '')) +
       '<button class="btn" data-action="go-book" data-id="' + esc(s.bookId) + '">返回词库详情</button>' +
       '<button class="btn ghost" data-action="go-home">回到首页</button>' +
@@ -5139,6 +5117,13 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.3.25', code: 44, date: '2026-12-23', notes: [
+    '重做页面转场：只移动新页面（translateX 280ms），旧页面完全静止并在滑入完成后立即移除；禁止 opacity 交叉淡入、scale 缩放与 filter 动画，新页面用不透明背景覆盖旧页，任意一帧不再出现两页文字重叠',
+    '转场性能：动画期间关闭内容区所有元素的 backdrop-filter 实时模糊与阴影，卡片改为半透明纯色背景，暂停背景光斑与光泽动画，避免双倍模糊计算掉帧',
+    '统一数字口径：单词本词数 = 本内实际总词数；待背 / 开始背诵 = 本内未掌握词数（不含已掌握）；首页待背诵 = 内置待背 + 自建待背；首页自建词数 = 所有自建词本词数之和（按词本累计，同一个词在不同词本分别计数）',
+    '界面统一标注「共 X 词 · 待背 Y」：首页卡片、首页统计、词库选择器、详情页标题、开始背诵按钮、分组列表、学习完成页全部使用同一套统计函数',
+    '修复删除单个单词、单词行内移动分组后，详情标题总词数、待背数和分组计数不实时刷新的问题'
+  ] },
   { v: '1.3.24', code: 43, date: '2026-12-23', notes: [
     '合并发布上一版全部更新：页面转场颜色闪烁与卡顿修复（顶栏/底栏固定、背景恒色、纯位移 280ms、旧页快照复用、转场关模糊）',
     '在线词典补充本地优先：联网前先做词形还原与基于 ECDICT 的拼写纠正；本地能解决的不再联网',
@@ -6135,7 +6120,7 @@ document.addEventListener('click', function (e) {
     pendingDeleteWordKey = null;
     lsSet(KEYS.custom, state.customBooks);
     closeModal();
-    renderWordList();
+    refreshDetailKeepListScroll();
     haptic([12, 30, 18]);
     toast('已删除单词');
     return;
@@ -6289,7 +6274,7 @@ document.addEventListener('change', function (e) {
       gb.words.forEach(function (w) { if (wordKey(w) === wk) w.groupId = e.target.value; });
       lsSet(KEYS.custom, state.customBooks);
       haptic(10);
-      renderWordList();
+      refreshDetailKeepListScroll();
       var gname = groupOf(gb, e.target.value);
       toast('已移入「' + (gname ? gname.name : '分组') + '」');
     }
@@ -6671,7 +6656,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 43, APP_VERSION_NAME = '1.3.24';
+var APP_VERSION_CODE = 44, APP_VERSION_NAME = '1.3.25';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {

@@ -659,7 +659,7 @@ button:focus, a:focus, [data-action]:focus, .book-card:focus, .group-item:focus 
   .lp-grid { grid-template-columns: 1fr; }
   .lib-actions .btn { flex: 1; min-width: 120px; }
   .group-item { padding: 10px; gap: 7px; }
-  .gi-count { display: none; }
+  .gi-count { display: inline; font-size: 10px; letter-spacing: -0.01em; }
   :root { --blur: 16px; }
   body { background-attachment: scroll; }
   .topbar { top: calc(env(safe-area-inset-top, 0px) + var(--statusbar-h, 0px) + 8px); }

@@ -35,6 +35,7 @@
   --blur: 22px;
   --radius: 24px;
   --modal-solid: rgba(250, 250, 251, 0.98);
+  --transition-card-bg: rgba(255, 255, 255, 0.78);
   /* 全站唯一不透明页面背景（html 画布固定层；转场期间背景层完全不动，避免变灰/透底） */
   --page-solid-bg:
     radial-gradient(820px 640px at 10% -8%, rgba(0, 0, 0, 0.16) 0%, transparent 66%),
@@ -92,6 +93,7 @@
   --success: #5fa583;
   --warning: #9a9a9e;
   --modal-solid: rgba(18, 18, 20, 0.98);
+  --transition-card-bg: rgba(30, 30, 34, 0.78);
   --page-solid-bg:
     radial-gradient(880px 640px at 14% -6%, rgba(255, 255, 255, 0.10) 0%, transparent 62%),
     radial-gradient(820px 600px at 96% 102%, rgba(255, 255, 255, 0.07) 0%, transparent 60%),
@@ -1402,7 +1404,7 @@ h1, h2, h3 { letter-spacing: -0.028em; }
 [data-view="home"] .home-books .section-head { flex-wrap: nowrap; align-items: flex-start; gap: 12px; }
 [data-view="home"] .home-books .section-head > div { flex: 1; min-width: 0; }
 [data-view="home"] .home-books .section-head > .btn { flex: none; }
-[data-view="home"] .home-books .section-head .sub-line { display: block; white-space: nowrap; }
+[data-view="home"] .home-books .section-head .sub-line { display: block; white-space: normal; line-height: 1.5; }
 [data-view="home"] .home-books .section-head .sub-line + .sub-line { margin-top: 3px; }
 [data-view="home"] .section-head h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.035em; }
 [data-view="home"] .section-head .sub { font-size: 13px; color: var(--muted); font-weight: 500; }
@@ -1887,11 +1889,11 @@ html[data-theme="dark"].has-wallpaper [data-view="backup"] .glass {
 .sheet .update-notes { margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: var(--chip); border: 1px solid var(--line); max-height: 34vh; overflow-y: auto; }
 
 /* ============================================================
-   统一页面转场（纯位移 · 280ms · 背景固定不动）
-   - 背景画在 html 固定画布上（不透明），转场时页面层完全透明，只移动内容
-   - 推入：新页从右滑入，旧页快照轻微左移 25vw；返回反向
-   - 全程无 opacity 交叉淡入、无 brightness 压暗、无 filter 动画
-   - 转场期间临时关闭玻璃毛玻璃与阴影，降低合成层开销
+   统一页面转场（纯位移 · 280ms · 旧页静止 · 新页不透明覆盖）
+   - 旧页快照固定不动，不做动画、不淡出、不缩放；新页在上层从侧边滑入，完成后旧页立即移除
+   - 新页带唯一的不透明背景层（随页面移动，结束时与 html 固定画布逐像素对齐）
+   - 全程只动 translateX；禁止 opacity 交叉淡入、scale 与 filter 动画
+   - 转场期间关闭所有内容区 backdrop-filter 与阴影，卡片改半透明纯色背景，隐藏背景光斑
    ============================================================ */
 .page-snapshot,
 .page-snapshot * {
@@ -1908,26 +1910,25 @@ html[data-theme="dark"].has-wallpaper [data-view="backup"] .glass {
   border-radius: 0;
   box-shadow: none !important;
   contain: layout paint style;
-  will-change: transform;
+  transform: none !important;
+  will-change: auto;
   backface-visibility: hidden;
   animation: none !important;
   filter: none !important;
 }
-/* 转场页面内部的不透明背景层：反向位移保持与固定画布逐像素对齐，
-   由父级 overflow:hidden 裁成随页面滑动的「不透明窗口」，既挡住旧页文字又不闪色 */
+/* 新页不透明背景层：随移动页面一起滑动，动画结束后与固定画布完全对齐 */
 .page-bg {
   position: absolute;
   top: 0; left: 0;
   width: 100vw;
   height: 100vh;
+  height: var(--page-h, 100vh);
   z-index: -1;
   pointer-events: none;
   background: var(--page-layer-bg);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  will-change: transform;
-  backface-visibility: hidden;
 }
 .app.is-transitioning,
 .app.swiping {
@@ -1941,24 +1942,33 @@ body:not(.on-study) .app.is-transitioning { min-height: var(--page-h, 100vh); }
 html.page-transitioning body { transition: none !important; }
 html.page-transitioning .topbar,
 html.page-transitioning .topbar * { transition: none !important; animation: none !important; }
-/* 转场期间：内容区（新页 + 旧页快照）玻璃关闭实时模糊、简化阴影；顶栏/底部导航不受影响 */
-:is(.page-snapshot .glass, .page-snapshot .book-card, .page-snapshot .stat-box, .page-snapshot .panel,
-  .page-snapshot .chart-wrap, .page-snapshot .data-link, .page-snapshot .lib-switch,
-  .page-snapshot .detail-head, .page-snapshot .search-sticky, .page-snapshot .fc-face,
-  .page-snapshot .complete, .page-snapshot .lib-preview, .page-snapshot .btn,
-  .page-snapshot .icon-btn, .page-snapshot .mini-btn, .page-snapshot .add-card,
-  .page-snapshot .lib-tab, .page-snapshot .pub-card, .page-snapshot .study-card,
-  .page-snapshot .choice-opt, .page-snapshot .study-speak, .page-snapshot .fb-speak,
-  .page-snapshot .group-pick, .page-snapshot .me-head, .page-snapshot .me-stats,
-  .page-snapshot .me-list, .page-snapshot .me-card,
-  .app.is-transitioning :is(.glass, .book-card, .stat-box, .panel, .chart-wrap, .data-link, .lib-switch,
-    .detail-head, .search-sticky, .fc-face, .complete, .lib-preview, .btn, .icon-btn, .mini-btn,
-    .add-card, .lib-tab, .pub-card, .study-card, .choice-opt, .study-speak, .fb-speak,
-    .group-pick, .me-head, .me-stats, .me-list, .me-card),
-  .app.swiping :is(.glass, .book-card, .stat-box, .panel, .chart-wrap, .data-link, .lib-switch,
-    .detail-head, .search-sticky, .fc-face, .complete, .lib-preview, .btn, .icon-btn, .mini-btn,
-    .add-card, .lib-tab, .pub-card, .study-card, .choice-opt, .study-speak, .fb-speak,
-    .group-pick, .me-head, .me-stats, .me-list, .me-card)) {
+/* 动画期间隐藏背景光斑、关闭全部内容区实时模糊与阴影（含图标等小元素），避免双倍模糊与逐帧重绘 */
+html.page-transitioning .bg-orbs, html.page-transitioning .bg-orbs * { animation: none !important; }
+html.page-transitioning .app *,
+html.page-transitioning .page-snapshot * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+html.page-transitioning .app::before,
+html.page-transitioning .app::after,
+html.page-transitioning .flashcard::before,
+html.page-transitioning .book-card::before { display: none !important; background: none !important; }
+/* 卡片/玻璃容器在转场期间改用半透明纯色背景，去掉大面积渐变与噪点层 */
+html.page-transitioning .app :is(.glass, .book-card, .stat-box, .panel, .chart-wrap, .data-link,
+  .lib-switch, .detail-head, .search-sticky, .fc-face, .complete, .lib-preview,
+  .me-head, .me-stats, .me-list, .me-card, .dict-status, .study-card, .choice-opt,
+  .add-card, .lib-tab, .pub-card, .group-item, .group-pick, .sheet, .modal),
+html.page-transitioning .page-snapshot :is(.glass, .book-card, .stat-box, .panel, .chart-wrap, .data-link,
+  .lib-switch, .detail-head, .search-sticky, .fc-face, .complete, .lib-preview,
+  .me-head, .me-stats, .me-list, .me-card, .dict-status, .study-card, .choice-opt,
+  .add-card, .lib-tab, .pub-card, .group-item, .group-pick, .sheet, .modal) {
+  background-image: none !important;
+  background-color: var(--transition-card-bg) !important;
+  border-color: var(--line) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   box-shadow: none !important;
