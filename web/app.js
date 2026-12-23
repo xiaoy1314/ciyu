@@ -5139,6 +5139,14 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.3.24', code: 43, date: '2026-12-23', notes: [
+    '合并发布上一版全部更新：页面转场颜色闪烁与卡顿修复（顶栏/底栏固定、背景恒色、纯位移 280ms、旧页快照复用、转场关模糊）',
+    '在线词典补充本地优先：联网前先做词形还原与基于 ECDICT 的拼写纠正；本地能解决的不再联网',
+    '新增本地词典缓存：联网结果永久复用，查不到负缓存 30 天，同一单词同设备只查询一次；相似度不足的在线结果只作为候选由用户确认',
+    '联网只发送单个英文单词，限制并发 3、单请求 3 秒超时、失败最多重试 2 次且间隔递增；导入不阻塞，未命中词标记「释义待补充」后台补齐并自动更新，离线队列恢复网络后自动继续',
+    '版本号升至 1.3.24（versionCode 43），避免合并发布后旧版 1.3.23 / 42 因版本号相同收不到更新推送',
+    '浏览器 / 桌面端版本检查改为携带 sharecode 请求版本清单，避免无 Cookie 时被拦截导致静默失败'
+  ] },
   { v: '1.3.23', code: 42, date: '2026-12-23', notes: [
     '顶栏与底部导航改为独立固定层，不参与页面转场；「词宇」Logo 与文字颜色全视图统一、转场全程不变，不再重复渲染',
     '背景统一为固定不透明画布，转场页面层使用同色不透明背景层并随页面位移裁切，切换全程背景颜色不变、不露底、不重影',
@@ -6663,7 +6671,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 42, APP_VERSION_NAME = '1.3.23';
+var APP_VERSION_CODE = 43, APP_VERSION_NAME = '1.3.24';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
@@ -6717,7 +6725,7 @@ function checkForUpdate(force) {
     return;
   }
   try {
-    fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+    fetch('version.json?sharecode=' + UPDATE_SHARE_CODE + '&t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       return r.ok ? r.json() : null;
     }).then(handle).catch(function () { if (force) toast('检查更新失败，请检查网络'); });
   } catch (e) {}
