@@ -561,7 +561,10 @@ function addDaily(known) {
 /* ==================== 渲染入口 ==================== */
 var lastRenderedView = null;
 /* 视图层级：用于判断页面切换是「推入」（进入更深的层级）还是「返回」 */
-var VIEW_DEPTH = { home: 0, library: 0, stats: 0, detail: 1, study: 2 };
+var VIEW_DEPTH = { home: 0, library: 0, stats: 0, me: 0, detail: 1, study: 2, account: 1, backup: 1 };
+/* 底部导航页签顺序（用于切换方向与滚动位置记忆） */
+var TAB_ORDER = { home: 0, library: 1, me: 2 };
+var viewScrollMem = {}, pendingScrollRestore = null;
 
 /* 旧页面快照（转场期间临时克隆旧页面视觉，用于「向后退 + 压暗」）
    注意：需要挂在 #pageScroll 内部（与 #app 同一 stacking context），否则会被
@@ -613,6 +616,9 @@ function render(preserveScroll) {
   else if (state.view === 'detail') app.innerHTML = viewDetail();
   else if (state.view === 'study') app.innerHTML = viewStudy();
   else if (state.view === 'stats') app.innerHTML = viewStats();
+  else if (state.view === 'me') app.innerHTML = viewMe();
+  else if (state.view === 'account') app.innerHTML = viewAccount();
+  else if (state.view === 'backup') app.innerHTML = viewBackup();
   if (state.view === 'detail') { updateSearchMeta(getBook(state.bookId)); updateSelectBar(); }
   if (state.view === 'library') loadPublicPacks();
   $$('.nav-btn').forEach(function (b) {
@@ -621,11 +627,12 @@ function render(preserveScroll) {
   });
   var bn = $('#bottomNav');
   if (bn) {
-    var showBottom = state.view === 'home' || state.view === 'library';
+    var showBottom = state.view === 'home' || state.view === 'library' || state.view === 'me';
     bn.classList.toggle('hidden', !showBottom);
     $$('.bn-item', bn).forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-page') === state.view);
     });
+    updateBottomNavIndicator();
   }
   if (state.view !== 'detail') { state.selectMode = false; state.selectedKeys = {}; }
   document.body.setAttribute('data-view', state.view);
@@ -655,16 +662,31 @@ function render(preserveScroll) {
       };
       transSnap.addEventListener('animationend', donePop, { once: true });
       setTimeout(donePop, 380);
-    } else if ((prevView === 'home' && state.view === 'library') || (prevView === 'library' && state.view === 'home')) {
-      app.classList.add(state.view === 'library' ? 'page-in-right' : 'page-in-left');
+    } else if (TAB_ORDER[prevView] != null && TAB_ORDER[state.view] != null) {
+      app.classList.add(TAB_ORDER[state.view] > TAB_ORDER[prevView] ? 'page-in-right' : 'page-in-left');
     } else {
       app.classList.add('view-enter');
     }
   }
   if (preserveScroll) setPageScrollY(savedY);
+  else if (pendingScrollRestore != null) { setPageScrollY(pendingScrollRestore); pendingScrollRestore = null; }
   else setPageScrollY(0);
   updateLibTabsFade();
+  updateBottomNavIndicator();
 }
+/* 底部导航选中高光胶囊：平滑滑动到当前选中项 */
+function updateBottomNavIndicator(instant) {
+  var bn = document.getElementById('bottomNav');
+  if (!bn) return;
+  var ind = bn.querySelector('.bn-ind');
+  var act = bn.querySelector('.bn-item.active');
+  if (!ind || !act || !act.offsetWidth) return;
+  if (instant) ind.classList.add('no-anim');
+  ind.style.width = act.offsetWidth + 'px';
+  ind.style.transform = 'translateX(' + act.offsetLeft + 'px)';
+  if (instant) { void ind.offsetWidth; ind.classList.remove('no-anim'); }
+}
+window.addEventListener('resize', function () { updateBottomNavIndicator(true); });
 /* 词库分类标签横向滚动：右侧渐隐，提示还能继续往右滑 */
 function updateLibTabsFade() {
   var el = document.querySelector('.lib-tabs');
@@ -676,11 +698,14 @@ document.addEventListener('scroll', function (e) {
   if (e.target && e.target.classList && e.target.classList.contains('lib-tabs')) updateLibTabsFade();
 }, true);
 function switchPage(page) {
-  if (page !== 'home' && page !== 'library') return;
+  if (TAB_ORDER[page] == null) return;
   if (state.view === page) return;
   if (page === 'library') loadPublicPacks();
+  if (TAB_ORDER[state.view] != null) viewScrollMem[state.view] = getPageScrollY();
   state.view = page;
   state.search = '';
+  pendingScrollRestore = (viewScrollMem[page] != null) ? viewScrollMem[page] : 0;
+  hapticOnce(6);
   render();
 }
 
@@ -1463,9 +1488,13 @@ function deleteWordModal(key) {
   var w = b.words.filter(function (x) { return wordKey(x) === key; })[0];
   if (!w) return;
   pendingDeleteWordKey = key;
-  openModal(modalHead('删除单词', '将删除「' + esc(w.word) + '」及其学习进度，此操作不可撤销。') +
-    '<div class="modal-actions"><button class="btn ghost" data-action="close-modal">取消</button>' +
-    '<button class="btn danger" data-action="confirm-delete-word">确认删除</button></div>');
+  openSheet(
+    '<div class="sheet-title">删除单词</div>' +
+    '<div class="sheet-sub">将删除「' + esc(w.word) + '」及其学习进度，删除后无法恢复。</div>' +
+    '<div class="sheet-actions">' +
+      '<button class="sheet-btn danger" data-action="confirm-delete-word">确认删除</button>' +
+    '</div>' +
+    '<button class="sheet-btn cancel" data-action="close-modal">取消</button>');
 }
 function deleteSelectedModal() {
   var b = getBook(state.bookId);
@@ -1473,9 +1502,13 @@ function deleteSelectedModal() {
   var keys = selectedKeysInBook(b);
   if (!keys.length) { toast('请先选择要删除的单词'); return; }
   pendingDeleteKeys = keys.slice();
-  openModal(modalHead('删除所选单词', '将删除选中的 ' + keys.length + ' 个单词及其学习进度，此操作不可撤销。') +
-    '<div class="modal-actions"><button class="btn ghost" data-action="close-modal">取消</button>' +
-    '<button class="btn danger" data-action="confirm-delete-selected">确认删除（' + keys.length + ' 词）</button></div>');
+  openSheet(
+    '<div class="sheet-title">删除所选单词</div>' +
+    '<div class="sheet-sub">将删除选中的 ' + keys.length + ' 个单词及其学习进度，删除后无法恢复。</div>' +
+    '<div class="sheet-actions">' +
+      '<button class="sheet-btn danger" data-action="confirm-delete-selected">确认删除（' + keys.length + ' 词）</button>' +
+    '</div>' +
+    '<button class="sheet-btn cancel" data-action="close-modal">取消</button>');
 }
 function moveSelectedModal() {
   var b = getBook(state.bookId);
@@ -2157,12 +2190,12 @@ function maybeAskAudioQuiz(s) {
   if ((s.audioWrongStreak || 0) < 2) return;
   if (getStudyPrefs().audioQuiz === false) return;
   s.audioAsked = true;
-  openModal(modalHead('是否不便听音频？', '你已经连续两次没听对听音题了。') +
-    '<div class="about-sec"><p>如果你现在不方便听声音，可以选择「是」：之后不再推送「听音选词 / 听音默写」，巩固题改用「看义写词」等文字题型。</p>' +
-    '<p>之后随时可以在「设置 → 听音题目」里重新开启。</p></div>' +
-    '<div class="modal-actions">' +
-      '<button class="btn ghost" data-action="audio-ask-no">不是，继续</button>' +
-      '<button class="btn primary" data-action="audio-ask-yes">是，不推听音题</button>' +
+  openSheet(
+    '<div class="sheet-title">是否不便听音频？</div>' +
+    '<div class="sheet-sub">你已经连续两次没听对听音题了。如果不方便听声音，可以选择「是」：之后不再推送听音选词 / 听音默写，巩固题改用「看义写词」等文字题型；随时可在「设置 → 听音题目」重新开启。</div>' +
+    '<div class="sheet-actions">' +
+      '<button class="sheet-btn primary" data-action="audio-ask-yes">是，不推听音题</button>' +
+      '<button class="sheet-btn" data-action="audio-ask-no">不是，继续</button>' +
     '</div>');
 }
 function startStudy(bookId, mode, groupId) {
@@ -2917,17 +2950,71 @@ function viewStats() {
 
 /* ==================== 弹窗 ==================== */
 var modalOpenScrollY = 0, pendingDeleteBookId = null, pendingDeleteKey = null, pendingDeleteWordKey = null, pendingDeleteKeys = null;
+var modalOpenView = '', sheetCloseTimer = 0;
 function openModal(html) {
+  clearTimeout(sheetCloseTimer);
   var already = document.body.classList.contains('modal-open');
   if (!already) {
     modalOpenScrollY = getPageScrollY();
   }
+  modalOpenView = state.view;
   document.body.classList.add('modal-open');
   $('#modalRoot').innerHTML = '<div class="overlay" id="overlay"><div class="modal">' + html + '</div></div>';
   lastVvh = -1; lastVvt = -1;
   if (typeof updateViewportVars === 'function') updateViewportVars();
 }
-function closeModal() {
+/* ---------- iOS 风格底部弹出菜单（bottom sheet）：弹性滑入 / 可拖拽下滑关闭 ---------- */
+function openSheet(html) {
+  clearTimeout(sheetCloseTimer);
+  var already = document.body.classList.contains('modal-open');
+  if (!already) {
+    modalOpenScrollY = getPageScrollY();
+  }
+  modalOpenView = state.view;
+  document.body.classList.add('modal-open');
+  $('#modalRoot').innerHTML = '<div class="overlay sheet-overlay" id="overlay"><div class="sheet" id="sheet">' +
+    '<div class="sheet-grip" aria-hidden="true"></div>' + html + '</div></div>';
+  lastVvh = -1; lastVvt = -1;
+  if (typeof updateViewportVars === 'function') updateViewportVars();
+  var sheet = $('#sheet');
+  if (sheet) {
+    void sheet.offsetWidth; // 先以 translateY(100%) 落位，再加 .open 触发弹性滑入
+    sheet.classList.add('open');
+    bindSheetDrag(sheet);
+  }
+  hapticOnce(8);
+}
+function bindSheetDrag(sheet) {
+  var startY = 0, dy = 0, dragging = false;
+  sheet.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button, a, input, textarea, select')) return;
+    dragging = true; startY = e.clientY; dy = 0;
+    sheet.classList.add('dragging');
+    try { sheet.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  sheet.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    dy = Math.max(0, e.clientY - startY);
+    sheet.style.transform = 'translateY(' + dy + 'px)';
+  });
+  var finish = function (e) {
+    if (!dragging) return;
+    dragging = false;
+    sheet.classList.remove('dragging');
+    sheet.style.transform = '';
+    var h = sheet.getBoundingClientRect().height || 1;
+    if (dy > Math.min(110, h * 0.26)) {
+      closeModal();
+    } else {
+      sheet.classList.add('snap-back');
+      setTimeout(function () { sheet.classList.remove('snap-back'); }, 300);
+    }
+  };
+  sheet.addEventListener('pointerup', finish);
+  sheet.addEventListener('pointercancel', finish);
+}
+function cleanupModalDom() {
+  clearTimeout(sheetCloseTimer);
   var wasOpen = document.body.classList.contains('modal-open');
   $('#modalRoot').innerHTML = '';
   document.body.classList.remove('modal-open');
@@ -2937,10 +3024,26 @@ function closeModal() {
     document.documentElement.style.removeProperty('--vvh');
     document.documentElement.style.removeProperty('--vvt');
   } catch (e) {}
-  if (wasOpen) setPageScrollY(modalOpenScrollY);
+  if (wasOpen && modalOpenView === state.view) setPageScrollY(modalOpenScrollY);
   if (typeof syncViewportVars === 'function') syncViewportVars();
   // 关闭弹窗后，底部导航高亮回到当前视图
   $$('.bn-item').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-page') === state.view); });
+}
+function closeModal() {
+  var root = $('#modalRoot');
+  var sheet = root ? root.querySelector('.sheet') : null;
+  if (sheet && !sheet.classList.contains('closing')) {
+    // 底部菜单：反向滑出约 200ms 后再清理
+    sheet.classList.remove('open');
+    sheet.classList.add('closing');
+    var ov = root.querySelector('.overlay');
+    if (ov) ov.classList.add('closing');
+    hapticOnce(6);
+    clearTimeout(sheetCloseTimer);
+    sheetCloseTimer = setTimeout(cleanupModalDom, 210);
+    return;
+  }
+  cleanupModalDom();
 }
 
 function modalHead(title, desc) {
@@ -3838,6 +3941,85 @@ function updateUserBadge() {
   var btn = $('#userBtn');
   if (btn && u) btn.title = '账号与数据：' + u.name;
 }
+/* ==================== 个人中心（「我的」页面） ==================== */
+var ME_ICONS = {
+  stats: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.03 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09c0 .68.41 1.3 1.03 1.56a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01c.26.62.88 1.03 1.56 1.03H21a2 2 0 1 1 0 4h-.09c-.68 0-1.3.41-1.56 1.03Z"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.6-3.4 4.4-5 7.5-5s5.9 1.6 7.5 5"/></svg>',
+  backup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg>'
+};
+function meRow(action, icon, label, extra) {
+  return '<button type="button" class="me-row" data-action="' + action + '">' +
+    '<span class="me-ico">' + ME_ICONS[icon] + '</span>' +
+    '<span class="me-row-label">' + label + '</span>' +
+    (extra || '') +
+    '<svg class="me-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>' +
+  '</button>';
+}
+function viewMe() {
+  var u = currentUser();
+  var name = (u && u.name) ? u.name : '我';
+  var initial = String(name).trim().charAt(0) || '我';
+  return '<section class="section me-page">' +
+    '<div class="me-head glass">' +
+      '<div class="me-avatar">' + esc(initial) + '</div>' +
+      '<div class="me-info"><h2>' + esc(name) + '</h2><span class="me-badge">当前账号</span></div>' +
+    '</div>' +
+    '<div class="me-stats glass">' +
+      '<div class="me-stat"><div class="n">' + calcStreak() + '</div><div class="l">连续打卡</div></div>' +
+      '<div class="me-stat"><div class="n">' + totalMastered() + '</div><div class="l">已掌握</div></div>' +
+      '<div class="me-stat"><div class="n">' + totalDue() + '</div><div class="l">待背诵</div></div>' +
+    '</div>' +
+    '<div class="me-list glass">' +
+      meRow('go-stats', 'stats', '学习记录') +
+      meRow('open-settings', 'settings', '设置') +
+      meRow('go-account', 'user', '账号管理') +
+      meRow('go-backup', 'backup', '数据备份') +
+      meRow('open-about', 'doc', '声明') +
+    '</div>' +
+    '<div class="me-ver">词宇 v' + APP_VERSION_NAME + '</div>' +
+  '</section>';
+}
+function viewAccount() {
+  var cur = state.activeUserId;
+  var rows = (state.users || []).map(function (u) {
+    var active = u.id === cur;
+    var initial = String(u.name || '我').trim().charAt(0) || '我';
+    return '<div class="user-row' + (active ? ' active' : '') + '">' +
+      '<span class="user-ava">' + esc(initial) + '</span>' +
+      '<span class="user-name">' + esc(u.name) + (active ? '<em>当前账号</em>' : '') + '</span>' +
+      (active ? '<span class="user-tag">使用中</span>' :
+        '<button class="btn sm" data-action="switch-user" data-id="' + esc(u.id) + '">切换</button>' +
+        '<button class="btn sm danger" data-action="delete-user" data-id="' + esc(u.id) + '">删除</button>') +
+    '</div>';
+  }).join('');
+  return '<section class="section">' +
+    '<div class="section-head"><div><h2>账号管理</h2><span class="sub">每个账号的单词本、学习进度与设置独立保存</span></div>' +
+      '<button class="btn sm" data-action="go-me">← 返回</button></div>' +
+    '<div class="glass me-card">' +
+      '<div class="user-list">' + rows + '</div>' +
+      '<div class="field" style="margin-top:16px"><label>新建账号</label>' +
+        '<div class="inline-add"><input id="newUserName" placeholder="输入用户名，例如：小明" maxlength="20" />' +
+        '<button class="btn sm primary" data-action="add-user">新建并切换</button></div></div>' +
+    '</div>' +
+  '</section>';
+}
+function viewBackup() {
+  var appEnv = isAppEnv();
+  return '<section class="section">' +
+    '<div class="section-head"><div><h2>数据备份</h2><span class="sub">导出或导入当前账号的备份文件</span></div>' +
+      '<button class="btn sm" data-action="go-me">← 返回</button></div>' +
+    '<div class="glass me-card me-backup">' +
+      meRow('export-data', 'backup', '导出当前账号数据', '<span class="me-row-note">JSON 备份文件</span>') +
+      meRow('pick-import-data', 'backup', '导入备份恢复', '<span class="me-row-note">选择备份文件</span>') +
+      '<input type="file" id="userImportInput" accept=".json,application/json" hidden />' +
+    '</div>' +
+    (appEnv ? '' : '<div class="me-extra">' +
+      '<button class="btn sm" data-action="install-app">安装到桌面</button>' +
+      '<a class="btn sm" href="app.html' + esc(location.search || '') + '" style="text-decoration:none">下载 App</a></div>') +
+  '</section>';
+}
 function usersModal() {
   var cur = state.activeUserId;
   var rows = (state.users || []).map(function (u) {
@@ -3904,6 +4086,11 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.3.21', code: 40, date: '2026-12-23', notes: [
+    '「管理单词本」等操作与确认弹窗改为 iOS 风格底部弹出菜单：弹性滑入、遮罩渐显并模糊背景、支持下滑拖拽关闭、弹出与关闭带轻微震动',
+    '「我的」改为正式页面：头像与账号信息、学习统计卡片、学习记录 / 设置 / 账号管理 / 数据备份 / 声明列表行，账号管理与数据备份为独立子页面，图标统一为黑白线条图标',
+    '底部导航切换动画：选中高光胶囊弹性滑动、选中项图标放大、页面淡入滑入过渡、切换轻微震动，并保留各页面的滚动位置'
+  ] },
   { v: '1.3.20', code: 39, date: '2026-12-23', notes: [
     '首页 / 词库页视觉升级为 Liquid Glass 黑白灰规范：白到浅灰渐变与灰光斑、半透明毛玻璃卡片（高光描边、顶部光泽、24dp 圆角）',
     '导航精简：顶栏只保留 Logo 与深色模式按钮；底部改为「背诵 / 词库 / 我的」三项，学习记录移入个人中心',
@@ -4179,20 +4366,34 @@ function editWordModal(key) {
 function bookMoreModal(bookId) {
   var b = getBook(bookId);
   if (!b || b.builtin) return;
-  openModal(modalHead('管理「' + esc(b.name) + '」', '删除后该单词本及全部单词、学习进度将一并移除，无法恢复。') +
-    '<div class="card-menu-actions">' +
-      '<button class="btn" data-action="edit-book" data-id="' + esc(b.id) + '">✎ 编辑单词本</button>' +
-      '<button class="btn danger" data-action="delete-book" data-id="' + esc(b.id) + '">删除单词本</button>' +
+  openSheet(
+    '<div class="sheet-title">' + esc(b.name) + '</div>' +
+    '<div class="sheet-sub">管理这个单词本</div>' +
+    '<div class="sheet-actions">' +
+      '<button class="sheet-btn" data-action="edit-book" data-id="' + esc(b.id) + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' +
+        '<span>编辑单词本</span></button>' +
+      '<button class="sheet-btn danger" data-action="delete-book" data-id="' + esc(b.id) + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg>' +
+        '<span>删除单词本</span></button>' +
     '</div>' +
-    '<div class="modal-actions"><button class="btn primary" data-action="close-modal">取消</button></div>');
+    '<button class="sheet-btn cancel" data-action="close-modal">取消</button>'
+  );
 }
 function deleteBookModal(bookId) {
   var b = getBook(bookId || state.bookId);
   if (!b || b.builtin) return;
   pendingDeleteBookId = b.id;
-  openModal(modalHead('删除单词本', '将删除「' + esc(b.name) + '」及其全部单词，此操作不可撤销。') +
-    '<div class="modal-actions"><button class="btn ghost" data-action="close-modal">取消</button>' +
-    '<button class="btn danger" data-action="confirm-delete">确认删除</button></div>');
+  openSheet(
+    '<div class="sheet-title">删除单词本</div>' +
+    '<div class="sheet-sub">将删除「' + esc(b.name) + '」及其全部单词和学习进度，删除后无法恢复。</div>' +
+    '<div class="sheet-actions">' +
+      '<button class="sheet-btn danger" data-action="confirm-delete">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg>' +
+        '<span>确认删除</span></button>' +
+    '</div>' +
+    '<button class="sheet-btn cancel" data-action="close-modal">取消</button>'
+  );
 }
 function renameModal() {
   var b = getBook(state.bookId);
@@ -4542,7 +4743,10 @@ document.addEventListener('click', function (e) {
     toast(vm === 'system' ? '已切换为系统语音合成' : '已切换为在线真人发音');
     return;
   }
-  if (a === 'open-users') { updateUserBadge(); usersModal(); return; }
+  if (a === 'open-users') { state.view = 'me'; render(); return; }
+  if (a === 'go-me') { state.view = 'me'; render(); return; }
+  if (a === 'go-account') { state.view = 'account'; render(); return; }
+  if (a === 'go-backup') { state.view = 'backup'; render(); return; }
   if (a === 'add-user') {
     var uname = ($('#newUserName') || {}).value.trim();
     if (!uname) { toast('请输入用户名'); return; }
@@ -4571,7 +4775,7 @@ document.addEventListener('click', function (e) {
     lsSet(USER_STORE.users, state.users);
     deleteUserDataKeys(duid);
     updateUserBadge();
-    usersModal();
+    render(true);
     toast('已删除该账号及其数据');
     return;
   }
@@ -5335,19 +5539,21 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 39, APP_VERSION_NAME = '1.3.20';
+var APP_VERSION_CODE = 40, APP_VERSION_NAME = '1.3.21';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
   var notes = String(info.notes || '').split('\n').filter(Boolean).map(function (line) {
     return '<p>' + esc(line) + '</p>';
   }).join('');
-  openModal(modalHead('发现新版本 v' + esc(info.versionName || ''), '当前版本 v' + APP_VERSION_NAME + '，是否前往更新？') +
+  openSheet(
+    '<div class="sheet-title">发现新版本 v' + esc(info.versionName || '') + '</div>' +
+    '<div class="sheet-sub">当前版本 v' + APP_VERSION_NAME + '，是否前往更新？</div>' +
     '<div class="update-notes">' + notes + '</div>' +
-    '<div class="modal-actions">' +
-      '<button class="btn ghost" data-action="dismiss-update" data-ver="' + esc(info.versionCode) + '">稍后提醒</button>' +
-      '<button class="btn primary" data-action="do-update" data-url="' + esc(info.url || 'app.html?sharecode=C4YAKUYK7I') + '">立即更新</button>' +
-    '</div>');
+    '<div class="sheet-actions">' +
+      '<button class="sheet-btn primary" data-action="do-update" data-url="' + esc(info.url || 'app.html?sharecode=C4YAKUYK7I') + '">立即更新</button>' +
+    '</div>' +
+    '<button class="sheet-btn cancel" data-action="dismiss-update" data-ver="' + esc(info.versionCode) + '">稍后提醒</button>');
 }
 function checkForUpdate(force) {
   if (!window.fetch || /^file:/.test(location.protocol)) return;
@@ -5540,7 +5746,7 @@ if (state.customBooks && state.customBooks.length && lsGet(KEYS.dictBackfill, 0)
     springTo(el, pressDepth(el), 560, 30);
     // 触感反馈：App 壳优先，Web 用 vibrate 兜底
     // 答题按钮（认识/不认识/选项/提交）的结果震动由答题反馈单独给一次，这里不重复震
-    var isAnswerBtn = e.target.closest && e.target.closest('.study-actions .btn, .choice-opt, .spell-submit, .spell-reveal');
+    var isAnswerBtn = e.target.closest && e.target.closest('.study-actions .btn, .choice-opt, .spell-submit, .spell-reveal, .bn-item');
     if (!isAnswerBtn) {
       if (window.CiyuApp && window.CiyuApp.haptic) { try { window.CiyuApp.haptic(8); } catch (err) {} }
       else { try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) {} }

@@ -1,6 +1,6 @@
 window.CIYU_LATEST = {
-  "versionCode": 39,
-  "versionName": "1.3.20",
-  "notes": "首页 / 词库页视觉升级为 Liquid Glass 黑白灰规范；导航精简为背诵/词库/我的；卡片压缩与···菜单；词库来源折叠；自定义背景可读性优化。",
+  "versionCode": 40,
+  "versionName": "1.3.21",
+  "notes": "「管理单词本」等弹窗改为 iOS 风格底部弹出菜单；「我的」改为正式页面（含账号管理与数据备份子页面）；底部导航高光胶囊滑动与页面过渡动画。",
   "url": "app.html?sharecode=C4YAKUYK7I"
 };
