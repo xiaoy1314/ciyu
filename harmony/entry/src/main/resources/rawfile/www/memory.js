@@ -142,3 +142,74 @@ function mmcSolvePolicy(theta, alpha) {
   }
   return used.map(function (u) { return Array.prototype.slice.call(u); });
 }
+
+
+/* 五能力独立 θ 拟合：
+   用“上一次状态转移 -> 本次真实回忆结果”的前瞻样本拟合，
+   不用模型自己生成的 h' 当标签，避免循环自证。 */
+function mmcFitTheta(logs, alpha, currentTheta) {
+  var pts = (logs || []).filter(function (x) {
+    return x && x.prev && x.t > 0 && x.prev.h > 0 &&
+      x.prev.d >= 1 && x.prev.d <= 18 &&
+      (x.prev.known === 0 || x.prev.known === 1) &&
+      (x.r === 0 || x.r === 1);
+  }).slice(-500);
+  var n1 = pts.filter(function (x) { return x.prev.known === 1; }).length;
+  var n0 = pts.length - n1;
+  var r1 = pts.filter(function (x) { return x.r === 1; }).length;
+  var r0 = pts.length - r1;
+  if (pts.length < 120 || n1 < 40 || n0 < 40 || r1 < 40 || r0 < 40) return null;
+  var base = Object.assign({}, MMC_THETA_DEFAULT, currentTheta || {});
+  var split = Math.max(1, Math.floor(pts.length * 0.8));
+  var trainPts = pts.slice(0, split), validationPts = pts.slice(split);
+  var keys = ['ra','rb','rc','rd','fa','fb','fc','fd'];
+  var ranges = {
+    ra:[2.8,3.3,3.81,4.3,4.8], rb:[-0.75,-0.65,-0.534,-0.42,-0.32],
+    rc:[-0.30,-0.22,-0.127,-0.06,0.02], rd:[0.72,0.84,0.97,1.10,1.22],
+    fa:[-0.24,-0.14,-0.041,0.06,0.16], fb:[-0.25,-0.14,-0.041,0.06,0.16],
+    fc:[0.20,0.29,0.377,0.46,0.55], fd:[-0.38,-0.30,-0.227,-0.15,-0.08]
+  };
+  var a = (typeof alpha === 'number' && alpha > 0) ? alpha : 1;
+  function loss(th, sample, regularize) {
+    sample = sample || pts;
+    var total = 0;
+    for (var i = 0; i < sample.length; i++) {
+      var x = sample[i], q = x.prev;
+      var h2 = mmcNextHalfLife(q.h, q.p, q.d, !!q.known, th);
+      h2 = Math.max(0.4, Math.min(360, h2));
+      var pr = Math.pow(2, -a * x.t / h2);
+      pr = Math.max(0.01, Math.min(0.99, pr));
+      total += -(x.r * Math.log(pr) + (1 - x.r) * Math.log(1 - pr));
+    }
+    // 向论文默认参数做轻度正则，降低小样本/共线特征导致的极端漂移。
+    var reg = 0;
+    keys.forEach(function (k) {
+      var span = Math.max(0.05, ranges[k][4] - ranges[k][0]);
+      reg += Math.pow((th[k] - MMC_THETA_DEFAULT[k]) / span, 2);
+    });
+    return total / sample.length + (regularize === false ? 0 : 0.025 * reg);
+  }
+  var best = Object.assign({}, base), bestLoss = loss(best, trainPts, true);
+  for (var pass = 0; pass < 3; pass++) {
+    keys.forEach(function (key) {
+      var candidates = ranges[key], chosen = best[key], chosenLoss = bestLoss;
+      candidates.forEach(function (v) {
+        var trial = Object.assign({}, best); trial[key] = v;
+        var l = loss(trial, trainPts, true);
+        if (l < chosenLoss) { chosenLoss = l; chosen = v; }
+      });
+      best[key] = chosen; bestLoss = chosenLoss;
+    });
+    [1,2,3].forEach(function (v) {
+      var trial = Object.assign({}, best, { dInc:v }), l = loss(trial, trainPts, true);
+      if (l < bestLoss) { best = trial; bestLoss = l; }
+    });
+  }
+  var baseValidationLoss = loss(base, validationPts, false);
+  var fittedValidationLoss = loss(best, validationPts, false);
+  // 留出最近 20% 的时间样本；若不能改善样本外预测，就不更新 θ。
+  if (fittedValidationLoss >= baseValidationLoss - 0.002) return null;
+  return { theta: best, loss: bestLoss, validationLoss:fittedValidationLoss,
+    baselineValidationLoss:baseValidationLoss, n: pts.length, successN:n1, failureN:n0,
+    outcomeSuccessN:r1, outcomeFailureN:r0 };
+}

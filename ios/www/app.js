@@ -12,6 +12,9 @@ var BASE_KEYS = {
   studyPrefs: 'spell_study_prefs_v1',
   memProfile: 'spell_memory_profile_v1',
   memLog: 'spell_memory_log_v1',
+  skillMemProfiles: 'spell_skill_memory_profiles_v2',
+  skillMemLogs: 'spell_skill_memory_logs_v2',
+  transferModel: 'spell_skill_transfer_model_v1',
   wallpaper: 'spell_wallpaper_v1',
   wallpaperMeta: 'spell_wallpaper_meta_v1',
   dictQueue: 'spell_dict_queue_v1'
@@ -169,6 +172,9 @@ var KEYS = {
   studyPrefs: userScopedKey(BASE_KEYS.studyPrefs),
   memProfile: userScopedKey(BASE_KEYS.memProfile),
   memLog: userScopedKey(BASE_KEYS.memLog),
+  skillMemProfiles: userScopedKey(BASE_KEYS.skillMemProfiles),
+  skillMemLogs: userScopedKey(BASE_KEYS.skillMemLogs),
+  transferModel: userScopedKey(BASE_KEYS.transferModel),
   wallpaper: userScopedKey(BASE_KEYS.wallpaper),
   wallpaperMeta: userScopedKey(BASE_KEYS.wallpaperMeta),
   dictQueue: userScopedKey(BASE_KEYS.dictQueue)
@@ -545,8 +551,24 @@ function dueItems(bookId, mode, groupId) {
     if (mode === 'all') return true;
     // 复习：所有已学过的单词（未学过的除外），不受到期时间限制，可随时主动复习
     if (mode === 'review') return st !== 'new';
-    // 待背 / 开始背诵：本内所有未掌握的词（已掌握的不再计入；不再按到期时间隐藏未掌握词）
-    return st !== 'mastered';
+    if (mode === 'scheduled') {
+      if (st === 'new') return true;
+      var scheduledState = getSrs(bookId, o.key) || {};
+      var nowScheduled = Date.now();
+      var skillStates = scheduledState.skills || {};
+      var hasSkillState = Object.keys(skillStates).length > 0;
+      if (hasSkillState) return Object.keys(skillStates).some(function (name) {
+        var skillState = skillStates[name];
+        return skillState && skillState.nextReview && skillState.nextReview <= nowScheduled;
+      });
+      return st !== 'new' && scheduledState.nextReview && scheduledState.nextReview <= nowScheduled;
+    }
+    // 待背 / 开始背诵：保留旧版未掌握整词；若整词已掌握，但仍有未掌握的独立能力，也继续纳入。
+    var wordState = getSrs(bookId, o.key);
+    var hasWeakSkill = !!(wordState && wordState.skills && Object.keys(wordState.skills).some(function (k) {
+      return !wordState.skills[k] || wordState.skills[k].status !== 'mastered';
+    }));
+    return st !== 'mastered' || hasWeakSkill;
   });
 }
 function totalDue() {
@@ -1018,6 +1040,7 @@ function libBodyInnerHtml(cur) {
     '</div>' +
     '<div class="lib-actions">' +
       '<button class="btn primary" data-action="study" data-book="' + esc(cur.id) + '" data-mode="due">开始背诵</button>' +
+      '<button class="btn" data-action="study" data-book="' + esc(cur.id) + '" data-mode="scheduled">计划复习 · ' + dueItems(cur.id, 'scheduled').length + '</button>' +
       '<button class="btn" data-action="open-book" data-id="' + esc(cur.id) + '">进入词库</button>' +
       '<button class="btn" data-action="download-book" data-id="' + esc(cur.id) + '">↓ 下载此词库</button>' +
       '<button class="btn sm ghost" data-action="download-all">下载全部</button>' +
@@ -1355,7 +1378,8 @@ function viewDetail() {
     '</div>' +
     '<div class="detail-actions" style="--accent:' + esc(b.color || '#5b8def') + '">' +
       '<button class="btn primary" data-action="study" data-mode="due">开始背诵' + (pendingScope ? ' · 待背 ' + pendingScope : '') + '</button>' +
-      '<button class="btn" data-action="study" data-mode="review">复习</button>' +
+      '<button class="btn" data-action="study" data-mode="scheduled">计划复习 · ' + dueItems(b.id, 'scheduled', curGroup).length + '</button>' +
+      '<button class="btn" data-action="study" data-mode="review">随时复习</button>' +
       '<button class="btn" data-action="download-book">↓ 下载词表</button>' +
       (custom ? '<button class="btn" data-action="import-words">' + ICONS.upload + ' 导入单词</button>' : '') +
     '</div>' +
@@ -2418,6 +2442,9 @@ function chooseStudyMode(bookId, item, idx, studyMode, audioQuizOn) {
   // 关闭听音题目时（audioQuizOn === false）不再推送听音类题目，改推看义写词（复习另有语境默写）
   var allowContext = studyMode === 'review';
   var audioOn = audioQuizOn !== false;
+  // 已有五维数据时优先选择最紧迫的能力；新词/旧数据仍走原有兼容流程。
+  var adaptiveMode = chooseAdaptiveStudyMode(bookId, item, audioOn, allowContext);
+  if (adaptiveMode) return adaptiveMode;
   if (!audioOn) {
     if (allowContext) { var noAudioCy = ['meaning', 'context']; return noAudioCy[idx % noAudioCy.length]; }
     return 'meaning';
@@ -2440,6 +2467,15 @@ function chooseStudyMode(bookId, item, idx, studyMode, audioQuizOn) {
 var STUDY_CHUNK_SIZE = 10;
 function buildStudyQueue(bookId, items, filterMode, audioQuizOn) {
   var queue = [];
+  if (filterMode === 'scheduled') {
+    items.forEach(function (it, idx) {
+      var ws = getSrs(bookId, it.key);
+      var mode = (!ws || statusOf(bookId, it.key) === 'new') ? 'card' :
+        (chooseDueSkillMode(bookId, it, audioQuizOn !== false) || 'card');
+      queue.push({ w: it.w, key: it.key, mode: mode, requeues: 0, options: null });
+    });
+    return queue;
+  }
   for (var start = 0; start < items.length; start += STUDY_CHUNK_SIZE) {
     var chunk = items.slice(start, start + STUDY_CHUNK_SIZE);
     chunk.forEach(function (it) {
@@ -2885,11 +2921,313 @@ function flipCard() {
   if (!item || item.mode !== 'card') return;
   toast('先选择「认识」或「不认识」，再翻面看释义');
 }
+/* ===== 五维记忆状态 v3：在保留旧版整词进度的同时，为五种考察能力维护独立 DSR ===== */
+var SKILL_MODE_MAP = {
+  card: 'meaning',          // 看词回忆释义
+  choice: 'listening',      // 听音频选词
+  spell: 'listeningRecall', // 听音频默写
+  meaning: 'spelling',      // 根据中文写英文
+  context: 'contextRecall'  // 根据释义句写英文
+};
+var SKILL_TO_MODE = {
+  meaning: 'card', listening: 'choice', listeningRecall: 'spell',
+  spelling: 'meaning', contextRecall: 'context'
+};
+function getSkillState(bookId, key, skill) {
+  var wordState = getSrs(bookId, key);
+  if (!wordState) return null;
+  if (!wordState.skills || typeof wordState.skills !== 'object') wordState.skills = {};
+  return wordState.skills[skill] || null;
+}
+function setSkillState(bookId, key, skill, skillState) {
+  var wordState = getSrs(bookId, key);
+  if (!wordState) wordState = { level: 0, correct: 0, wrong: 0, nextReview: 0, lastReview: 0 };
+  if (!wordState.skills || typeof wordState.skills !== 'object') wordState.skills = {};
+  wordState.skills[skill] = skillState;
+  setSrs(bookId, key, wordState);
+}
+/* ===== 第二阶段：五种能力独立校准、独立策略与可验证迁移 ===== */
+var SKILL_NAMES = ['meaning', 'listening', 'listeningRecall', 'spelling', 'contextRecall'];
+function defaultSkillMemProfiles() {
+  var out = {};
+  SKILL_NAMES.forEach(function (name) {
+    out[name] = { v: 1, theta: Object.assign({}, MMC_THETA_DEFAULT), alpha: 1,
+      policy: null, policyAlpha: 1, fitAt: 0, policyAt: 0,
+      stats: { n: 0, brier: null, lastFitN: 0 } };
+  });
+  return out;
+}
+function getSkillMemProfiles() {
+  var p = lsGet(KEYS.skillMemProfiles, null);
+  if (!p || typeof p !== 'object') p = defaultSkillMemProfiles();
+  var defaults = defaultSkillMemProfiles();
+  SKILL_NAMES.forEach(function (name) {
+    if (!p[name]) p[name] = defaults[name];
+    if (!p[name].theta) p[name].theta = Object.assign({}, MMC_THETA_DEFAULT);
+    if (!(p[name].alpha > 0)) p[name].alpha = 1;
+    if (!p[name].stats) p[name].stats = { n: 0, brier: null, lastFitN: 0 };
+  });
+  return p;
+}
+function saveSkillMemProfiles(p) { lsSet(KEYS.skillMemProfiles, p); }
+function getSkillMemLogs() {
+  var logs = lsGet(KEYS.skillMemLogs, {});
+  return logs && typeof logs === 'object' ? logs : {};
+}
+function getSkillProfile(skill) {
+  var profiles = getSkillMemProfiles();
+  return profiles[skill] || defaultSkillMemProfiles()[skill];
+}
+function recordSkillMemoryReview(skill, elapsedDays, predictedP, hBefore, dBefore, known, prevTransition) {
+  var all = getSkillMemLogs();
+  if (!Array.isArray(all[skill])) all[skill] = [];
+  all[skill].push({ t: Math.round(elapsedDays * 1000) / 1000,
+    h: Math.round(hBefore * 100) / 100, d: Math.round(dBefore * 10) / 10,
+    p: Math.round(predictedP * 1000) / 1000, r: known ? 1 : 0,
+    prev: prevTransition || null, ts: Date.now() });
+  if (all[skill].length > 500) all[skill] = all[skill].slice(-500);
+  lsSet(KEYS.skillMemLogs, all);
+  maybeFitSkillMemoryModel(skill, all[skill].length);
+}
+var skillFitTimers = {}, skillFitBusy = {};
+function maybeFitSkillMemoryModel(skill, count) {
+  var profiles = getSkillMemProfiles(), profile = profiles[skill];
+  if (!profile || skillFitBusy[skill]) return;
+  var alphaLastN = (profile.stats && profile.stats.lastFitN) || 0;
+  var thetaLastN = (profile.thetaStats && profile.thetaStats.lastAttemptN) || 0;
+  var runAlpha = count >= 12 && count - alphaLastN >= 12;
+  // θ 需要前瞻结果；至少 120 条配对观测且两种结果各 40 条才允许拟合。
+  var runTheta = count >= 120 && count - thetaLastN >= 40;
+  if (!runAlpha && !runTheta) return;
+  clearTimeout(skillFitTimers[skill]);
+  skillFitTimers[skill] = setTimeout(function () {
+    if (skillFitBusy[skill]) return;
+    skillFitBusy[skill] = true;
+    try {
+      var logs = getSkillMemLogs()[skill] || [];
+      var alphaFit = runAlpha ? mmcFitRecallCalibration(logs) : null;
+      var p = getSkillMemProfiles(), target = p[skill];
+      if (alphaFit) {
+        target.alpha = alphaFit.alpha;
+        target.fitAt = Date.now();
+      }
+      var thetaFit = (runTheta && typeof mmcFitTheta === 'function') ?
+        mmcFitTheta(logs, target.alpha, target.theta) : null;
+      target.thetaStats = target.thetaStats || { lastAttemptN:0 };
+      if (runTheta) target.thetaStats.lastAttemptN = logs.length;
+      var thetaChanged = false;
+      if (thetaFit) {
+        var oldTheta = JSON.stringify(target.theta);
+        target.theta = thetaFit.theta;
+        target.thetaFitAt = Date.now();
+        target.thetaStats = { n:thetaFit.n, sourceSuccessN:thetaFit.successN,
+          sourceFailureN:thetaFit.failureN, outcomeSuccessN:thetaFit.outcomeSuccessN,
+          outcomeFailureN:thetaFit.outcomeFailureN,
+          validationLoss:Math.round(thetaFit.validationLoss * 10000) / 10000,
+          baselineValidationLoss:Math.round(thetaFit.baselineValidationLoss * 10000) / 10000,
+          lastAttemptN:logs.length };
+        thetaChanged = oldTheta !== JSON.stringify(target.theta);
+      }
+      if (alphaFit || thetaFit || runTheta) {
+        target.stats = target.stats || { n:0, brier:null, lastFitN:0 };
+        if (alphaFit) {
+          target.stats.n = alphaFit.n;
+          target.stats.brier = Math.round(alphaFit.brier * 1000) / 1000;
+        }
+        if (alphaFit) target.stats.lastFitN = logs.length;
+        target.stats.at = Date.now();
+        if (!target.policy || thetaChanged ||
+            Math.abs(target.alpha - (target.policyAlpha || 1)) >= 0.05) {
+          // 每种能力仅使用自己的 α、θ 与日志重解自己的策略表。
+          target.policy = mmcSolvePolicy(target.theta, target.alpha);
+          target.policyAt = Date.now();
+          target.policyAlpha = target.alpha;
+          target.policyTheta = Object.assign({}, target.theta);
+        }
+        saveSkillMemProfiles(p);
+      }
+    } catch (e) {} finally { skillFitBusy[skill] = false; }
+  }, 900);
+}
+/* 迁移系数只由真实的跨题型配对结果学习；样本不足时严格为 0。 */
+function getTransferModel() {
+  var m = lsGet(KEYS.transferModel, null);
+  if (!m || typeof m !== 'object') m = { v: 1, pairs: {}, updatedAt: 0 };
+  if (!m.pairs) m.pairs = {};
+  return m;
+}
+function transferPairKey(source, target) { return source + '>' + target; }
+function learnedTransferCoefficient(source, target) {
+  var pair = getTransferModel().pairs[transferPairKey(source, target)];
+  // 每个方向至少 80 个配对观测，且源能力成功/失败各至少 35 次。
+  if (!pair || (pair.n || 0) < 80 ||
+      (pair.successSourceN || 0) < 35 || (pair.failureSourceN || 0) < 35) return 0;
+  var n1 = pair.successSourceN, n0 = pair.failureSourceN;
+  var p1 = (pair.successTargetN + 1) / (n1 + 2);
+  var p0 = (pair.failureTargetN + 1) / (n0 + 2);
+  var se = Math.sqrt(p1 * (1 - p1) / (n1 + 2) + p0 * (1 - p0) / (n0 + 2));
+  // 采用差值的 95% 置信下界；只有证据支持正相关时才给迁移增益。
+  var lower = (p1 - p0) - 1.96 * se;
+  if (lower <= 0) return 0;
+  var shrink = Math.min(1, pair.n / 200);
+  // 这是预测性关联，不宣称因果；最大系数 0.10，后续应用仍有额外上限。
+  return Math.max(0, Math.min(0.10, lower * shrink));
+}
+function recordTransferSourceEvidence(wordState, source, known, now) {
+  if (!wordState._transferPending) wordState._transferPending = {};
+  SKILL_NAMES.forEach(function (target) {
+    if (target === source) return;
+    if (!Array.isArray(wordState._transferPending[target])) wordState._transferPending[target] = [];
+    wordState._transferPending[target].push({ source: source, success: !!known, ts: now });
+    if (wordState._transferPending[target].length > 5) wordState._transferPending[target].shift();
+  });
+}
+function resolveTransferEvidence(wordState, target, targetKnown) {
+  var pending = wordState._transferPending && wordState._transferPending[target];
+  if (!pending || !pending.length) return;
+  var now = Date.now(), model = getTransferModel(), latestBySource = {};
+  // 只把源能力之后 14 天内发生的目标能力测验视为配对；过期证据丢弃。
+  pending.forEach(function (event) {
+    if (!event || !event.ts || now < event.ts || now - event.ts > 14 * 86400000) return;
+    if (!latestBySource[event.source] || event.ts > latestBySource[event.source].ts)
+      latestBySource[event.source] = event;
+  });
+  Object.keys(latestBySource).forEach(function (source) {
+    var event = latestBySource[source];
+    var key = transferPairKey(event.source, target), pair = model.pairs[key];
+    if (!pair) pair = model.pairs[key] = { n:0, successSourceN:0, successTargetN:0, failureSourceN:0, failureTargetN:0 };
+    pair.n++;
+    if (event.success) { pair.successSourceN++; if (targetKnown) pair.successTargetN++; }
+    else { pair.failureSourceN++; if (targetKnown) pair.failureTargetN++; }
+  });
+  model.updatedAt = now;
+  lsSet(KEYS.transferModel, model);
+  wordState._transferPending[target] = [];
+}
+function applyLearnedTransfer(wordState, source, known, now) {
+  if (!known || !wordState.skills) return;
+  SKILL_NAMES.forEach(function (target) {
+    if (target === source) return;
+    var coefficient = learnedTransferCoefficient(source, target);
+    var targetState = wordState.skills[target];
+    if (!targetState || !coefficient || !targetState.h) return;
+    // 不篡改目标能力 lastReview；已到期任务绝不因迁移而延期。
+    if (targetState.nextReview && targetState.nextReview <= now) return;
+    var base = targetState.baseH || targetState.h;
+    var cap = base * 1.20;
+    var bonus = Math.min(0.03, coefficient * 0.20);
+    targetState.h = Math.min(cap, targetState.h * (1 + bonus));
+    var targetProfile = getSkillProfile(target);
+    var days = mmcNextInterval(targetState.h, targetState.d, targetProfile.policy);
+    var proposed = now + days * 86400000;
+    var maxAllowed = targetState.nextReview ? targetState.nextReview + (targetState.nextReview - (targetState.lastReview || now)) * 0.20 : proposed;
+    targetState.nextReview = Math.min(proposed, maxAllowed);
+  });
+}
+
+function updateSkillSrs(bookId, key, mode, known, wRec) {
+  var skill = SKILL_MODE_MAP[mode];
+  if (!skill) return;
+  var now = Date.now();
+  var wordState = getSrs(bookId, key);
+  if (!wordState) return; // 旧版整词状态先由 updateSrs 建立
+  if (!wordState.skills || typeof wordState.skills !== 'object') wordState.skills = {};
+  var ss = wordState.skills[skill];
+  var prof = getSkillProfile(skill);
+  var theta = prof.theta || MMC_THETA_DEFAULT;
+  var alpha = typeof prof.alpha === 'number' ? prof.alpha : 1;
+  var policy = prof.policy;
+  if (!ss) {
+    var d0 = initialWordDifficulty(wRec || key);
+    ss = { d: d0, h: mmcStartHalfLife(d0), reps: 0, lapses: 0,
+      correct: 0, wrong: 0, lastReview: 0, nextReview: 0, reviewCount: 0 };
+  }
+  var elapsed = ss.lastReview ? Math.max(0.01, (now - ss.lastReview) / 86400000) : 0;
+  var hBefore = ss.h, dBefore = ss.d;
+  var pRecall = elapsed ? mmcRecallProbability(ss.h, elapsed, alpha) : 0.92;
+  var pEval = Math.max(0.05, Math.min(0.98, pRecall));
+  if (ss.lastReview) {
+    ss.lastInterval = Math.max(0, elapsed);
+    recordSkillMemoryReview(skill, elapsed, pRecall, hBefore, dBefore, known, ss._thetaPending || null);
+  }
+  resolveTransferEvidence(wordState, skill, known);
+  if (known) {
+    ss.h = mmcNextHalfLife(ss.h, pEval, ss.d, true, theta);
+    ss.reps = (ss.reps || 0) + 1;
+    ss.correct = (ss.correct || 0) + 1;
+  } else {
+    ss.h = mmcNextHalfLife(ss.h, pEval, ss.d, false, theta);
+    ss.d = Math.min(18, ss.d + (theta.dInc || 2));
+    ss.lapses = (ss.lapses || 0) + 1;
+    ss.wrong = (ss.wrong || 0) + 1;
+    ss.reps = 0;
+  }
+  ss.h = Math.max(0.4, Math.min(360, ss.h));
+  ss.d = Math.max(1, Math.min(18, ss.d));
+  ss.baseH = ss.baseH || ss.h;
+  ss.lastReview = now;
+  ss.reviewCount = (ss.reviewCount || 0) + 1;
+  var days = mmcNextInterval(ss.h, ss.d, policy);
+  ss.nextReview = now + Math.max(1, Math.min(365, days)) * 86400000;
+  ss.predictedRecallAtNext = mmcRecallProbability(ss.h, days, alpha);
+  // 留存本次真实状态转移的输入；下一次同能力测验的结果作为前瞻标签。
+  ss._thetaPending = { h:hBefore, p:pEval, d:dBefore, known:known ? 1 : 0 };
+  ss.status = ss.h >= 180 ? 'mastered' : (ss.reps >= 3 ? 'review' : 'learning');
+  wordState.skills[skill] = ss;
+  recordTransferSourceEvidence(wordState, skill, known, now);
+  applyLearnedTransfer(wordState, skill, known, now);
+  setSrs(bookId, key, wordState);
+}
+function chooseAdaptiveStudyMode(bookId, item, audioQuizOn, allowContext) {
+  var ws = getSrs(bookId, item.key);
+  if (!ws || !ws.skills) return null;
+  var skills = SKILL_NAMES;
+  var candidates = [];
+  skills.forEach(function (name) {
+    if (name === 'contextRecall' && allowContext === false) return;
+    if (name === 'listening' || name === 'listeningRecall') {
+      if (audioQuizOn === false) return;
+    }
+    var st = ws.skills[name];
+    if (!st) { candidates.push({ name: name, due: true, score: 1.35 }); return; }
+    var alpha = getSkillProfile(name).alpha || 1;
+    var elapsed = st.lastReview ? Math.max(0, (Date.now() - st.lastReview) / 86400000) : 999;
+    var recall = st.lastReview ? mmcRecallProbability(st.h, elapsed, alpha) : 0;
+    var due = !st.nextReview || Date.now() >= st.nextReview;
+    // 已到期任务优先；未到期时主动复习仍可选择记忆风险较高的能力。
+    var urgency = 1 - recall;
+    candidates.push({ name: name, due: due, score: (due ? 1 : 0) + urgency * 0.35 });
+  });
+  if (!candidates.length) return null;
+  candidates.sort(function (a, b) { return b.score - a.score; });
+  return SKILL_TO_MODE[candidates[0].name] || null;
+}
+
+function chooseDueSkillMode(bookId, item, audioQuizOn) {
+  var ws = getSrs(bookId, item.key);
+  if (!ws || !ws.skills) return chooseAdaptiveStudyMode(bookId, item, audioQuizOn, true);
+  var now = Date.now(), candidates = [];
+  SKILL_NAMES.forEach(function (name) {
+    if ((name === 'listening' || name === 'listeningRecall') && audioQuizOn === false) return;
+    var st = ws.skills[name];
+    if (!st || !st.nextReview || st.nextReview > now) return;
+    var alpha = getSkillProfile(name).alpha || 1;
+    var elapsed = st.lastReview ? Math.max(0, (now - st.lastReview) / 86400000) : 999;
+    var recall = st.lastReview ? mmcRecallProbability(st.h, elapsed, alpha) : 0;
+    var overdueDays = Math.max(0, (now - st.nextReview) / 86400000);
+    candidates.push({ name: name, score: (1 - recall) + Math.min(1, overdueDays / 7) * 0.25 });
+  });
+  if (!candidates.length) return null;
+  candidates.sort(function (a, b) { return b.score - a.score; });
+  return SKILL_TO_MODE[candidates[0].name] || null;
+}
+
 function recordStudyResult(known) {
   var s = state.studySession, item = currentStudyItem();
   if (!s || !item || s.recorded) return;
   s.recorded = true;
   updateSrs(s.bookId, item.key, known, item.w);
+  updateSkillSrs(s.bookId, item.key, item.mode, known, item.w);
   addDaily(known);
   if (known) s.known++; else s.unknown++;
   // 答错：稍后重现，并自动降级成更简单的模式（默写→选词→看词）
@@ -5117,6 +5455,13 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.40', code: 46, date: '2026-12-24', notes: [
+    '词宇 v2 第二阶段算法正式上线：五种题型（看词回忆释义 / 听音选词 / 听音默写 / 看义写词 / 语境默写）各自维护独立 DSR 状态、独立 α 校准与独立 SSP-MMC 策略表',
+    '五种能力独立拟合 θ：每次能力复习保存状态转移输入，下次同能力真实测验作为前瞻标签；至少 120 条有效样本、按时间顺序留出最近 20% 验证，仅样本外预测损失优于当前参数时才接受新 θ，并对论文默认参数做正则',
+    '新增「计划复习」入口：按各能力 nextReview 筛选，一个单词本轮只取最紧迫的一项能力任务；「随时复习」可随时复习全部已学单词（不受到期时间限制）；「开始背诵」保留旧版未掌握整词语义，旧版整词 SRS 继续兼容统计',
+    '跨能力迁移更保守：仅同一单词源能力测验后 14 天内的目标结果算配对，每个方向至少 80 组且源成功/失败各至少 35 组，用 95% 置信下界判断正向关联，最大增益 0.10；样本不足时系数为 0，不改写 lastReview、不推迟已到期任务',
+    '沿用 v1.3.25 的全部改动：单页不透明转场与旧页静止、转场关闭模糊阴影、统一词数与待背口径及刷新、在线词典本地优先与异步队列等'
+  ] },
   { v: '1.3.25', code: 44, date: '2026-12-23', notes: [
     '重做页面转场：只移动新页面（translateX 280ms），旧页面完全静止并在滑入完成后立即移除；禁止 opacity 交叉淡入、scale 缩放与 filter 动画，新页面用不透明背景覆盖旧页，任意一帧不再出现两页文字重叠',
     '转场性能：动画期间关闭内容区所有元素的 backdrop-filter 实时模糊与阴影，卡片改为半透明纯色背景，暂停背景光斑与光泽动画，避免双倍模糊计算掉帧',
@@ -6656,7 +7001,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 44, APP_VERSION_NAME = '1.3.25';
+var APP_VERSION_CODE = 46, APP_VERSION_NAME = '1.40';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
