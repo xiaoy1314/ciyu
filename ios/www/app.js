@@ -611,9 +611,17 @@ var PAGE_TRANS_MS = 280;
 var PAGE_TRANS_EASE = 'cubic-bezier(.2,.7,.2,1)';
 var VIEWPORT_W = window.innerWidth || 390; // 缓存视口宽度：转场期间避免读取 innerWidth 触发强制同步布局
 var transState = { snap: null, anims: [], timer: 0 };
+/* 统一按压反馈状态（pointerdown 立即触发，不等待 click） */
+var PRESS_SELECTOR = 'button, a, label, summary, [role="button"], [data-action], .book-card, .flashcard, .group-item, .pack-row, .upload-zone, .me-row, .lib-tab, .bn-item, .choice-opt, .sheet-btn';
+var PRESS_CANCEL_SELECTOR = 'input, textarea, select, option, [contenteditable="true"], [data-no-press]';
+var PRESS_MOVE_LIMIT = 10;
+var pressFxState = { el: null, pointerId: null, x: 0, y: 0, rect: null };
+var pressFxLayer = null, pressFxGlow = null, pressFxGlowAnim = null;
+var pressFxRadiusCache = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
 
 /* 结束当前进行中的转场：取消动画、移除旧页快照、恢复被临时关闭的模糊 */
 function finishActiveTransition() {
+  pressFxCancel();
   var root = document.documentElement;
   var active = transState.timer || transState.anims.length || transState.snap || root.classList.contains('page-transitioning');
   if (!active) return;
@@ -645,13 +653,9 @@ function finishActiveTransition() {
    既省掉克隆/重新布局开销，也避免旧页文字重影；背景由 .page-bg 固定层提供。 */
 function makePageSnapshot(oldApp, viewName) {
   var app = oldApp || $('#app');
+  // 切换前先终止任何按压反馈，避免旧页卡片带着高光/缩放进入快照
+  pressFxCancel();
   var r = app.getBoundingClientRect();
-  // 记录旧页面里正在按压（press-pop）元素的当前缩放并定格
-  var pressedEls = app.querySelectorAll('.press-pop');
-  var pressedTransforms = [];
-  for (var i = 0; i < pressedEls.length; i++) {
-    pressedTransforms.push(getComputedStyle(pressedEls[i]).transform);
-  }
   // 粘性搜索条按当前视口位置转为绝对定位，快照内不吸顶、不跳动
   var stickies = app.querySelectorAll('.search-sticky');
   for (var k = 0; k < stickies.length; k++) {
@@ -665,11 +669,9 @@ function makePageSnapshot(oldApp, viewName) {
   try {
     if (document.activeElement && app.contains(document.activeElement)) document.activeElement.blur();
   } catch (e) {}
-  for (var j = 0; j < pressedEls.length; j++) {
-    pressedEls[j].classList.remove('press-pop');
-    if (pressedTransforms[j] && pressedTransforms[j] !== 'none') {
-      pressedEls[j].style.transform = pressedTransforms[j];
-    }
+  var stalePressed = app.querySelectorAll('.press-fx, .press-fx-reset, .press-pop');
+  for (var j = 0; j < stalePressed.length; j++) {
+    stalePressed[j].classList.remove('press-fx', 'press-fx-reset', 'press-pop');
   }
   app.removeAttribute('id');
   app.className = 'app page-snapshot';
@@ -680,6 +682,7 @@ function makePageSnapshot(oldApp, viewName) {
 }
 
 function render(preserveScroll) {
+  pressFxCancel();
   hideWordTip();
   finishActiveTransition();
   var app = $('#app');
@@ -780,6 +783,7 @@ function createPageBg(host, rect) {
 /* 启动页面转场：只移动新页面（translateX，GPU 合成），旧页快照完全静止在下方，滑入完成后立即移除。
    新页面自带不透明背景层；转场期间不透明覆盖旧页，杜绝半透明叠加与文字重影。 */
 function startPageTransition(type, snap, rect) {
+  pressFxCancel();
   var app = document.getElementById('app');
   if (!app) { if (snap && snap.parentNode) snap.parentNode.removeChild(snap); return; }
   var root = document.documentElement;
@@ -795,6 +799,8 @@ function startPageTransition(type, snap, rect) {
       app.style.zIndex = '18';
       snap.style.zIndex = '16';
       snap.style.transform = 'none';
+      // 旧页在滑入期间只保留不透明同色背景、不显示文字内容，确保任意一帧不会同时看到两页文字
+      snap.classList.add('snap-veil');
       // 仅给新页面铺一层不透明背景（随页面移动），旧页快照保持静止透明，不重复计算背景
       createPageBg(app, ar);
       var from = type === 'pop' ? '-100%' : '100%';
@@ -880,6 +886,7 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
     dx = 0;
   }
   function begin() {
+    pressFxCancel();
     appEl = document.getElementById('app');
     if (!appEl) return;
     var r = appEl.getBoundingClientRect();
@@ -986,7 +993,6 @@ function switchPage(page) {
   state.view = page;
   state.search = '';
   pendingScrollRestore = (viewScrollMem[page] != null) ? viewScrollMem[page] : 0;
-  hapticOnce(6);
   render();
 }
 
@@ -3598,7 +3604,6 @@ function openSheet(html) {
     sheet.classList.add('open');
     bindSheetDrag(sheet);
   }
-  hapticOnce(8);
 }
 function bindSheetDrag(sheet) {
   var startY = 0, dy = 0, dragging = false;
@@ -3654,7 +3659,6 @@ function closeModal() {
     sheet.classList.add('closing');
     var ov = root.querySelector('.overlay');
     if (ov) ov.classList.add('closing');
-    hapticOnce(6);
     clearTimeout(sheetCloseTimer);
     sheetCloseTimer = setTimeout(cleanupModalDom, 210);
     return;
@@ -5455,6 +5459,14 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.41', code: 47, date: '2026-12-26', notes: [
+    '统一按压反馈改为 pointerdown 立即触发：按下瞬间卡片 scale 0.985，以手指触点为圆心径向高光在 100ms 内淡入，并触发一次 10ms 轻震动，不再等待 click',
+    '修复触屏粘滞 hover 导致的高光延迟与残留：触屏设备关闭卡片 hover 上浮与 ::after 高光，删除旧版 450ms 弹跳动画；pointerup / pointercancel / 滑动超过阈值 / 移出卡片 / 滚动时立即复位',
+    '所有按钮、卡片、分组、页签、标签统一接入同一套按压反馈，停用各组件自带的 :active 缩放，去掉点击高亮默认效果，仅使用 scale / transform / opacity 合成属性',
+    '修复页面切换时新旧两页文字同屏：滑入期间旧页只保留同色不透明背景、不再显示旧页文字，新页完全不透明且仅做 translateX 280ms 位移；任意一帧都不会出现两页文字叠加或重影',
+    '转场期间暂停伪元素动画、关闭内容区实时模糊与阴影，旧页快照静止并在滑入结束后立即移除；顶栏与底部导航固定不动、不变色、不被遮罩覆盖；快速连续点进点出与左边缘返回均不残留、不卡死',
+    '沿用 v1.40 的五题型独立 DSR/θ 拟合、计划复习 / 随时复习、统一词数与待背口径、在线词典本地优先与异步队列等全部改动'
+  ] },
   { v: '1.40', code: 46, date: '2026-12-24', notes: [
     '词宇 v2 第二阶段算法正式上线：五种题型（看词回忆释义 / 听音选词 / 听音默写 / 看义写词 / 语境默写）各自维护独立 DSR 状态、独立 α 校准与独立 SSP-MMC 策略表',
     '五种能力独立拟合 θ：每次能力复习保存状态转移输入，下次同能力真实测验作为前瞻标签；至少 120 条有效样本、按时间顺序留出最近 20% 验证，仅样本外预测损失优于当前参数时才接受新 θ，并对论文默认参数做正则',
@@ -6029,8 +6041,7 @@ document.addEventListener('click', function (e) {
       state.selectedKeys = {};
       render();
     };
-    // 若按压反馈正在进行（press-pop），等“按下”阶段基本完成再开始推入转场，让点击反馈与转场衔接更自然
-    if (t.classList.contains('press-pop')) setTimeout(goBook, 70); else goBook();
+    goBook();
     return;
   }
   if (a === 'create-book') { createBookModal(); return; }
@@ -6707,15 +6718,111 @@ document.addEventListener('keydown', function (e) {
   }
 });
 
-/* 按压物理反馈：按下收缩、松手回弹，替代默认点击框 */
-document.addEventListener('pointerdown', function (e) {
-  var t = e.target.closest('button, [data-action], .book-card, .group-item, .pack-row, .upload-zone, .flashcard');
+/* ==================== 统一按压反馈 ====================
+   pointerdown 立即触发：卡片 scale 0.985 + 以触点为圆心的径向高光（80ms 淡入）+ 轻震动 10ms。
+   全程只用 transform / opacity（合成层）实现，不触发文档布局；pointerup / pointercancel / 移动超过阈值 / 滚出卡片立即恢复。
+   所有按钮、卡片、分组、页签等可点击元素统一走这一套。 ==================== */
+function ensurePressFxLayer() {
+  if (pressFxLayer && pressFxLayer.parentNode) return;
+  pressFxLayer = document.createElement('div');
+  pressFxLayer.id = 'pressFxLayer';
+  pressFxLayer.setAttribute('aria-hidden', 'true');
+  pressFxGlow = document.createElement('div');
+  pressFxGlow.className = 'press-glow';
+  pressFxLayer.appendChild(pressFxGlow);
+  document.body.appendChild(pressFxLayer);
+}
+function pressFxCancel() {
+  var st = pressFxState;
+  if (st.el) {
+    var el = st.el;
+    el.classList.remove('press-fx');
+    // 立即恢复：短暂用 reset 类强制 scale 回到 1（覆盖元素自身的过渡，避免松手后慢慢回弹）
+    el.classList.add('press-fx-reset');
+    setTimeout(function () { el.classList.remove('press-fx-reset'); }, 140);
+    st.el = null;
+  }
+  st.pointerId = null;
+  st.rect = null;
+  if (pressFxGlowAnim) {
+    try { pressFxGlowAnim.cancel(); } catch (e) {}
+    pressFxGlowAnim = null;
+  }
+  if (pressFxGlow) {
+    try { pressFxGlow.style.opacity = '0'; } catch (e2) {}
+    try { pressFxGlow.style.transform = 'translate3d(-9999px,-9999px,0)'; } catch (e3) {}
+  }
+}
+function pressFxStart(e) {
+  if (!e) return;
+  if (document.documentElement.classList.contains('page-transitioning')) return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (pressFxState.el) return;
+  var raw = e.target;
+  if (!raw || !raw.closest) return;
+  if (raw.closest(PRESS_CANCEL_SELECTOR)) return;
+  var t = raw.closest(PRESS_SELECTOR);
   if (!t) return;
-  t.classList.remove('press-pop');
-  void t.offsetWidth;
-  t.classList.add('press-pop');
-  setTimeout(function () { t.classList.remove('press-pop'); }, 460);
-});
+  if (t.disabled || t.getAttribute('aria-disabled') === 'true') return;
+  if (t.closest('.page-snapshot')) return;
+  t.classList.remove('press-fx-reset');
+  var r = t.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  pressFxState.el = t;
+  pressFxState.pointerId = e.pointerId;
+  pressFxState.x = e.clientX;
+  pressFxState.y = e.clientY;
+  pressFxState.rect = r;
+  t.classList.add('press-fx');
+  // 径向高光：尺寸/圆角直接匹配目标元素，位置用 transform（不动布局），高光 80ms 淡入
+  ensurePressFxLayer();
+  var radius = '';
+  if (pressFxRadiusCache) radius = pressFxRadiusCache.get(t) || '';
+  if (!radius) {
+    try { radius = getComputedStyle(t).borderRadius || ''; } catch (err) { radius = ''; }
+    if (radius && pressFxRadiusCache) pressFxRadiusCache.set(t, radius);
+  }
+  pressFxGlow.style.width = r.width + 'px';
+  pressFxGlow.style.height = r.height + 'px';
+  pressFxGlow.style.borderRadius = radius || '16px';
+  pressFxGlow.style.transform = 'translate3d(' + r.left.toFixed(2) + 'px,' + r.top.toFixed(2) + 'px,0)';
+  pressFxGlow.style.setProperty('--gx', (e.clientX - r.left).toFixed(1) + 'px');
+  pressFxGlow.style.setProperty('--gy', (e.clientY - r.top).toFixed(1) + 'px');
+  if (pressFxGlowAnim) { try { pressFxGlowAnim.cancel(); } catch (err2) {} pressFxGlowAnim = null; }
+  pressFxGlow.style.opacity = '1';
+  if (pressFxGlow.animate) {
+    try {
+      pressFxGlowAnim = pressFxGlow.animate(
+        [{ opacity: 0 }, { opacity: 1 }],
+        { duration: 80, easing: 'ease-out', fill: 'both' }
+      );
+    } catch (err3) {}
+  }
+  if (e.pointerType !== 'mouse') hapticOnce(10);
+}
+function pressFxMove(e) {
+  var st = pressFxState;
+  if (!st.el || !e) return;
+  if (st.pointerId !== null && e.pointerId !== st.pointerId) return;
+  var dx = e.clientX - st.x, dy = e.clientY - st.y;
+  if (Math.abs(dx) > PRESS_MOVE_LIMIT || Math.abs(dy) > PRESS_MOVE_LIMIT) { pressFxCancel(); return; }
+  var r = st.rect;
+  if (r && (e.clientX < r.left - 4 || e.clientX > r.right + 4 || e.clientY < r.top - 4 || e.clientY > r.bottom + 4)) {
+    pressFxCancel();
+  }
+}
+function pressFxEnd(e) {
+  if (!pressFxState.el) return;
+  if (e && pressFxState.pointerId !== null && e.pointerId !== pressFxState.pointerId) return;
+  pressFxCancel();
+}
+document.addEventListener('pointerdown', pressFxStart, { capture: true, passive: true });
+document.addEventListener('pointermove', pressFxMove, { capture: true, passive: true });
+document.addEventListener('pointerup', pressFxEnd, { capture: true, passive: true });
+document.addEventListener('pointercancel', pressFxEnd, { capture: true, passive: true });
+window.addEventListener('scroll', function () { if (pressFxState.el) pressFxCancel(); }, { capture: true, passive: true });
+window.addEventListener('blur', function () { if (pressFxState.el) pressFxCancel(); });
+document.addEventListener('visibilitychange', function () { if (document.hidden) pressFxCancel(); });
 
 /* ==================== 手机端视口同步（软键盘弹出时避免弹窗撕裂/跳动） ==================== */
 var lastVvh = -1, lastVvt = -1, vvTimer = 0;
@@ -7001,7 +7108,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 46, APP_VERSION_NAME = '1.40';
+var APP_VERSION_CODE = 47, APP_VERSION_NAME = '1.41';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {

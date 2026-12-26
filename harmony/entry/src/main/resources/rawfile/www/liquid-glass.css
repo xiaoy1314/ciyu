@@ -131,6 +131,9 @@ html {
   background-position: center;
   background-repeat: no-repeat;
 }
+/* 深色背景兜底色（渐变/自定义背景加载前也保证不透明） */
+[data-theme="dark"] .page-bg,
+[data-theme="dark"] .page-snapshot.snap-veil { background-color: #0b0b0d !important; }
 /* 转场页面层使用的背景：与 html 固定画布完全一致（含自定义背景），保证不透明且逐像素同色 */
 :root { --page-layer-bg: var(--page-solid-bg); }
 html.has-wallpaper { --page-layer-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.14) 42%, rgba(18, 28, 58, 0.18) 100%), var(--wallpaper); }
@@ -1926,10 +1929,21 @@ html[data-theme="dark"].has-wallpaper [data-view="backup"] .glass {
   z-index: -1;
   pointer-events: none;
   background: var(--page-layer-bg);
+  background-color: #ffffff;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
+/* 转场期间旧页快照：只保留与页面一致的不透明背景，不再显示旧页文字内容，
+   确保新页滑入任意一帧都不会同时出现两页文字（不淡出、不缩放、不位移） */
+.page-snapshot.snap-veil {
+  background: var(--page-layer-bg) fixed !important;
+  background-color: #ffffff !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+.page-snapshot.snap-veil > * { visibility: hidden !important; }
 .app.is-transitioning,
 .app.swiping {
   overflow: hidden;
@@ -1940,6 +1954,8 @@ html[data-theme="dark"].has-wallpaper [data-view="backup"] .glass {
 body:not(.on-study) .app.is-transitioning { min-height: var(--page-h, 100vh); }
 /* 转场期间：顶栏与底部导航保持原样，不参与动画、不做颜色过渡 */
 html.page-transitioning body { transition: none !important; }
+html.page-transitioning .bottom-nav,
+html.page-transitioning .bottom-nav * { transition: none !important; animation: none !important; }
 html.page-transitioning .topbar,
 html.page-transitioning .topbar * { transition: none !important; animation: none !important; }
 /* 动画期间隐藏背景光斑、关闭全部内容区实时模糊与阴影（含图标等小元素），避免双倍模糊与逐帧重绘 */
@@ -1952,6 +1968,15 @@ html.page-transitioning .page-snapshot * {
   text-shadow: none !important;
   transition: none !important;
   animation: none !important;
+}
+/* 伪元素（进度条扫光、卡片光晕等）也暂停动画，避免转场期间额外绘制 */
+html.page-transitioning .app *::before,
+html.page-transitioning .app *::after,
+html.page-transitioning .page-snapshot *::before,
+html.page-transitioning .page-snapshot *::after {
+  animation: none !important;
+  transition: none !important;
+  box-shadow: none !important;
 }
 html.page-transitioning .app::before,
 html.page-transitioning .app::after,
@@ -1993,3 +2018,80 @@ html.page-transitioning .page-snapshot :is(.glass, .book-card, .stat-box, .panel
   color: var(--on-accent);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 20px rgba(0, 0, 0, 0.45);
 }
+
+/* ============================================================
+   统一按压反馈（pointerdown 立即触发）：0.985 缩放 + 触点径向高光
+   - 只使用 scale / transform / opacity（合成层），不触发布局重排
+   - 取消时立即复位，不在切页后的旧页残留
+   ============================================================ */
+.press-fx {
+  scale: 0.985 !important;
+  transition: none !important;
+  will-change: scale;
+}
+.press-fx-reset {
+  scale: 1 !important;
+  transition: none !important;
+}
+.press-fx:hover,
+.press-fx:active { transform: none !important; }
+@supports not (scale: 1) {
+  .press-fx { transform: scale(.985) !important; }
+  .press-fx-reset { transform: none !important; }
+}
+#pressFxLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout paint style;
+}
+.press-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 16px;
+  transform: translate3d(-9999px, -9999px, 0);
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.22) 32%,
+    rgba(255, 255, 255, 0) 66%);
+  will-change: transform, opacity;
+}
+[data-theme="dark"] .press-glow {
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.08) 34%,
+    rgba(255, 255, 255, 0) 68%);
+}
+/* 触屏设备：禁用粘滞 hover 造成的高光延迟/残留和上浮 */
+@media (hover: none), (pointer: coarse) {
+  .book-card:hover {
+    transform: none !important;
+    box-shadow: var(--lg-shadow), var(--lg-inner) !important;
+  }
+  .book-card:hover::after,
+  [data-view="home"] .book-card:hover::after { opacity: 0 !important; }
+  .btn:hover, .icon-btn:hover, .nav-btn:hover, .back-btn:hover, .group-item:hover,
+  .data-link:hover, .dl-file:hover, .user-btn:hover, .lib-tab:hover,
+  .group-pick-opt:hover, .install-tip:hover, .pub-source a:hover { transform: none !important; }
+  .book-card.add-card:hover { transform: none !important; }
+}
+/* 统一按压反馈接管缩放：停用各组件自带的 :active 缩放，避免与 0.985 冲突或滞后 */
+button:active, a:active, [role="button"]:active, [data-action]:active,
+.book-card:active, .flashcard:active, .group-item:active, .group-pick:active,
+.group-pick-opt:active, .choice-opt:active, .sheet-btn:active, .bn-item:active,
+.lib-tab:active, .mini-btn:active, .icon-btn:active, .nav-btn:active, .back-btn:active,
+.ds-action:active, .card-more:active, .study-order-btn:active, .batch-size-opt:active,
+.voice-opt:active, .study-speak:active, .back-speak:active, .pack-row:active,
+.upload-zone:active, .me-row:active {
+  transform: none !important;
+}
+/* 顶部与底部导航不参与页面转场：转场期间保持在原位、不改色、不被遮罩覆盖 */
+html.page-transitioning .topbar { z-index: 90; }
+html.page-transitioning .bottom-nav { z-index: 90; }

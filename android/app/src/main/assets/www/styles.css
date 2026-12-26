@@ -509,14 +509,6 @@ body.kb-open .orb, body.kb-open .modal, body.kb-open .app { animation-play-state
 * { -webkit-tap-highlight-color: transparent !important; }
 button, a, input, textarea, select, [data-action], .book-card, .group-item, .flashcard, .upload-zone, .pack-row { outline: none !important; }
 button:focus, a:focus, [data-action]:focus, .book-card:focus, .group-item:focus { outline: none !important; }
-@keyframes pressPop {
-  0% { transform: scale(1); }
-  22% { transform: scale(.90); }
-  55% { transform: scale(1.045); }
-  78% { transform: scale(.99); }
-  100% { transform: scale(1); }
-}
-.press-pop { animation: pressPop .45s cubic-bezier(.2,.8,.3,1) !important; }
 
 /* ============ 完整词库数据中心 ============ */
 .data-link { display: flex; align-items: center; gap: 18px; padding: 22px 26px; cursor: pointer; transition: transform .3s var(--spring), box-shadow .3s ease; }
