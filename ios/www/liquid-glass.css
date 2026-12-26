@@ -1901,8 +1901,9 @@ html[data-theme="dark"].has-wallpaper [data-view="backup"] .glass {
    - 不使用 opacity / scale / filter 动画，不依赖 View Transition API
    - 动画结束立即移除旧层，DOM 里只保留当前页面
    ============================================================ */
-#pageScroll.is-transitioning > .page-layer:not(.page-moving) .app { visibility: hidden !important; }
-#pageScroll.is-transitioning > .page-layer:not(.is-active) { pointer-events: none; }
+/* 转场期间静止层保持完整显示（新层/当前层用不透明背景覆盖或滑出），页面内所有元素禁止点击防止连点叠层 */
+#pageScroll.is-transitioning > .page-layer,
+#pageScroll.is-transitioning > .page-layer * { pointer-events: none !important; }
 /* 转场期间：顶栏与底部导航固定不动，不参与动画、不变色 */
 html.page-transitioning body { transition: none !important; }
 html.page-transitioning .topbar,
@@ -2005,6 +2006,7 @@ html.page-transitioning .page-layer.page-moving .app :is(.glass, .book-card, .st
   opacity: 0;
   pointer-events: none;
   border-radius: 16px;
+  transition: none !important;
   transform: translate3d(-9999px, -9999px, 0);
   background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%),
     rgba(255, 255, 255, 0.58) 0%,

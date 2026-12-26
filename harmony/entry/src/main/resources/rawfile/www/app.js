@@ -620,13 +620,13 @@ var viewEnterFrom = {}, prevPageHtmlByView = {}, suppressNextTransition = false;
 var PAGE_TRANS_MS = 280;
 var PAGE_TRANS_EASE = 'cubic-bezier(.2,.7,.2,1)';
 var VIEWPORT_W = window.innerWidth || 390; // 缓存视口宽度：转场期间避免读取 innerWidth 触发强制同步布局
-var transState = { active: false, anim: null, timer: 0, moving: null };
+var transState = { active: false, anim: null, timer: 0, moving: null, raf: 0 };
 /* 统一按压反馈状态（pointerdown 立即触发，不等待 click） */
 var PRESS_SELECTOR = 'button, a, label, summary, [role="button"], [data-action], .book-card, .flashcard, .group-item, .pack-row, .upload-zone, .me-row, .lib-tab, .bn-item, .choice-opt, .sheet-btn';
 var PRESS_CANCEL_SELECTOR = 'input, textarea, select, option, [contenteditable="true"], [data-no-press]';
 var PRESS_MOVE_LIMIT = 10;
 var pressFxState = { el: null, pointerId: null, x: 0, y: 0, rect: null };
-var pressFxLayer = null, pressFxGlow = null, pressFxGlowAnim = null;
+var pressFxLayer = null, pressFxGlow = null;
 var pressFxRadiusCache = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
 
 /* 结束当前进行中的转场：取消动画并删除非当前页面层，保证 DOM 中只剩一个 page-layer */
@@ -635,6 +635,10 @@ function finishActiveTransition() {
   var root = document.documentElement;
   var host = pageHostEl();
   clearTimeout(transState.timer);
+  if (transState.raf) {
+    try { cancelAnimationFrame(transState.raf); } catch (e) {}
+    transState.raf = 0;
+  }
   if (transState.anim) {
     try { transState.anim.onfinish = null; transState.anim.cancel(); } catch (e) {}
     transState.anim = null;
@@ -768,14 +772,14 @@ function render(preserveScroll) {
   }
 }
 
-/* 两层页面切换：仅对移动的那一层做 translateX（280ms 缓动），无 opacity / scale。
-   push：旧层静止且只保背景，新层从右滑入覆盖；pop：当前层向右滑出，新层静止在下（内容动画结束后显示）。
-   动画结束立即移除旧层，不长期保留两个页面。 */
+/* 两层页面切换：两层内容都已完整渲染后，下一帧才用 translateX（280ms 缓动）启动动画。
+   push：旧层完整静止在下，新层不透明从右滑入覆盖；pop：下层目标完整静止，当前层不透明向右滑出。
+   动画期间两层均禁止点击（由 host.is-transitioning 的 CSS pointer-events 控制），结束后移除旧层。 */
 function startLayerTransition(type, oldLayer, newLayer) {
   pressFxCancel();
   var host = pageHostEl();
   var root = document.documentElement;
-  if (!host || !oldLayer || !newLayer || !newLayer.parentNode || !newLayer.animate) {
+  if (!host || !oldLayer || !newLayer || !newLayer.parentNode || !newLayer.animate || !window.requestAnimationFrame) {
     finishActiveTransition();
     return;
   }
@@ -784,23 +788,30 @@ function startLayerTransition(type, oldLayer, newLayer) {
   var moving = (type === 'push') ? newLayer : oldLayer;
   moving.classList.add('page-moving');
   moving.style.willChange = 'transform';
-  var opts = { duration: PAGE_TRANS_MS, easing: PAGE_TRANS_EASE, fill: 'both' };
-  var frames = (type === 'push')
-    ? [{ transform: 'translate3d(100%,0,0)' }, { transform: 'translate3d(0,0,0)' }]
-    : [{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(100%,0,0)' }];
-  var anim;
-  try {
-    anim = moving.animate(frames, opts);
-  } catch (e) {
-    finishActiveTransition();
-    return;
-  }
+  // 动画启动前先摆好起始位置，避免第一帧闪现新页或空白
+  if (type === 'push') newLayer.style.transform = 'translate3d(100%,0,0)';
   transState.active = true;
-  transState.anim = anim;
   transState.moving = moving;
-  var done = function () { finishActiveTransition(); };
-  anim.onfinish = done;
-  transState.timer = setTimeout(done, PAGE_TRANS_MS + 40);
+  transState.anim = null;
+  transState.raf = requestAnimationFrame(function () {
+    transState.raf = 0;
+    if (!transState.active || transState.moving !== moving) return;
+    var opts = { duration: PAGE_TRANS_MS, easing: PAGE_TRANS_EASE, fill: 'both' };
+    var frames = (type === 'push')
+      ? [{ transform: 'translate3d(100%,0,0)' }, { transform: 'translate3d(0,0,0)' }]
+      : [{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(100%,0,0)' }];
+    var anim;
+    try {
+      anim = moving.animate(frames, opts);
+    } catch (e) {
+      finishActiveTransition();
+      return;
+    }
+    transState.anim = anim;
+    var done = function () { finishActiveTransition(); };
+    anim.onfinish = done;
+    transState.timer = setTimeout(done, PAGE_TRANS_MS + 40);
+  });
 }
 
 /* 底部导航选中高光胶囊：仅位移滑动（280ms，与页面转场同步），宽度直接设置不参与过渡 */
@@ -866,12 +877,15 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
     layerEl.classList.add('page-moving', 'swiping');
     layerEl.style.transition = 'none';
     layerEl.style.willChange = 'transform';
-    // 下层只放不透明背景层，不显示上一页文字，避免任意一帧出现两页文字
+    // 下层完整显示上一页内容（带不透明背景），当前层跟手向右滑出露出它
     var u = document.createElement('section');
     u.className = 'page-layer swipe-underlay';
     u.setAttribute('data-view', swipeTarget() || 'home');
     var ua = document.createElement('main');
     ua.className = 'app';
+    ua.innerHTML = prevPageHtmlByView[state.view] || '';
+    var st = ua.querySelectorAll('.search-sticky, .select-bar, .study-top');
+    for (var i = 0; i < st.length; i++) { st[i].style.position = 'static'; st[i].style.top = 'auto'; }
     u.appendChild(ua);
     host.appendChild(u);
     underlay = u;
@@ -5418,6 +5432,14 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.43', code: 49, date: '2026-12-26', notes: [
+    '修复切换中间出现空白页：静止层恢复完整显示，进入详情时旧页面保持在下层、新页面用完全不透明背景滑入覆盖；返回时目标页面完整显示在下方、当前页不透明滑出露出它，不再隐藏下层内容',
+    '动画启动改为先完成新层内容与背景渲染并摆好起始位置，再用 requestAnimationFrame 在同一帧启动 translateX 动画，消除渲染空档',
+    '动画期间整个页面层（含所有子元素）禁用点击并增加点击守卫，防止快速连点重复创建页面层；动画结束后恢复点击',
+    '左滑返回手势同样恢复下层完整内容：当前页跟手滑出，松手完成或弹回，取消时滑回原位不空白',
+    '按压高光改为 pointerdown 同一帧直接亮起：pressed 状态同步设置、高光 opacity 直接到 1（无淡入过渡），不再等 click 或 :active；pointerup 先移除 pressed 和高光再执行切页，旧页不残留高光',
+    '转场仅对移动页面关闭实时模糊与阴影动画，底层页面内容和顶栏/底部导航保持正常'
+  ] },
   { v: '1.42', code: 48, date: '2026-12-26', notes: [
     '页面切换结构重做为独立页面层：每个页面是独立的 .page-layer，自带完全不透明背景并独立滚动，切换时不再使用透明快照或临时背景层',
     '进入详情改为新页面从右侧滑入覆盖旧页面；返回改为当前页面向右滑出、露出下方目标页面；仅移动页面做 translateX 平移，全程无 opacity 淡入淡出与 scale 缩放',
@@ -5884,6 +5906,9 @@ function closeImageViewer() {
 }
 
 document.addEventListener('click', function (e) {
+  // 页面切换动画期间整页禁用点击，避免快速连点创建多个页面层
+  var hostEl = pageHostEl();
+  if (hostEl && hostEl.classList.contains('is-transitioning') && e.target && e.target.closest && e.target.closest('#pageScroll')) return;
   // 点击背诵/复习中的单词 → 展开「词性 + 音标」半透明悬浮框；看词识义卡片未翻转（单词条）时不触发
   var swEl = e.target && e.target.closest ? e.target.closest('.study-word') : null;
   if (swEl) {
@@ -6711,10 +6736,6 @@ function pressFxCancel() {
   }
   st.pointerId = null;
   st.rect = null;
-  if (pressFxGlowAnim) {
-    try { pressFxGlowAnim.cancel(); } catch (e) {}
-    pressFxGlowAnim = null;
-  }
   if (pressFxGlow) {
     try { pressFxGlow.style.opacity = '0'; } catch (e2) {}
     try { pressFxGlow.style.transform = 'translate3d(-9999px,-9999px,0)'; } catch (e3) {}
@@ -6755,16 +6776,9 @@ function pressFxStart(e) {
   pressFxGlow.style.transform = 'translate3d(' + r.left.toFixed(2) + 'px,' + r.top.toFixed(2) + 'px,0)';
   pressFxGlow.style.setProperty('--gx', (e.clientX - r.left).toFixed(1) + 'px');
   pressFxGlow.style.setProperty('--gy', (e.clientY - r.top).toFixed(1) + 'px');
-  if (pressFxGlowAnim) { try { pressFxGlowAnim.cancel(); } catch (err2) {} pressFxGlowAnim = null; }
+  // 同步直接到最终亮度：pointerdown 同一帧即亮起，不做淡入过渡
+  pressFxGlow.style.transition = 'none';
   pressFxGlow.style.opacity = '1';
-  if (pressFxGlow.animate) {
-    try {
-      pressFxGlowAnim = pressFxGlow.animate(
-        [{ opacity: 0 }, { opacity: 1 }],
-        { duration: 80, easing: 'ease-out', fill: 'both' }
-      );
-    } catch (err3) {}
-  }
   if (e.pointerType !== 'mouse') hapticOnce(10);
 }
 function pressFxMove(e) {
@@ -6790,6 +6804,7 @@ document.addEventListener('pointercancel', pressFxEnd, { capture: true, passive:
 window.addEventListener('scroll', function () { if (pressFxState.el) pressFxCancel(); }, { capture: true, passive: true });
 window.addEventListener('blur', function () { if (pressFxState.el) pressFxCancel(); });
 document.addEventListener('visibilitychange', function () { if (document.hidden) pressFxCancel(); });
+if (document.body) { try { ensurePressFxLayer(); } catch (e) {} }
 
 /* ==================== 手机端视口同步（软键盘弹出时避免弹窗撕裂/跳动） ==================== */
 var lastVvh = -1, lastVvt = -1, vvTimer = 0;
@@ -7075,7 +7090,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 48, APP_VERSION_NAME = '1.42';
+var APP_VERSION_CODE = 49, APP_VERSION_NAME = '1.43';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
