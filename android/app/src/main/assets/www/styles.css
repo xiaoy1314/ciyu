@@ -58,17 +58,12 @@ body {
   background: transparent;
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
-  transition: color .35s ease;
 }
 /* 独立滚动容器：键盘弹出时锁定其像素高度，页面内容不重排、滚动位置不跳动 */
 .page-scroll {
   height: var(--page-h, 100vh);
   height: var(--page-h, 100svh);
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
-  scrollbar-width: thin;
+  overflow: hidden;
 }
 button, input, textarea { font-family: inherit; }
 button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -138,35 +133,8 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .icon-btn:hover { transform: translateY(-2px); background: var(--glass-bg-strong); }
 .icon-btn svg { width: 20px; height: 20px; }
 
-/* ============ 布局 ============ */
 .app { max-width: 1120px; margin: 0 auto; padding: 30px 22px 80px; }
-.app.view-enter { animation: viewIn .22s cubic-bezier(.2,.8,.3,1) both; }
-@keyframes viewIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-/* ============ 页面推入转场（push / pop） ============ */
-/* push：新页面从右侧滑入 350ms；旧页面同时向左后退 90px 并压暗 25% */
-.app.page-push-in { position: relative; z-index: 18; animation: pagePushIn 350ms cubic-bezier(0, 0, 0.2, 1) both; }
-@keyframes pagePushIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
-.page-snapshot.page-push-out { z-index: 16; animation: pagePushOut 350ms cubic-bezier(0, 0, 0.2, 1) both; }
-@keyframes pagePushOut {
-  from { transform: translateX(0); filter: brightness(1); }
-  to { transform: translateX(-90px); filter: brightness(0.75); }
-}
-/* pop：返回时反向 —— 当前页滑出右侧，返回页从 -90px 压暗态回位 */
-.app.page-pop-in { position: relative; z-index: 16; animation: pagePopIn 350ms cubic-bezier(0, 0, 0.2, 1) both; }
-@keyframes pagePopIn {
-  from { transform: translateX(-90px); filter: brightness(0.75); }
-  to { transform: translateX(0); filter: brightness(1); }
-}
-.page-snapshot.page-pop-out { z-index: 18; animation: pagePopOut 350ms cubic-bezier(0, 0, 0.2, 1) both; }
-@keyframes pagePopOut { from { transform: translateX(0); } to { transform: translateX(100%); } }
-
-/* 旧页面快照层（转场期间临时的视觉副本） */
-.page-snapshot {
-  position: fixed; z-index: 15; overflow: hidden;
-  pointer-events: none; will-change: transform, filter;
-  margin: 0;
-}
 .section { margin-top: 34px; }
 .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
 .section-head h2 { font-size: 19px; margin: 0; font-weight: 720; letter-spacing: -.3px; }
@@ -731,25 +699,18 @@ button:focus, a:focus, [data-action]:focus, .book-card:focus, .group-item:focus 
 }
 
 /* ============ 主题切换过渡 ============ */
-/* 平滑过渡方案（参考开源 theme-transition 的 fade 预设并针对手机 WebView 优化）：
-   切换时先让页面滚动层/顶栏/底部导航以纯 opacity 快速淡出（独立合成层，不触发重排/重绘），
-   在完全不可见的一帧内切换主题并临时关闭所有元素过渡（避免玻璃背景模糊逐帧重算导致掉帧），
-   再让新主题整层淡入。全程只有合成层 opacity 变化，稳定跟手不掉帧。 */
-.page-scroll, .bottom-nav, .topbar { transition: opacity .16s ease; }
-html.theme-fade-out .page-scroll,
+/* 主题淡入淡出只作用于固定顶栏/底部导航；页面容器及其子元素不参与 opacity 过渡 */
+.bottom-nav, .topbar { transition: opacity .16s ease; }
 html.theme-fade-out .bottom-nav,
 html.theme-fade-out .topbar,
-html.theme-fade-in .page-scroll,
 html.theme-fade-in .bottom-nav,
 html.theme-fade-in .topbar { will-change: opacity; }
-html.theme-fade-out .page-scroll,
 html.theme-fade-out .bottom-nav,
 html.theme-fade-out .topbar {
   opacity: 0;
   transition: opacity .12s cubic-bezier(0.4, 0, 1, 1);
   pointer-events: none;
 }
-html.theme-fade-in .page-scroll,
 html.theme-fade-in .bottom-nav,
 html.theme-fade-in .topbar {
   opacity: 1;
@@ -762,13 +723,10 @@ html.theme-swap *::after {
   transition: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-scroll,
   .bottom-nav,
   .topbar,
-  html.theme-fade-out .page-scroll,
   html.theme-fade-out .bottom-nav,
   html.theme-fade-out .topbar,
-  html.theme-fade-in .page-scroll,
   html.theme-fade-in .bottom-nav,
   html.theme-fade-in .topbar { transition: none !important; }
 }

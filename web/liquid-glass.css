@@ -131,9 +131,6 @@ html {
   background-position: center;
   background-repeat: no-repeat;
 }
-/* 深色背景兜底色（渐变/自定义背景加载前也保证不透明） */
-[data-theme="dark"] .page-bg,
-[data-theme="dark"] .page-snapshot.snap-veil { background-color: #0b0b0d !important; }
 /* 转场页面层使用的背景：与 html 固定画布完全一致（含自定义背景），保证不透明且逐像素同色 */
 :root { --page-layer-bg: var(--page-solid-bg); }
 html.has-wallpaper { --page-layer-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.14) 42%, rgba(18, 28, 58, 0.18) 100%), var(--wallpaper); }
@@ -257,11 +254,33 @@ html.has-wallpaper .bg-orbs { opacity: 0; }
 /* 固定顶栏下方独立滚动区：内容只在顶栏下方滚动/裁切，顶栏背景始终稳定不采样滚动内容 */
 :root { --topbar-space: 76px; }
 .page-scroll {
+  position: relative;
   margin-top: var(--topbar-space);
   height: calc(var(--page-h, 100vh) - var(--topbar-space));
   height: calc(var(--page-h, 100svh) - var(--topbar-space));
   padding-top: 0;
+  overflow: hidden;
 }
+/* 页面层：每个页面是独立的整页容器，自带完全不透明的背景，并自行负责滚动 */
+.page-layer {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  background-color: #ffffff;
+  background-image: var(--page-layer-bg);
+  background-size: 100vw var(--page-h, 100vh);
+  background-position: 0 calc(0px - var(--topbar-space));
+  background-repeat: no-repeat;
+  backface-visibility: hidden;
+}
+[data-theme="dark"] .page-layer { background-color: #0b0b0d; }
+.page-layer[data-view="study"] { overflow: hidden; }
+#pageScroll > .page-layer { z-index: 1; }
+#pageScroll > .page-layer.page-moving { z-index: 2; will-change: transform; }
 .nav { margin-left: 2px; gap: 2px; padding: 3px; border-radius: 999px; background: var(--chip); }
 .nav-btn { border-radius: 999px; padding: 8px 15px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 .nav-btn.active {
@@ -964,10 +983,6 @@ h1, h2, h3 { letter-spacing: -0.028em; }
 }
 [data-theme="dark"] .bn-item.active { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.35); }
 .app { padding-bottom: 116px; }
-.app.page-in-right { animation: pageInRight .24s cubic-bezier(.2,.8,.3,1) both; }
-.app.page-in-left { animation: pageInLeft .24s cubic-bezier(.2,.8,.3,1) both; }
-@keyframes pageInRight { from { opacity: .35; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes pageInLeft { from { opacity: .35; transform: translateX(-22px); } to { opacity: 1; transform: translateX(0); } }
 
 /* ---------- 液态玻璃细节精修（棱镜边缘 / 镜面按钮 / 紧凑新建卡片） ---------- */
 .btn {
@@ -1089,20 +1104,13 @@ h1, h2, h3 { letter-spacing: -0.028em; }
   /* 背诵页固定为一屏高，键盘弹出时页面尺寸不变，避免整页重排 */
   body.on-study .page-scroll {
     height: calc(var(--study-h, var(--page-h, 100svh)) - var(--topbar-space));
-    overflow: hidden; display: flex; flex-direction: column;
-    background: var(--bg-1);
   }
-  body.on-study .topbar { flex: none; }
-  body.on-study #app { flex: 1; min-height: 0; width: 100%; max-width: 100%; min-width: 0; margin-left: 0; margin-right: 0; display: flex; flex-direction: column; overflow: hidden; padding-top: 8px; padding-bottom: 8px; }
-  body.on-study .study-wrap { flex: 1; min-height: 0; width: 100%; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 0 10px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-  body.on-study .study-top { flex: none; }
+  .page-layer[data-view="study"] { overflow: hidden; }
+  .page-layer[data-view="study"] .app { height: 100%; min-height: 0; width: 100%; max-width: 100%; min-width: 0; margin-left: 0; margin-right: 0; display: flex; flex-direction: column; overflow: hidden; padding-top: 8px; padding-bottom: 8px; }
+  .page-layer[data-view="study"] .study-wrap { flex: 1; min-height: 0; width: 100%; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 0 10px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .page-layer[data-view="study"] .study-top { flex: none; }
   .flashcard { height: 360px; height: clamp(250px, calc(var(--study-h, var(--page-h, 100svh)) * 0.42), 370px); }
-  body.on-study .flashcard { flex: none; }
-  /* 旧页面原地快照保留背诵页布局（避免转场时 body.on-study 移除导致旧页排版跳变） */
-  .page-snapshot[data-view="study"] { display: flex; flex-direction: column; max-width: 100%; min-width: 0; padding-top: 8px; padding-bottom: 8px; }
-  .page-snapshot[data-view="study"] .study-wrap { flex: 1; min-height: 0; width: 100%; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 0 10px; overflow-y: auto; overflow-x: hidden; }
-  .page-snapshot[data-view="study"] .study-top { flex: none; }
-  .page-snapshot[data-view="study"] .flashcard { flex: none; }
+  .page-layer[data-view="study"] .flashcard { flex: none; }
   .topbar { width: calc(100% - 28px); max-width: none; margin: 0; top: calc(env(safe-area-inset-top, 0px) + 8px); border-radius: 24px; padding: 7px 8px 7px 12px; gap: 8px; }
   .brand { gap: 7px; }
   .brand-mark { width: 32px; height: 32px; }
@@ -1787,12 +1795,6 @@ html[data-theme="dark"].has-wallpaper [data-view="home"] .book-card .desc { colo
 [data-theme="dark"] .sheet-btn.cancel { background: rgba(255, 255, 255, 0.06); box-shadow: none; }
 
 /* ============================================================
-   页面过渡类名全部停用：转场统一由 JS Web Animations API 仅位移驱动
-   ============================================================ */
-.app.view-enter, .app.page-in-right, .app.page-in-left,
-.app.page-push-in, .app.page-pop-in { animation: none !important; }
-
-/* ============================================================
    底部导航：高光胶囊仅位移滑动（280ms，与页面转场同步）+ 选中项缩放
    ============================================================ */
 .bn-ind {
@@ -1800,14 +1802,13 @@ html[data-theme="dark"].has-wallpaper [data-view="home"] .book-card .desc { colo
   width: 0; border-radius: 999px;
   background: var(--glass-bg-strong);
   box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.85), 0 4px 12px var(--glass-shadow);
-  transition: transform .28s cubic-bezier(.2, .7, .2, 1);
-  will-change: transform;
+  transition: none;
   z-index: 0; pointer-events: none;
 }
 .bn-ind.no-anim { transition: none; }
 [data-theme="dark"] .bn-ind { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.35); }
 .bn-item { position: relative; z-index: 1; transition: none; }
-.bn-item svg { transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
+.bn-item svg { transition: none; }
 .bn-item.active { color: var(--text); background: transparent !important; box-shadow: none !important; }
 [data-theme="dark"] .bn-item.active { background: transparent !important; box-shadow: none !important; }
 .bn-item.active svg { transform: scale(1.1); }
@@ -1892,76 +1893,30 @@ html[data-theme="dark"].has-wallpaper [data-view="backup"] .glass {
 .sheet .update-notes { margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: var(--chip); border: 1px solid var(--line); max-height: 34vh; overflow-y: auto; }
 
 /* ============================================================
-   统一页面转场（纯位移 · 280ms · 旧页静止 · 新页不透明覆盖）
-   - 旧页快照固定不动，不做动画、不淡出、不缩放；新页在上层从侧边滑入，完成后旧页立即移除
-   - 新页带唯一的不透明背景层（随页面移动，结束时与 html 固定画布逐像素对齐）
-   - 全程只动 translateX；禁止 opacity 交叉淡入、scale 与 filter 动画
-   - 转场期间关闭所有内容区 backdrop-filter 与阴影，卡片改半透明纯色背景，隐藏背景光斑
+   页面切换结构（2026-12 重做）
+   - 每个页面是独立 .page-layer：独立滚动、完全不透明背景（--page-layer-bg，alpha=1）
+   - push：旧层静止，新层从右侧 translateX(100%) → 0 覆盖旧层
+   - pop：当前层从 0 → translateX(100%) 滑出，下层静止等它离开
+   - 任意时刻只有正在移动的那层显示文字；静止层只提供不透明背景，避免两页文字同帧叠加
+   - 不使用 opacity / scale / filter 动画，不依赖 View Transition API
+   - 动画结束立即移除旧层，DOM 里只保留当前页面
    ============================================================ */
-.page-snapshot,
-.page-snapshot * {
-  animation-play-state: paused !important;
-  transition: none !important;
-}
-.page-snapshot {
-  position: fixed;
-  z-index: 16;
-  overflow: hidden;
-  pointer-events: none;
-  margin: 0;
-  background: transparent !important;
-  border-radius: 0;
-  box-shadow: none !important;
-  contain: layout paint style;
-  transform: none !important;
-  will-change: auto;
-  backface-visibility: hidden;
-  animation: none !important;
-  filter: none !important;
-}
-/* 新页不透明背景层：随移动页面一起滑动，动画结束后与固定画布完全对齐 */
-.page-bg {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100vw;
-  height: 100vh;
-  height: var(--page-h, 100vh);
-  z-index: -1;
-  pointer-events: none;
-  background: var(--page-layer-bg);
-  background-color: #ffffff;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-/* 转场期间旧页快照：只保留与页面一致的不透明背景，不再显示旧页文字内容，
-   确保新页滑入任意一帧都不会同时出现两页文字（不淡出、不缩放、不位移） */
-.page-snapshot.snap-veil {
-  background: var(--page-layer-bg) fixed !important;
-  background-color: #ffffff !important;
-  background-size: cover !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-}
-.page-snapshot.snap-veil > * { visibility: hidden !important; }
-.app.is-transitioning,
-.app.swiping {
-  overflow: hidden;
-  will-change: transform;
-  backface-visibility: hidden;
-  background: transparent !important;
-}
-body:not(.on-study) .app.is-transitioning { min-height: var(--page-h, 100vh); }
-/* 转场期间：顶栏与底部导航保持原样，不参与动画、不做颜色过渡 */
+#pageScroll.is-transitioning > .page-layer:not(.page-moving) .app { visibility: hidden !important; }
+#pageScroll.is-transitioning > .page-layer:not(.is-active) { pointer-events: none; }
+/* 转场期间：顶栏与底部导航固定不动，不参与动画、不变色 */
 html.page-transitioning body { transition: none !important; }
+html.page-transitioning .topbar,
+html.page-transitioning .topbar *,
 html.page-transitioning .bottom-nav,
 html.page-transitioning .bottom-nav * { transition: none !important; animation: none !important; }
-html.page-transitioning .topbar,
-html.page-transitioning .topbar * { transition: none !important; animation: none !important; }
-/* 动画期间隐藏背景光斑、关闭全部内容区实时模糊与阴影（含图标等小元素），避免双倍模糊与逐帧重绘 */
-html.page-transitioning .bg-orbs, html.page-transitioning .bg-orbs * { animation: none !important; }
-html.page-transitioning .app *,
-html.page-transitioning .page-snapshot * {
+html.page-transitioning .topbar { z-index: 90; }
+html.page-transitioning .bottom-nav { z-index: 90; }
+/* 动画期间暂停实时模糊、关闭阴影与子元素动画/过渡；结束后自动恢复 */
+html.page-transitioning .bg-orbs,
+html.page-transitioning .bg-orbs * { animation: none !important; }
+html.page-transitioning .page-layer.page-moving .app *,
+html.page-transitioning .page-layer.page-moving .app *::before,
+html.page-transitioning .page-layer.page-moving .app *::after {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   box-shadow: none !important;
@@ -1969,25 +1924,11 @@ html.page-transitioning .page-snapshot * {
   transition: none !important;
   animation: none !important;
 }
-/* 伪元素（进度条扫光、卡片光晕等）也暂停动画，避免转场期间额外绘制 */
-html.page-transitioning .app *::before,
-html.page-transitioning .app *::after,
-html.page-transitioning .page-snapshot *::before,
-html.page-transitioning .page-snapshot *::after {
-  animation: none !important;
-  transition: none !important;
-  box-shadow: none !important;
-}
-html.page-transitioning .app::before,
-html.page-transitioning .app::after,
-html.page-transitioning .flashcard::before,
-html.page-transitioning .book-card::before { display: none !important; background: none !important; }
-/* 卡片/玻璃容器在转场期间改用半透明纯色背景，去掉大面积渐变与噪点层 */
-html.page-transitioning .app :is(.glass, .book-card, .stat-box, .panel, .chart-wrap, .data-link,
-  .lib-switch, .detail-head, .search-sticky, .fc-face, .complete, .lib-preview,
-  .me-head, .me-stats, .me-list, .me-card, .dict-status, .study-card, .choice-opt,
-  .add-card, .lib-tab, .pub-card, .group-item, .group-pick, .sheet, .modal),
-html.page-transitioning .page-snapshot :is(.glass, .book-card, .stat-box, .panel, .chart-wrap, .data-link,
+html.page-transitioning .page-layer.page-moving .app::before,
+html.page-transitioning .page-layer.page-moving .app::after,
+html.page-transitioning .page-layer.page-moving .flashcard::before,
+html.page-transitioning .page-layer.page-moving .book-card::before { display: none !important; background: none !important; }
+html.page-transitioning .page-layer.page-moving .app :is(.glass, .book-card, .stat-box, .panel, .chart-wrap, .data-link,
   .lib-switch, .detail-head, .search-sticky, .fc-face, .complete, .lib-preview,
   .me-head, .me-stats, .me-list, .me-card, .dict-status, .study-card, .choice-opt,
   .add-card, .lib-tab, .pub-card, .group-item, .group-pick, .sheet, .modal) {
@@ -1998,6 +1939,14 @@ html.page-transitioning .page-snapshot :is(.glass, .book-card, .stat-box, .panel
   backdrop-filter: none !important;
   box-shadow: none !important;
 }
+/* 底部导航：固定悬浮，进入子页面时直接切换显隐（不滑动、不淡化、不变色） */
+.bottom-nav { transition: none; }
+.bottom-nav.bn-hide {
+  transform: translate3d(-50%, 150%, 0);
+  opacity: 1;
+  pointer-events: none;
+}
+
 /* 底部导航：固定悬浮，进入子页面时只位移滑出（不淡出、不变色），返回时滑入 */
 .bottom-nav { transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
 .bottom-nav.bn-hide {

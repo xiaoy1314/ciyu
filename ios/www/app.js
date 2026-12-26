@@ -31,8 +31,18 @@ function lsGet(k, fb) {
 }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 
-/* 页面滚动统一走 #pageScroll 容器（键盘弹出时锁高，避免整页重排跳动） */
-function pageScrollEl() { return document.getElementById('pageScroll'); }
+/* 页面层叠结构：每个 .page-layer 是独立滚动、自带不透明背景的整页容器；同一时刻最多两个，动画结束即移除非当前层 */
+function pageHostEl() { return document.getElementById('pageScroll'); }
+function activePageLayer() {
+  var host = pageHostEl();
+  if (!host) return null;
+  return host.querySelector(':scope > .page-layer.is-active') || host.querySelector(':scope > .page-layer');
+}
+function activeAppEl() {
+  var layer = activePageLayer();
+  return layer ? layer.querySelector('.app') : null;
+}
+function pageScrollEl() { return activePageLayer() || pageHostEl(); }
 function getPageScrollY() {
   var el = pageScrollEl();
   return el ? el.scrollTop : (window.scrollY || window.pageYOffset || 0);
@@ -110,7 +120,7 @@ document.addEventListener('focusout', function () {
 var kbScrollLockY = null, kbScrollRestoreTimer = 0, kbResizePending = false;
 (function () {
   document.addEventListener('scroll', function (e) {
-    if (e.target && e.target.id === 'pageScroll' && !kbResizePending) {
+    if (e.target && e.target.classList && e.target.classList.contains('page-layer') && !kbResizePending) {
       kbScrollLockY = e.target.scrollTop;
     }
   }, true);
@@ -610,7 +620,7 @@ var viewEnterFrom = {}, prevPageHtmlByView = {}, suppressNextTransition = false;
 var PAGE_TRANS_MS = 280;
 var PAGE_TRANS_EASE = 'cubic-bezier(.2,.7,.2,1)';
 var VIEWPORT_W = window.innerWidth || 390; // 缓存视口宽度：转场期间避免读取 innerWidth 触发强制同步布局
-var transState = { snap: null, anims: [], timer: 0 };
+var transState = { active: false, anim: null, timer: 0, moving: null };
 /* 统一按压反馈状态（pointerdown 立即触发，不等待 click） */
 var PRESS_SELECTOR = 'button, a, label, summary, [role="button"], [data-action], .book-card, .flashcard, .group-item, .pack-row, .upload-zone, .me-row, .lib-tab, .bn-item, .choice-opt, .sheet-btn';
 var PRESS_CANCEL_SELECTOR = 'input, textarea, select, option, [contenteditable="true"], [data-no-press]';
@@ -619,111 +629,101 @@ var pressFxState = { el: null, pointerId: null, x: 0, y: 0, rect: null };
 var pressFxLayer = null, pressFxGlow = null, pressFxGlowAnim = null;
 var pressFxRadiusCache = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
 
-/* 结束当前进行中的转场：取消动画、移除旧页快照、恢复被临时关闭的模糊 */
+/* 结束当前进行中的转场：取消动画并删除非当前页面层，保证 DOM 中只剩一个 page-layer */
 function finishActiveTransition() {
   pressFxCancel();
   var root = document.documentElement;
-  var active = transState.timer || transState.anims.length || transState.snap || root.classList.contains('page-transitioning');
-  if (!active) return;
+  var host = pageHostEl();
   clearTimeout(transState.timer);
-  for (var i = 0; i < transState.anims.length; i++) {
-    try { transState.anims[i].onfinish = null; transState.anims[i].cancel(); } catch (e) {}
+  if (transState.anim) {
+    try { transState.anim.onfinish = null; transState.anim.cancel(); } catch (e) {}
+    transState.anim = null;
   }
-  if (transState.snap && transState.snap.parentNode) transState.snap.parentNode.removeChild(transState.snap);
-  transState.snap = null;
-  transState.anims = [];
   transState.timer = 0;
+  transState.active = false;
+  transState.moving = null;
   root.classList.remove('page-transitioning');
-  var app = document.getElementById('app');
-  if (app) {
-    app.classList.remove('is-transitioning');
-    app.style.position = '';
-    app.style.zIndex = '';
-    app.style.transform = '';
-    app.style.willChange = '';
-    app.style.background = '';
-    var kids = app.children;
-    for (var b = kids.length - 1; b >= 0; b--) {
-      if (kids[b].classList && kids[b].classList.contains('page-bg')) app.removeChild(kids[b]);
+  if (host) {
+    host.classList.remove('is-transitioning');
+    var layers = host.querySelectorAll(':scope > .page-layer');
+    var activeLayer = host.querySelector(':scope > .page-layer.is-active');
+    for (var i = layers.length - 1; i >= 0; i--) {
+      var l = layers[i];
+      if (activeLayer && l !== activeLayer) {
+        if (l.parentNode) l.parentNode.removeChild(l);
+        continue;
+      }
+      l.classList.remove('page-moving', 'swiping');
+      l.style.transform = '';
+      l.style.willChange = '';
+      l.style.zIndex = '';
     }
   }
-}
-
-/* 旧页面快照：直接把正在显示的 #app 原地转为 fixed 快照（不再 clone 整棵 DOM）
-   既省掉克隆/重新布局开销，也避免旧页文字重影；背景由 .page-bg 固定层提供。 */
-function makePageSnapshot(oldApp, viewName) {
-  var app = oldApp || $('#app');
-  // 切换前先终止任何按压反馈，避免旧页卡片带着高光/缩放进入快照
-  pressFxCancel();
-  var r = app.getBoundingClientRect();
-  // 粘性搜索条按当前视口位置转为绝对定位，快照内不吸顶、不跳动
-  var stickies = app.querySelectorAll('.search-sticky');
-  for (var k = 0; k < stickies.length; k++) {
-    var sr = stickies[k].getBoundingClientRect();
-    stickies[k].style.position = 'absolute';
-    stickies[k].style.top = (sr.top - r.top) + 'px';
-    stickies[k].style.left = (sr.left - r.left) + 'px';
-    stickies[k].style.width = sr.width + 'px';
-    stickies[k].style.margin = '0';
-  }
-  try {
-    if (document.activeElement && app.contains(document.activeElement)) document.activeElement.blur();
-  } catch (e) {}
-  var stalePressed = app.querySelectorAll('.press-fx, .press-fx-reset, .press-pop');
-  for (var j = 0; j < stalePressed.length; j++) {
-    stalePressed[j].classList.remove('press-fx', 'press-fx-reset', 'press-pop');
-  }
-  app.removeAttribute('id');
-  app.className = 'app page-snapshot';
-  app.style.cssText = 'position:fixed;top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + r.height + 'px;overflow:hidden;pointer-events:none;margin:0;z-index:16;transform:none;will-change:auto;background:transparent;';
-  app.__rect = { left: r.left, top: r.top, width: r.width, height: r.height };
-  app.setAttribute('data-view', viewName || state.view);
-  return app;
 }
 
 function render(preserveScroll) {
   pressFxCancel();
   hideWordTip();
   finishActiveTransition();
-  var app = $('#app');
-  var savedY = getPageScrollY();
-  // 判断本次切换是推入还是返回；旧页面原地转为快照，新页面用全新节点承接
+  var host = pageHostEl();
+  if (!host) return;
+  var prevLayer = activePageLayer();
+  var prevApp = prevLayer ? prevLayer.querySelector('.app') : null;
+  var savedY = prevLayer ? prevLayer.scrollTop : 0;
+  var prevViewName = lastRenderedView;
+  var viewChanged = state.view !== lastRenderedView;
   var transType = '';
-  var transSnap = null;
   var skippingTransition = suppressNextTransition;
-  var promoteOld = false;
-  if (state.view !== lastRenderedView && lastRenderedView) {
-    viewEnterFrom[state.view] = lastRenderedView;
+  suppressNextTransition = false;
+  var animated = false;
+  if (viewChanged && prevViewName) {
+    viewEnterFrom[state.view] = prevViewName;
     if (!skippingTransition) {
-      var pd = VIEW_DEPTH[lastRenderedView];
+      var pd = VIEW_DEPTH[prevViewName];
       var cd = VIEW_DEPTH[state.view];
       if (pd !== undefined && cd !== undefined && pd !== cd) {
         transType = cd > pd ? 'push' : 'pop';
-        if (transType === 'push') prevPageHtmlByView[state.view] = app.innerHTML;
-        promoteOld = true;
+        if (transType === 'push' && prevApp) prevPageHtmlByView[state.view] = prevApp.innerHTML;
+        animated = true;
       }
     }
   }
-  suppressNextTransition = false;
-  if (promoteOld) {
-    var prevViewName = lastRenderedView;
-    transSnap = makePageSnapshot(app, prevViewName);
-    var newApp = document.createElement('main');
-    newApp.id = 'app';
-    newApp.className = 'app';
-    (pageScrollEl() || document.body).appendChild(newApp);
-    app = newApp;
-  }
-  // 先确定本次滚动目标：0 时在旧内容上直接归零，避免新内容替换后 scrollTo 触发整页强制重排
   var targetY = preserveScroll ? savedY : (pendingScrollRestore != null ? pendingScrollRestore : 0);
-  var restorePending = !preserveScroll && pendingScrollRestore != null;
   pendingScrollRestore = null;
-  var newAppRect = null;
-  if (transSnap) {
-    var baseTop = transSnap.__rect.top + savedY;
-    newAppRect = { left: transSnap.__rect.left, top: baseTop - targetY, width: transSnap.__rect.width, height: transSnap.__rect.height };
+
+  // 需要动画（进/退子页面）时新建第二个页面层；同层/标签直切/首次渲染复用当前层，DOM 里始终只有一个页面
+  var reuse = !!prevLayer && !animated;
+  var layer, app;
+  if (reuse) {
+    layer = prevLayer;
+    layer.className = 'page-layer is-active';
+    layer.style.transform = '';
+    layer.style.willChange = '';
+    layer.style.zIndex = '';
+    app = prevApp || layer.querySelector('.app');
+    if (!app) {
+      app = document.createElement('main');
+      app.className = 'app';
+      layer.appendChild(app);
+    }
+  } else {
+    layer = document.createElement('section');
+    layer.className = 'page-layer is-active';
+    app = document.createElement('main');
+    app.className = 'app';
+    app.id = 'app';
+    layer.appendChild(app);
+    if (prevApp && prevApp.id === 'app') prevApp.removeAttribute('id');
   }
-  if (targetY === 0 && savedY !== 0) setPageScrollY(0);
+  if (app.id !== 'app') app.id = 'app';
+  layer.setAttribute('data-view', state.view);
+  if (animated) {
+    if (prevLayer) prevLayer.classList.remove('is-active');
+    host.appendChild(layer);
+  } else if (!reuse) {
+    host.appendChild(layer);
+  }
+
   if (state.view === 'home') app.innerHTML = viewHome();
   else if (state.view === 'library') app.innerHTML = viewLibrary();
   else if (state.view === 'detail') app.innerHTML = viewDetail();
@@ -747,86 +747,59 @@ function render(preserveScroll) {
     });
   }
   if (state.view !== 'detail') { state.selectMode = false; state.selectedKeys = {}; }
-  if (document.body.getAttribute('data-view') !== state.view) document.body.setAttribute('data-view', state.view);
   document.body.classList.toggle('on-study', state.view === 'study' && !!(state.studySession && !state.studySession.done));
   if (document.body.classList.contains('on-study')) scheduleStudySync();
   attachTilt();
-  if (state.view !== lastRenderedView) {
-    lastRenderedView = state.view;
-    if (skippingTransition) {
-      // 手势返回已完成滑出：不再重复播放转场
-      if (transSnap && transSnap.parentNode) transSnap.parentNode.removeChild(transSnap);
-    } else {
-      startPageTransition(transType, transSnap, newAppRect);
-    }
-  }
+
+  // 切换目标页滚动位置（新层/标签直切由记忆恢复，返回携带缓存的滚动位置）
   if (preserveScroll) {
-    if (savedY !== 0) setPageScrollY(savedY);
-  } else if (restorePending) {
-    if (targetY !== 0) setPageScrollY(targetY);
+    if (savedY !== layer.scrollTop) layer.scrollTop = savedY;
+  } else if (targetY !== 0) {
+    layer.scrollTop = targetY;
+  } else if (layer.scrollTop !== 0) {
+    layer.scrollTop = 0;
   }
+
+  if (viewChanged) lastRenderedView = state.view;
   if (state.view === 'home' || state.view === 'library') requestAnimationFrame(updateLibTabsFade);
-  if (state.view === 'home' || state.view === 'library' || state.view === 'me') updateBottomNavIndicator();
-}
-/* 页面转场内部固定背景层：始终与 html 画布逐像素对齐 */
-function bgLayerTransform(rect, x) {
-  return 'translate3d(' + (-rect.left - x) + 'px,' + (-rect.top) + 'px,0)';
-}
-function createPageBg(host, rect) {
-  var bg = document.createElement('div');
-  bg.className = 'page-bg';
-  bg.style.transform = bgLayerTransform(rect, 0);
-  host.insertBefore(bg, host.firstChild);
-  return bg;
+  if (state.view === 'home' || state.view === 'library' || state.view === 'me') updateBottomNavIndicator(true);
+  if (viewChanged && animated) {
+    startLayerTransition(transType, prevLayer, layer);
+  }
 }
 
-/* 启动页面转场：只移动新页面（translateX，GPU 合成），旧页快照完全静止在下方，滑入完成后立即移除。
-   新页面自带不透明背景层；转场期间不透明覆盖旧页，杜绝半透明叠加与文字重影。 */
-function startPageTransition(type, snap, rect) {
+/* 两层页面切换：仅对移动的那一层做 translateX（280ms 缓动），无 opacity / scale。
+   push：旧层静止且只保背景，新层从右滑入覆盖；pop：当前层向右滑出，新层静止在下（内容动画结束后显示）。
+   动画结束立即移除旧层，不长期保留两个页面。 */
+function startLayerTransition(type, oldLayer, newLayer) {
   pressFxCancel();
-  var app = document.getElementById('app');
-  if (!app) { if (snap && snap.parentNode) snap.parentNode.removeChild(snap); return; }
+  var host = pageHostEl();
   var root = document.documentElement;
-  root.classList.add('page-transitioning');
-  app.classList.add('is-transitioning');
-  if (!app.animate) { if (snap && snap.parentNode) snap.parentNode.removeChild(snap); finishActiveTransition(); return; }
-  var opts = { duration: PAGE_TRANS_MS, easing: PAGE_TRANS_EASE, fill: 'both' };
-  var anims = [];
-  app.style.position = 'relative';
-  var ar = rect || (snap && snap.__rect) || { left: 0, top: 0, width: VIEWPORT_W, height: 0 };
-  try {
-    if (snap) {
-      app.style.zIndex = '18';
-      snap.style.zIndex = '16';
-      snap.style.transform = 'none';
-      // 旧页在滑入期间只保留不透明同色背景、不显示文字内容，确保任意一帧不会同时看到两页文字
-      snap.classList.add('snap-veil');
-      // 仅给新页面铺一层不透明背景（随页面移动），旧页快照保持静止透明，不重复计算背景
-      createPageBg(app, ar);
-      var from = type === 'pop' ? '-100%' : '100%';
-      app.style.willChange = 'transform';
-      anims.push(app.animate([
-        { transform: 'translate3d(' + from + ',0,0)' },
-        { transform: 'translate3d(0,0,0)' }
-      ], opts));
-    } else {
-      // 主页面切换（无旧页叠加）：单页轻微横向位移
-      app.style.zIndex = '18';
-      app.style.willChange = 'transform';
-      anims.push(app.animate([
-        { transform: 'translate3d(10px,0,0)' },
-        { transform: 'translate3d(0,0,0)' }
-      ], opts));
-    }
-  } catch (e) {
-    if (snap && snap.parentNode) snap.parentNode.removeChild(snap);
+  if (!host || !oldLayer || !newLayer || !newLayer.parentNode || !newLayer.animate) {
     finishActiveTransition();
     return;
   }
-  transState.snap = snap || null;
-  transState.anims = anims;
+  root.classList.add('page-transitioning');
+  host.classList.add('is-transitioning');
+  var moving = (type === 'push') ? newLayer : oldLayer;
+  moving.classList.add('page-moving');
+  moving.style.willChange = 'transform';
+  var opts = { duration: PAGE_TRANS_MS, easing: PAGE_TRANS_EASE, fill: 'both' };
+  var frames = (type === 'push')
+    ? [{ transform: 'translate3d(100%,0,0)' }, { transform: 'translate3d(0,0,0)' }]
+    : [{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(100%,0,0)' }];
+  var anim;
+  try {
+    anim = moving.animate(frames, opts);
+  } catch (e) {
+    finishActiveTransition();
+    return;
+  }
+  transState.active = true;
+  transState.anim = anim;
+  transState.moving = moving;
   var done = function () { finishActiveTransition(); };
-  if (anims[0]) anims[0].onfinish = done;
+  anim.onfinish = done;
   transState.timer = setTimeout(done, PAGE_TRANS_MS + 40);
 }
 
@@ -859,7 +832,7 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
 /* ==================== 左边缘右滑返回手势（跟手 + 松手判定返回或弹回） ==================== */
 (function initSwipeBackGesture() {
   var startX = 0, startY = 0, dx = 0, tracking = false, active = false;
-  var appEl = null, underlay = null, appBg = null, appRect = null, endTimer = 0;
+  var layerEl = null, underlay = null, endTimer = 0;
   var EDGE = 26;
   function swipeTarget() {
     if (!(VIEW_DEPTH[state.view] > 0)) return '';
@@ -867,45 +840,40 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
   }
   function cleanup() {
     clearTimeout(endTimer);
+    var host = pageHostEl();
     document.documentElement.classList.remove('page-transitioning');
-    if (appBg && appBg.parentNode) appBg.parentNode.removeChild(appBg);
-    appBg = null;
+    if (host) host.classList.remove('is-transitioning');
     if (underlay && underlay.parentNode) underlay.parentNode.removeChild(underlay);
     underlay = null;
-    if (appEl) {
-      appEl.classList.remove('swiping');
-      appEl.style.transition = '';
-      appEl.style.transform = '';
-      appEl.style.willChange = '';
-      appEl.style.position = '';
-      appEl.style.zIndex = '';
+    if (layerEl) {
+      layerEl.classList.remove('page-moving', 'swiping');
+      layerEl.style.transition = '';
+      layerEl.style.transform = '';
+      layerEl.style.willChange = '';
+      layerEl.style.zIndex = '';
     }
-    appEl = null;
-    appRect = null;
+    layerEl = null;
     active = false;
     dx = 0;
   }
   function begin() {
     pressFxCancel();
-    appEl = document.getElementById('app');
-    if (!appEl) return;
-    var r = appEl.getBoundingClientRect();
-    appRect = { left: r.left, top: r.top, width: r.width, height: r.height };
+    layerEl = activePageLayer();
+    if (!layerEl) return;
+    var host = pageHostEl();
     document.documentElement.classList.add('page-transitioning');
-    appEl.classList.add('swiping');
-    appEl.style.transition = 'none';
-    appEl.style.position = 'relative';
-    appEl.style.zIndex = '18';
-    appBg = createPageBg(appEl, appRect);
-    // 上一页预览固定在下方静止不动；只有当前页跟手指向右滑出，避免两页同时位移
-    var u = document.createElement('div');
-    u.className = 'app page-snapshot swipe-underlay';
-    u.innerHTML = prevPageHtmlByView[state.view] || '';
-    var st = u.querySelectorAll('.search-sticky, .select-bar, .study-top');
-    for (var i = 0; i < st.length; i++) { st[i].style.position = 'static'; st[i].style.top = 'auto'; }
-    u.style.cssText = 'position:fixed;top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + r.height + 'px;overflow:hidden;pointer-events:none;margin:0;z-index:16;transform:none;background:transparent;';
+    host.classList.add('is-transitioning');
+    layerEl.classList.add('page-moving', 'swiping');
+    layerEl.style.transition = 'none';
+    layerEl.style.willChange = 'transform';
+    // 下层只放不透明背景层，不显示上一页文字，避免任意一帧出现两页文字
+    var u = document.createElement('section');
+    u.className = 'page-layer swipe-underlay';
     u.setAttribute('data-view', swipeTarget() || 'home');
-    (pageScrollEl() || document.body).appendChild(u);
+    var ua = document.createElement('main');
+    ua.className = 'app';
+    u.appendChild(ua);
+    host.appendChild(u);
     underlay = u;
   }
   document.addEventListener('touchstart', function (e) {
@@ -934,23 +902,18 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
     if (e.cancelable) e.preventDefault();
     var w = VIEWPORT_W || 390;
     dx = Math.max(0, Math.min(w, mx));
-    if (appEl) appEl.style.transform = 'translate3d(' + dx + 'px,0,0)';
-    if (appBg) appBg.style.transform = bgLayerTransform(appRect, dx);
+    if (layerEl) layerEl.style.transform = 'translate3d(' + dx + 'px,0,0)';
   }, { passive: false });
   function finish() {
     if (!tracking) return;
     tracking = false;
-    if (!active || !appEl) { cleanup(); return; }
+    if (!active || !layerEl) { cleanup(); return; }
     var w = VIEWPORT_W || 390;
     var shouldBack = dx > Math.min(110, w * 0.3);
     if (shouldBack) {
       var target = swipeTarget();
-      appEl.style.transition = 'transform .2s cubic-bezier(.2,.7,.2,1)';
-      appEl.style.transform = 'translate3d(' + w + 'px,0,0)';
-      if (appBg) {
-        appBg.style.transition = 'transform .2s cubic-bezier(.2,.7,.2,1)';
-        appBg.style.transform = bgLayerTransform(appRect, w);
-      }
+      layerEl.style.transition = 'transform .2s cubic-bezier(.2,.7,.2,1)';
+      layerEl.style.transform = 'translate3d(' + w + 'px,0,0)';
       endTimer = setTimeout(function () {
         cleanup();
         if (state.view === 'study') stopStudyAudio();
@@ -961,12 +924,8 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
         }
       }, 190);
     } else {
-      appEl.style.transition = 'transform .28s cubic-bezier(.2,1.1,.4,1)';
-      appEl.style.transform = 'translate3d(0,0,0)';
-      if (appBg) {
-        appBg.style.transition = 'transform .28s cubic-bezier(.2,1.1,.4,1)';
-        appBg.style.transform = bgLayerTransform(appRect, 0);
-      }
+      layerEl.style.transition = 'transform .28s cubic-bezier(.2,1.1,.4,1)';
+      layerEl.style.transform = 'translate3d(0,0,0)';
       endTimer = setTimeout(function () { cleanup(); }, 300);
     }
   }
@@ -976,7 +935,7 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
 
 /* 词库分类标签横向滚动：右侧渐隐，提示还能继续往右滑 */
 function updateLibTabsFade() {
-  var app = document.getElementById('app');
+  var app = activeAppEl();
   var el = app ? app.querySelector('.lib-tabs') : null;
   if (!el) return;
   var more = (el.scrollWidth - el.scrollLeft - el.clientWidth) > 6;
@@ -1565,7 +1524,7 @@ function hapticOnce(ms) {
 }
 function attachTilt() {
   if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
-  var app = document.getElementById('app');
+  var app = activeAppEl();
   if (!app) return;
   $$('.book-card, .flashcard', app).forEach(function (card) {
     card.addEventListener('mousemove', function (e) {
@@ -5459,6 +5418,14 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.42', code: 48, date: '2026-12-26', notes: [
+    '页面切换结构重做为独立页面层：每个页面是独立的 .page-layer，自带完全不透明背景并独立滚动，切换时不再使用透明快照或临时背景层',
+    '进入详情改为新页面从右侧滑入覆盖旧页面；返回改为当前页面向右滑出、露出下方目标页面；仅移动页面做 translateX 平移，全程无 opacity 淡入淡出与 scale 缩放',
+    '任意一帧只显示正在移动的那一个页面的文字，静止层仅提供不透明背景，彻底消除新旧两页文字叠层；动画结束立即移除旧层，DOM 中始终只保留一个页面层',
+    '底部标签切换（背诵 / 词库 / 我的）改为单页面直接切换，无交叉淡入淡出、无双层文字；底部导航与顶栏固定不动、不参与动画',
+    '移除页面容器的全局 opacity 过渡与旧版页面 opacity 动画规则；转场期间仅对移动页面暂停实时模糊、简化阴影与伪元素动画，结束后恢复',
+    '沿用 v1.41 的统一按压反馈（pointerdown 立即 0.985 缩放 + 触点径向高光 + 10ms 震动）及此前全部功能'
+  ] },
   { v: '1.41', code: 47, date: '2026-12-26', notes: [
     '统一按压反馈改为 pointerdown 立即触发：按下瞬间卡片 scale 0.985，以手指触点为圆心径向高光在 100ms 内淡入，并触发一次 10ms 轻震动，不再等待 click',
     '修复触屏粘滞 hover 导致的高光延迟与残留：触屏设备关闭卡片 hover 上浮与 ::after 高光，删除旧版 450ms 弹跳动画；pointerup / pointercancel / 滑动超过阈值 / 移出卡片 / 滚动时立即复位',
@@ -6764,7 +6731,7 @@ function pressFxStart(e) {
   var t = raw.closest(PRESS_SELECTOR);
   if (!t) return;
   if (t.disabled || t.getAttribute('aria-disabled') === 'true') return;
-  if (t.closest('.page-snapshot')) return;
+  if (t.closest('.page-layer:not(.is-active)')) return;
   t.classList.remove('press-fx-reset');
   var r = t.getBoundingClientRect();
   if (!r.width || !r.height) return;
@@ -7108,7 +7075,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 47, APP_VERSION_NAME = '1.41';
+var APP_VERSION_CODE = 48, APP_VERSION_NAME = '1.42';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
