@@ -616,16 +616,16 @@ var TAB_ORDER = { home: 0, library: 1, me: 2 };
 var viewScrollMem = {}, pendingScrollRestore = null;
 /* 页面转场辅助：来源记录 / 上一页 HTML 预览（用于手势返回）/ 跳过下一次转场动画 */
 var viewEnterFrom = {}, prevPageHtmlByView = {}, suppressNextTransition = false;
-/* 页面转场时长与缓动：280ms 先快后慢，与底部导航胶囊滑动保持一致 */
-var PAGE_TRANS_MS = 280;
-var PAGE_TRANS_EASE = 'cubic-bezier(.2,.7,.2,1)';
+/* 页面转场时长与缓动：360ms ease-out（前快后慢），进入/返回/左滑手势统一使用 */
+var PAGE_TRANS_MS = 360;
+var PAGE_TRANS_EASE = 'cubic-bezier(.22,.61,.36,1)';
 var VIEWPORT_W = window.innerWidth || 390; // 缓存视口宽度：转场期间避免读取 innerWidth 触发强制同步布局
 var transState = { active: false, anim: null, timer: 0, moving: null, raf: 0 };
 /* 统一按压反馈状态（pointerdown 立即触发，不等待 click） */
-var PRESS_SELECTOR = 'button, a, label, summary, [role="button"], [data-action], .book-card, .flashcard, .group-item, .pack-row, .upload-zone, .me-row, .lib-tab, .bn-item, .choice-opt, .sheet-btn';
+var PRESS_SELECTOR = 'button, a, label, summary, [role="button"], [data-action], .book-card, .flashcard, .group-item, .pack-row, .upload-zone, .me-row, .lib-tab, .bn-item, .choice-opt, .sheet-btn, .pub-card, .data-link, .word-row, .me-card, .study-card, .install-tip, .dict-cand-card, .book-icon, .pub-source';
 var PRESS_CANCEL_SELECTOR = 'input, textarea, select, option, [contenteditable="true"], [data-no-press]';
 var PRESS_MOVE_LIMIT = 10;
-var pressFxState = { el: null, pointerId: null, x: 0, y: 0, rect: null };
+var pressFxState = { el: null, pointerId: null, x: 0, y: 0, rect: null, scrollY: 0, scrollTop: 0, resetTimer: 0 };
 var pressFxLayer = null, pressFxGlow = null;
 var pressFxRadiusCache = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
 
@@ -772,7 +772,7 @@ function render(preserveScroll) {
   }
 }
 
-/* 两层页面切换：两层内容都已完整渲染后，下一帧才用 translateX（280ms 缓动）启动动画。
+/* 两层页面切换：两层内容都已完整渲染后，下一帧才用 translateX（360ms ease-out）启动动画。
    push：旧层完整静止在下，新层不透明从右滑入覆盖；pop：下层目标完整静止，当前层不透明向右滑出。
    动画期间两层均禁止点击（由 host.is-transitioning 的 CSS pointer-events 控制），结束后移除旧层。 */
 function startLayerTransition(type, oldLayer, newLayer) {
@@ -810,7 +810,7 @@ function startLayerTransition(type, oldLayer, newLayer) {
     transState.anim = anim;
     var done = function () { finishActiveTransition(); };
     anim.onfinish = done;
-    transState.timer = setTimeout(done, PAGE_TRANS_MS + 40);
+    transState.timer = setTimeout(done, PAGE_TRANS_MS + 60);
   });
 }
 
@@ -849,6 +849,7 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
     if (!(VIEW_DEPTH[state.view] > 0)) return '';
     return viewEnterFrom[state.view] || ({ detail: 'home', study: 'detail', account: 'me', backup: 'me', stats: 'me' })[state.view] || '';
   }
+  var ending = false;
   function cleanup() {
     clearTimeout(endTimer);
     var host = pageHostEl();
@@ -865,6 +866,8 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
     }
     layerEl = null;
     active = false;
+    tracking = false;
+    ending = false;
     dx = 0;
   }
   function begin() {
@@ -891,6 +894,7 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
     underlay = u;
   }
   document.addEventListener('touchstart', function (e) {
+    if (ending) return;
     if (e.touches.length !== 1) return;
     if (document.body.classList.contains('modal-open')) return;
     if (!swipeTarget()) return;
@@ -922,25 +926,28 @@ window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth |
     if (!tracking) return;
     tracking = false;
     if (!active || !layerEl) { cleanup(); return; }
+    ending = true;
     var w = VIEWPORT_W || 390;
     var shouldBack = dx > Math.min(110, w * 0.3);
+    // 返回与取消都使用与页面转场一致的 360ms ease-out（前快后慢、无过冲），避免闪空白
+    var trans = 'transform ' + PAGE_TRANS_MS + 'ms ' + PAGE_TRANS_EASE;
     if (shouldBack) {
       var target = swipeTarget();
-      layerEl.style.transition = 'transform .2s cubic-bezier(.2,.7,.2,1)';
+      layerEl.style.transition = trans;
       layerEl.style.transform = 'translate3d(' + w + 'px,0,0)';
       endTimer = setTimeout(function () {
-        cleanup();
         if (state.view === 'study') stopStudyAudio();
         if (target) {
           suppressNextTransition = true;
           state.view = target;
           render();
         }
-      }, 190);
+        cleanup();
+      }, PAGE_TRANS_MS + 20);
     } else {
-      layerEl.style.transition = 'transform .28s cubic-bezier(.2,1.1,.4,1)';
+      layerEl.style.transition = trans;
       layerEl.style.transform = 'translate3d(0,0,0)';
-      endTimer = setTimeout(function () { cleanup(); }, 300);
+      endTimer = setTimeout(function () { cleanup(); }, PAGE_TRANS_MS + 20);
     }
   }
   document.addEventListener('touchend', finish);
@@ -5432,6 +5439,14 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.44', code: 50, date: '2026-12-30', notes: [
+    '切页动画时长由 280ms 调整为 360ms，缓动改为 ease-out 曲线 cubic-bezier(.22,.61,.36,1)（前快后慢），进入、返回与左边缘右滑返回全部统一',
+    '新页面从右侧滑入覆盖旧页面，移动中的页面层强制使用完全不透明纯色底 + 页面背景，旧页面保持原地静止、内容正常显示；任意一帧都不会出现两页文字透叠或重影',
+    '转场期间整页禁点，快速进出连续 5 次不卡死、不残留旧页面；左滑手势松手取消改为 360ms ease-out 平滑滑回，去掉过冲，避免闪空白',
+    '按压高光改为 pointerdown 同步添加 pressed 状态并同帧点亮：高光 opacity 直接到 1、无过渡；震动延后到下一帧绘制后执行，避免原生桥接阻塞主线程导致高光延迟',
+    '修复高光被零位移 scroll 事件误取消的问题（仅滚动位置实际变化才取消）；滑动列表、手指移出卡片、抬起时立即取消，pointerup 先移除高光再跳转，新页与返回旧页均不残留',
+    '移除旧的弹簧物理按压模块，所有可点卡片与按钮统一使用同一套 pressed 反馈；pressed 只改 scale 与高光 opacity/transform，不触碰阴影与背景模糊'
+  ] },
   { v: '1.43', code: 49, date: '2026-12-26', notes: [
     '修复切换中间出现空白页：静止层恢复完整显示，进入详情时旧页面保持在下层、新页面用完全不透明背景滑入覆盖；返回时目标页面完整显示在下方、当前页不透明滑出露出它，不再隐藏下层内容',
     '动画启动改为先完成新层内容与背景渲染并摆好起始位置，再用 requestAnimationFrame 在同一帧启动 translateX 动画，消除渲染空档',
@@ -6711,8 +6726,10 @@ document.addEventListener('keydown', function (e) {
 });
 
 /* ==================== 统一按压反馈 ====================
-   pointerdown 立即触发：卡片 scale 0.985 + 以触点为圆心的径向高光（80ms 淡入）+ 轻震动 10ms。
-   全程只用 transform / opacity（合成层）实现，不触发文档布局；pointerup / pointercancel / 移动超过阈值 / 滚出卡片立即恢复。
+   pointerdown 同步触发：立即添加 pressed（press-fx）状态 + 触点径向高光（opacity 直接到 1，无过渡）+ 10ms 轻震动。
+   高光绘制在独立的 fixed 合成层 #pressFxLayer，只改 opacity / transform，不触发目标元素 backdrop-filter、阴影或布局重绘。
+   震动放到下一帧绘制之后执行，避免原生桥接/震动调用阻塞主线程导致高光延迟到下一帧甚至更久。
+   pointerup / pointercancel / 滑动超过阈值 / 移出卡片 / 真实滚动时才取消；滚动事件只在滚动位置实际变化时取消，避免触摸开始时的零位移 scroll 事件误取消。
    所有按钮、卡片、分组、页签等可点击元素统一走这一套。 ==================== */
 function ensurePressFxLayer() {
   if (pressFxLayer && pressFxLayer.parentNode) return;
@@ -6728,17 +6745,22 @@ function pressFxCancel() {
   var st = pressFxState;
   if (st.el) {
     var el = st.el;
-    el.classList.remove('press-fx');
+    el.classList.remove('press-fx', 'pressed');
     // 立即恢复：短暂用 reset 类强制 scale 回到 1（覆盖元素自身的过渡，避免松手后慢慢回弹）
     el.classList.add('press-fx-reset');
-    setTimeout(function () { el.classList.remove('press-fx-reset'); }, 140);
+    if (st.resetTimer) clearTimeout(st.resetTimer);
+    st.resetTimer = setTimeout(function () {
+      el.classList.remove('press-fx-reset');
+      st.resetTimer = 0;
+    }, 140);
     st.el = null;
   }
   st.pointerId = null;
   st.rect = null;
   if (pressFxGlow) {
-    try { pressFxGlow.style.opacity = '0'; } catch (e2) {}
-    try { pressFxGlow.style.transform = 'translate3d(-9999px,-9999px,0)'; } catch (e3) {}
+    pressFxGlow.style.transition = 'none';
+    pressFxGlow.style.opacity = '0';
+    pressFxGlow.style.transform = 'translate3d(-9999px,-9999px,0)';
   }
 }
 function pressFxStart(e) {
@@ -6761,25 +6783,41 @@ function pressFxStart(e) {
   pressFxState.x = e.clientX;
   pressFxState.y = e.clientY;
   pressFxState.rect = r;
-  t.classList.add('press-fx');
-  // 径向高光：尺寸/圆角直接匹配目标元素，位置用 transform（不动布局），高光 80ms 淡入
+  pressFxState.scrollY = window.scrollY || window.pageYOffset || 0;
+  var scroller = pageScrollEl();
+  pressFxState.scrollTop = scroller ? scroller.scrollTop : 0;
+  // 同步添加 pressed 状态：同一帧生效，不等 click / :active
+  t.classList.add('press-fx', 'pressed');
+  // 径向高光：尺寸/位置直接匹配目标元素，位置用 transform（不动布局）
   ensurePressFxLayer();
   var radius = '';
   if (pressFxRadiusCache) radius = pressFxRadiusCache.get(t) || '';
-  if (!radius) {
-    try { radius = getComputedStyle(t).borderRadius || ''; } catch (err) { radius = ''; }
-    if (radius && pressFxRadiusCache) pressFxRadiusCache.set(t, radius);
-  }
+  pressFxGlow.style.transition = 'none';
   pressFxGlow.style.width = r.width + 'px';
   pressFxGlow.style.height = r.height + 'px';
-  pressFxGlow.style.borderRadius = radius || '16px';
+  pressFxGlow.style.borderRadius = radius || '22px';
   pressFxGlow.style.transform = 'translate3d(' + r.left.toFixed(2) + 'px,' + r.top.toFixed(2) + 'px,0)';
   pressFxGlow.style.setProperty('--gx', (e.clientX - r.left).toFixed(1) + 'px');
   pressFxGlow.style.setProperty('--gy', (e.clientY - r.top).toFixed(1) + 'px');
-  // 同步直接到最终亮度：pointerdown 同一帧即亮起，不做淡入过渡
-  pressFxGlow.style.transition = 'none';
   pressFxGlow.style.opacity = '1';
-  if (e.pointerType !== 'mouse') hapticOnce(10);
+  // 圆角首帧先用默认值，下一帧再读取计算样式补精确值，避免 pointerdown 同步 getComputedStyle 阻塞首帧绘制
+  if (!radius) {
+    requestAnimationFrame(function () {
+      if (pressFxState.el !== t || !pressFxGlow) return;
+      var rad = '';
+      try { rad = getComputedStyle(t).borderRadius || ''; } catch (err) { rad = ''; }
+      if (rad) {
+        if (pressFxRadiusCache) pressFxRadiusCache.set(t, rad);
+        pressFxGlow.style.borderRadius = rad;
+      }
+    });
+  }
+  // 轻震动放到下一帧绘制之后：原生桥接调用可能较慢，不能阻塞高光首帧
+  if (e.pointerType !== 'mouse') {
+    requestAnimationFrame(function () {
+      setTimeout(function () { hapticOnce(10); }, 0);
+    });
+  }
 }
 function pressFxMove(e) {
   var st = pressFxState;
@@ -6801,7 +6839,19 @@ document.addEventListener('pointerdown', pressFxStart, { capture: true, passive:
 document.addEventListener('pointermove', pressFxMove, { capture: true, passive: true });
 document.addEventListener('pointerup', pressFxEnd, { capture: true, passive: true });
 document.addEventListener('pointercancel', pressFxEnd, { capture: true, passive: true });
-window.addEventListener('scroll', function () { if (pressFxState.el) pressFxCancel(); }, { capture: true, passive: true });
+document.addEventListener('pointerleave', function (e) {
+  if (!pressFxState.el) return;
+  if (e.pointerType === 'mouse') pressFxCancel();
+}, { capture: true, passive: true });
+// 只有滚动位置真的变化才取消高光：触摸开始时部分滚动容器会派发零位移 scroll 事件，不能误杀按压反馈
+window.addEventListener('scroll', function (e) {
+  if (!pressFxState.el) return;
+  var st = pressFxState;
+  var y = window.scrollY || window.pageYOffset || 0;
+  var scroller = pageScrollEl();
+  var top = scroller ? scroller.scrollTop : 0;
+  if (Math.abs(y - (st.scrollY || 0)) > 6 || Math.abs(top - (st.scrollTop || 0)) > 6) pressFxCancel();
+}, { capture: true, passive: true });
 window.addEventListener('blur', function () { if (pressFxState.el) pressFxCancel(); });
 document.addEventListener('visibilitychange', function () { if (document.hidden) pressFxCancel(); });
 if (document.body) { try { ensurePressFxLayer(); } catch (e) {} }
@@ -7090,7 +7140,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 49, APP_VERSION_NAME = '1.43';
+var APP_VERSION_CODE = 50, APP_VERSION_NAME = '1.44';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
@@ -7223,97 +7273,4 @@ setTimeout(function () {
     else if (dx > 0 && state.view === 'library') switchPage('home');
   }, { passive: true });
   document.addEventListener('touchcancel', function () { tracking = false; }, { passive: true });
-})();
-
-/* ==================== 物理按压反馈（弹簧物理，参考 react-spring / motion 的 spring 求解器） ====================
-   好评开源方案：react-spring（MIT）、Motion / 原 Framer Motion（MIT）、Popmotion（MIT）。
-   核心思想：用 stiffness(刚度)/damping(阻尼)/mass(质量) 描述运动，而非固定时长缓动，
-   使按下与释放像真实按钮一样自然回弹，且动画可中断、速度连续。
-   本项目为零依赖纯静态站，故采用上述库同源的半隐式欧拉弹簧积分，内联实现，无需引入库。 */
-(function initPressSpring() {
-  var springs = [], rafId = 0, lastT = 0;
-  var cache = new WeakMap();
-
-  function Spring(el) {
-    this.el = el; this.x = 1; this.v = 0; this.to = 1;
-    this.k = 300; this.c = 16; this.m = 1; this.on = false;
-  }
-  function frame(now) {
-    if (!lastT) lastT = now;
-    var dt = Math.min((now - lastT) / 1000, 1 / 30);
-    lastT = now;
-    var alive = false;
-    for (var i = 0; i < springs.length; i++) {
-      var s = springs[i];
-      if (!s.on) continue;
-      var f = -s.k * (s.x - s.to) - s.c * s.v;  // 弹簧力 F = -k·Δx - c·v
-      var a = f / s.m;
-      s.v += a * dt;
-      s.x += s.v * dt;
-      if (Math.abs(s.x - s.to) < 0.0015 && Math.abs(s.v) < 0.02) {
-        s.x = s.to; s.v = 0; s.on = false;
-        if (s.to === 1) {
-          // 回弹完成，恢复默认
-          s.el.style.transform = '';
-          s.el.style.transition = '';
-        } else {
-          // 按下完成，保持按压态等待释放，避免中间空档跳变
-          s.el.style.transform = 'scale(' + s.to.toFixed(4) + ')';
-          s.el.style.transition = '';
-        }
-      } else {
-        alive = true;
-        s.el.style.transform = 'scale(' + s.x.toFixed(4) + ')';
-      }
-    }
-    if (alive) rafId = requestAnimationFrame(frame);
-    else { rafId = 0; lastT = 0; }
-  }
-  function springTo(el, to, k, c) {
-    var s = cache.get(el);
-    if (!s) { s = new Spring(el); cache.set(el, s); springs.push(s); }
-    s.to = to; s.k = k; s.c = c; s.m = 1; s.on = true;
-    if (s.el.style.transition !== 'none') s.el.style.transition = 'none';
-    if (!rafId) { lastT = 0; rafId = requestAnimationFrame(frame); }
-  }
-
-  // 参与弹簧按压的元素（均为不含复杂 3D transform 的交互元素）
-  var SEL = '.btn, .icon-btn, .nav-btn, .back-btn, .bn-item, .group-item, .lib-tab, ' +
-            '.study-order-btn, .choice-opt, .mini-btn, .voice-opt, .study-speak, .group-pick-opt, .pub-source a';
-
-  function pressDepth(el) {
-    if (el.classList.contains('voice-opt')) return 0.988;
-    if (el.classList.contains('group-pick-opt')) return 0.98;
-    if (el.classList.contains('choice-opt')) return 0.97;
-    if (el.classList.contains('group-item')) return 0.975;
-    if (el.classList.contains('lib-tab')) return 0.94;
-    if (el.classList.contains('mini-btn')) return 0.94;
-    if (el.classList.contains('pub-source')) return 1;  // 链接只用透明度反馈
-    return 0.955;
-  }
-
-  document.addEventListener('pointerdown', function (e) {
-    if (e.button != null && e.button !== 0) return;
-    var el = e.target && e.target.closest ? e.target.closest(SEL) : null;
-    if (!el || !el.isConnected) return;
-    springTo(el, pressDepth(el), 560, 30);
-    // 触感反馈：App 壳优先，Web 用 vibrate 兜底
-    // 答题按钮（认识/不认识/选项/提交）的结果震动由答题反馈单独给一次，这里不重复震
-    var isAnswerBtn = e.target.closest && e.target.closest('.study-actions .btn, .choice-opt, .spell-submit, .spell-reveal, .bn-item');
-    if (!isAnswerBtn) {
-      if (window.CiyuApp && window.CiyuApp.haptic) { try { window.CiyuApp.haptic(8); } catch (err) {} }
-      else { try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) {} }
-    }
-  }, { passive: true });
-
-  function release(e) {
-    var el = e.target && e.target.closest ? e.target.closest(SEL) : null;
-    if (!el) return;
-    springTo(el, 1, 300, 16);  // 释放：欠阻尼弹簧，带轻微 overshoot 回弹
-  }
-  document.addEventListener('pointerup', release, { passive: true });
-  document.addEventListener('pointercancel', release, { passive: true });
-  document.addEventListener('pointerleave', function (e) {
-    if (e.pointerType !== 'mouse') release(e);
-  }, { passive: true });
 })();

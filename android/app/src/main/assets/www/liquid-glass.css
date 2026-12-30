@@ -280,7 +280,19 @@ html.has-wallpaper .bg-orbs { opacity: 0; }
 [data-theme="dark"] .page-layer { background-color: #0b0b0d; }
 .page-layer[data-view="study"] { overflow: hidden; }
 #pageScroll > .page-layer { z-index: 1; }
-#pageScroll > .page-layer.page-moving { z-index: 2; will-change: transform; }
+/* 移动中的页面层：显式不透明底色 + 页面背景图，保证任意一帧都完全遮住下层旧页面，不出现两页文字透叠 */
+#pageScroll > .page-layer.page-moving {
+  z-index: 3;
+  will-change: transform;
+  opacity: 1 !important;
+  background-color: #ffffff;
+  background-image: var(--page-layer-bg);
+  background-size: 100vw var(--page-h, 100vh);
+  background-position: 0 calc(0px - var(--topbar-space));
+  background-repeat: no-repeat;
+  isolation: isolate;
+}
+[data-theme="dark"] #pageScroll > .page-layer.page-moving { background-color: #0b0b0d; }
 .nav { margin-left: 2px; gap: 2px; padding: 3px; border-radius: 999px; background: var(--chip); }
 .nav-btn { border-radius: 999px; padding: 8px 15px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 .nav-btn.active {
@@ -1895,8 +1907,8 @@ html[data-theme="dark"].has-wallpaper [data-view="backup"] .glass {
 /* ============================================================
    页面切换结构（2026-12 重做）
    - 每个页面是独立 .page-layer：独立滚动、完全不透明背景（--page-layer-bg，alpha=1）
-   - push：旧层静止，新层从右侧 translateX(100%) → 0 覆盖旧层
-   - pop：当前层从 0 → translateX(100%) 滑出，下层静止等它离开
+   - push：旧层静止，新层从右侧 translateX(100%) → 0 覆盖旧层（360ms ease-out）
+   - pop：当前层从 0 → translateX(100%) 滑出，下层静止等它离开（360ms ease-out）
    - 任意时刻只有正在移动的那层显示文字；静止层只提供不透明背景，避免两页文字同帧叠加
    - 不使用 opacity / scale / filter 动画，不依赖 View Transition API
    - 动画结束立即移除旧层，DOM 里只保留当前页面
@@ -1949,7 +1961,7 @@ html.page-transitioning .page-layer.page-moving .app :is(.glass, .book-card, .st
 }
 
 /* 底部导航：固定悬浮，进入子页面时只位移滑出（不淡出、不变色），返回时滑入 */
-.bottom-nav { transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
+.bottom-nav { transition: transform .36s cubic-bezier(.22, .61, .36, 1); }
 .bottom-nav.bn-hide {
   transform: translate3d(-50%, 150%, 0);
   opacity: 1;
@@ -1974,7 +1986,8 @@ html.page-transitioning .page-layer.page-moving .app :is(.glass, .book-card, .st
    - 只使用 scale / transform / opacity（合成层），不触发布局重排
    - 取消时立即复位，不在切页后的旧页残留
    ============================================================ */
-.press-fx {
+.press-fx,
+.pressed {
   scale: 0.985 !important;
   transition: none !important;
   will-change: scale;
@@ -1984,9 +1997,11 @@ html.page-transitioning .page-layer.page-moving .app :is(.glass, .book-card, .st
   transition: none !important;
 }
 .press-fx:hover,
-.press-fx:active { transform: none !important; }
+.press-fx:active,
+.pressed:hover,
+.pressed:active { transform: none !important; }
 @supports not (scale: 1) {
-  .press-fx { transform: scale(.985) !important; }
+  .press-fx, .pressed { transform: scale(.985) !important; }
   .press-fx-reset { transform: none !important; }
 }
 #pressFxLayer {
