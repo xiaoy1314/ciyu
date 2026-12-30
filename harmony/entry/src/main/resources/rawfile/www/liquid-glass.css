@@ -35,7 +35,7 @@
   --blur: 22px;
   --radius: 24px;
   --modal-solid: rgba(250, 250, 251, 0.98);
-  --transition-card-bg: rgba(255, 255, 255, 0.78);
+  --transition-card-bg: #ffffff;
   /* 全站唯一不透明页面背景（html 画布固定层；转场期间背景层完全不动，避免变灰/透底） */
   --page-solid-bg:
     radial-gradient(820px 640px at 10% -8%, rgba(0, 0, 0, 0.16) 0%, transparent 66%),
@@ -93,7 +93,7 @@
   --success: #5fa583;
   --warning: #9a9a9e;
   --modal-solid: rgba(18, 18, 20, 0.98);
-  --transition-card-bg: rgba(30, 30, 34, 0.78);
+  --transition-card-bg: #1e1e22;
   --page-solid-bg:
     radial-gradient(880px 640px at 14% -6%, rgba(255, 255, 255, 0.10) 0%, transparent 62%),
     radial-gradient(820px 600px at 96% 102%, rgba(255, 255, 255, 0.07) 0%, transparent 60%),
@@ -240,6 +240,7 @@ html.has-wallpaper .bg-orbs { opacity: 0; }
   gap: 16px;
   box-shadow: var(--lg-shadow), var(--lg-inner);
   backface-visibility: hidden;
+  transition: none;
 }
 .brand { gap: 9px; }
 /* 「词宇」Logo 与文字：全视图共用同一套黑白灰配色，转场中不随视图变化 */
@@ -285,14 +286,19 @@ html.has-wallpaper .bg-orbs { opacity: 0; }
   z-index: 3;
   will-change: transform;
   opacity: 1 !important;
-  background-color: #ffffff;
-  background-image: var(--page-layer-bg);
-  background-size: 100vw var(--page-h, 100vh);
+  background-color: #ffffff !important;
+  background-image: linear-gradient(165deg, #ffffff 0%, #ececef 44%, #d7d7de 100%) !important;
+  background-size: 100vw 100vh;
   background-position: 0 calc(0px - var(--topbar-space));
   background-repeat: no-repeat;
   isolation: isolate;
+  contain: paint;
+  overflow: hidden;
 }
-[data-theme="dark"] #pageScroll > .page-layer.page-moving { background-color: #0b0b0d; }
+[data-theme="dark"] #pageScroll > .page-layer.page-moving {
+  background-color: #0b0b0d !important;
+  background-image: linear-gradient(165deg, #000000 0%, #0e0e10 48%, #1a1a1d 100%) !important;
+}
 .nav { margin-left: 2px; gap: 2px; padding: 3px; border-radius: 999px; background: var(--chip); }
 .nav-btn { border-radius: 999px; padding: 8px 15px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 .nav-btn.active {
@@ -1814,13 +1820,14 @@ html[data-theme="dark"].has-wallpaper [data-view="home"] .book-card .desc { colo
   width: 0; border-radius: 999px;
   background: var(--glass-bg-strong);
   box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.85), 0 4px 12px var(--glass-shadow);
-  transition: none;
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), width .3s cubic-bezier(.2, .8, .2, 1);
+  will-change: transform;
   z-index: 0; pointer-events: none;
 }
-.bn-ind.no-anim { transition: none; }
+.bn-ind.no-anim { transition: none !important; }
 [data-theme="dark"] .bn-ind { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.35); }
-.bn-item { position: relative; z-index: 1; transition: none; }
-.bn-item svg { transition: none; }
+.bn-item { position: relative; z-index: 1; transition: color .3s ease, transform .3s ease; }
+.bn-item svg, .bn-item span { transition: color .3s ease, transform .3s ease; }
 .bn-item.active { color: var(--text); background: transparent !important; box-shadow: none !important; }
 [data-theme="dark"] .bn-item.active { background: transparent !important; box-shadow: none !important; }
 .bn-item.active svg { transform: scale(1.1); }
@@ -1916,15 +1923,14 @@ html[data-theme="dark"].has-wallpaper [data-view="backup"] .glass {
 /* 转场期间静止层保持完整显示（新层/当前层用不透明背景覆盖或滑出），页面内所有元素禁止点击防止连点叠层 */
 #pageScroll.is-transitioning > .page-layer,
 #pageScroll.is-transitioning > .page-layer * { pointer-events: none !important; }
-/* 转场期间：顶栏与底部导航固定不动，不参与动画、不变色 */
+/* 转场期间：顶栏保持固定不变色；底部导航胶囊与显隐滑动不被禁用 */
 html.page-transitioning body { transition: none !important; }
 html.page-transitioning .topbar,
-html.page-transitioning .topbar *,
-html.page-transitioning .bottom-nav,
-html.page-transitioning .bottom-nav * { transition: none !important; animation: none !important; }
+html.page-transitioning .topbar * { transition: none !important; animation: none !important; }
+html.page-transitioning .bottom-nav * { animation: none !important; }
 html.page-transitioning .topbar { z-index: 90; }
 html.page-transitioning .bottom-nav { z-index: 90; }
-/* 动画期间暂停实时模糊、关闭阴影与子元素动画/过渡；结束后自动恢复 */
+/* 动画期间仅关闭实时模糊与子元素动画/过渡；保留卡片原本的背景、描边与阴影，避免起止帧跳变 */
 html.page-transitioning .bg-orbs,
 html.page-transitioning .bg-orbs * { animation: none !important; }
 html.page-transitioning .page-layer.page-moving .app *,
@@ -1932,36 +1938,11 @@ html.page-transitioning .page-layer.page-moving .app *::before,
 html.page-transitioning .page-layer.page-moving .app *::after {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
   transition: none !important;
   animation: none !important;
 }
-html.page-transitioning .page-layer.page-moving .app::before,
-html.page-transitioning .page-layer.page-moving .app::after,
-html.page-transitioning .page-layer.page-moving .flashcard::before,
-html.page-transitioning .page-layer.page-moving .book-card::before { display: none !important; background: none !important; }
-html.page-transitioning .page-layer.page-moving .app :is(.glass, .book-card, .stat-box, .panel, .chart-wrap, .data-link,
-  .lib-switch, .detail-head, .search-sticky, .fc-face, .complete, .lib-preview,
-  .me-head, .me-stats, .me-list, .me-card, .dict-status, .study-card, .choice-opt,
-  .add-card, .lib-tab, .pub-card, .group-item, .group-pick, .sheet, .modal) {
-  background-image: none !important;
-  background-color: var(--transition-card-bg) !important;
-  border-color: var(--line) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  box-shadow: none !important;
-}
-/* 底部导航：固定悬浮，进入子页面时直接切换显隐（不滑动、不淡化、不变色） */
-.bottom-nav { transition: none; }
-.bottom-nav.bn-hide {
-  transform: translate3d(-50%, 150%, 0);
-  opacity: 1;
-  pointer-events: none;
-}
-
-/* 底部导航：固定悬浮，进入子页面时只位移滑出（不淡出、不变色），返回时滑入 */
-.bottom-nav { transition: transform .36s cubic-bezier(.22, .61, .36, 1); }
+/* 底部导航：固定悬浮，进入子页面时平滑下滑隐藏，返回时平滑滑入；胶囊位置保持不重置 */
+.bottom-nav { transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
 .bottom-nav.bn-hide {
   transform: translate3d(-50%, 150%, 0);
   opacity: 1;

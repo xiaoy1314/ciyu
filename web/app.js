@@ -616,9 +616,9 @@ var TAB_ORDER = { home: 0, library: 1, me: 2 };
 var viewScrollMem = {}, pendingScrollRestore = null;
 /* 页面转场辅助：来源记录 / 上一页 HTML 预览（用于手势返回）/ 跳过下一次转场动画 */
 var viewEnterFrom = {}, prevPageHtmlByView = {}, suppressNextTransition = false;
-/* 页面转场时长与缓动：360ms ease-out（前快后慢），进入/返回/左滑手势统一使用 */
+/* 页面转场时长与缓动：360ms ease-out（前快后慢、零过冲、柔和停稳），进入/返回/左滑手势统一使用 */
 var PAGE_TRANS_MS = 360;
-var PAGE_TRANS_EASE = 'cubic-bezier(.22,.61,.36,1)';
+var PAGE_TRANS_EASE = 'cubic-bezier(.2,.8,.2,1)';
 var VIEWPORT_W = window.innerWidth || 390; // 缓存视口宽度：转场期间避免读取 innerWidth 触发强制同步布局
 var transState = { active: false, anim: null, timer: 0, moving: null, raf: 0 };
 /* 统一按压反馈状态（pointerdown 立即触发，不等待 click） */
@@ -659,6 +659,7 @@ function finishActiveTransition() {
       }
       l.classList.remove('page-moving', 'swiping');
       l.style.transform = '';
+      l.style.opacity = '';
       l.style.willChange = '';
       l.style.zIndex = '';
     }
@@ -766,7 +767,7 @@ function render(preserveScroll) {
 
   if (viewChanged) lastRenderedView = state.view;
   if (state.view === 'home' || state.view === 'library') requestAnimationFrame(updateLibTabsFade);
-  if (state.view === 'home' || state.view === 'library' || state.view === 'me') updateBottomNavIndicator(true);
+  if (state.view === 'home' || state.view === 'library' || state.view === 'me') updateBottomNavIndicator(!bnIndInited);
   if (viewChanged && animated) {
     startLayerTransition(transType, prevLayer, layer);
   }
@@ -788,6 +789,7 @@ function startLayerTransition(type, oldLayer, newLayer) {
   var moving = (type === 'push') ? newLayer : oldLayer;
   moving.classList.add('page-moving');
   moving.style.willChange = 'transform';
+  moving.style.opacity = '1';
   // 动画启动前先摆好起始位置，避免第一帧闪现新页或空白
   if (type === 'push') newLayer.style.transform = 'translate3d(100%,0,0)';
   transState.active = true;
@@ -814,8 +816,9 @@ function startLayerTransition(type, oldLayer, newLayer) {
   });
 }
 
-/* 底部导航选中高光胶囊：仅位移滑动（280ms，与页面转场同步），宽度直接设置不参与过渡 */
+/* 底部导航选中高光胶囊：300ms ease-out 平滑滑到新位置，宽度随位置一起过渡；仅在首次渲染或尺寸变化时立即定位 */
 var bnGeoTab = null; // 缓存三个页签的位置，避免每次切换读取 offsetWidth 触发布局
+var bnIndInited = false;
 function updateBottomNavIndicator(instant) {
   var bn = document.getElementById('bottomNav');
   if (!bn) return;
@@ -837,6 +840,7 @@ function updateBottomNavIndicator(instant) {
   if (ind.style.width !== w) ind.style.width = w;
   ind.style.transform = 'translate3d(' + geo.left + 'px,0,0)';
   if (instant) { void ind.offsetWidth; ind.classList.remove('no-anim'); }
+  bnIndInited = true;
 }
 window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth || 390; bnGeoTab = null; updateBottomNavIndicator(true); });
 
@@ -5439,6 +5443,13 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.45', code: 51, date: '2026-12-30', notes: [
+    '修复切页中间帧新旧页文字重叠：移动页强制完全不透明纯色底 + 不透明背景渐变（不再使用半透明卡片背景与变量壁纸背景），动画期间 overflow:hidden 与 contain:paint 防止 WebView 滚动内容分层透出下层文字',
+    '切页曲线改为 360ms cubic-bezier(.2,.8,.2,1)（标准 ease-out，前快后慢、终点零过冲自然停稳）；去掉转场期间卡片背景/阴影强行替换造成的起止跳变，只保留关模糊',
+    '左边缘右滑返回松手后完成或滑回同样使用 360ms 同一曲线，下层目标页保持完全不透明不闪空白',
+    '恢复底部导航选中胶囊滑动：切换背诵/词库/我的时胶囊 300ms ease-out 平滑滑到新位置，图标与文字颜色同步渐变；进入详情胶囊随底栏平滑滑出且位置不重置，返回首页平滑滑入不闪烁',
+    '保留 v1.44 按压高光 pointerdown 同帧亮起、抬起先撤高光再跳转、快速进出防叠页与词数口径不变'
+  ] },
   { v: '1.44', code: 50, date: '2026-12-30', notes: [
     '切页动画时长由 280ms 调整为 360ms，缓动改为 ease-out 曲线 cubic-bezier(.22,.61,.36,1)（前快后慢），进入、返回与左边缘右滑返回全部统一',
     '新页面从右侧滑入覆盖旧页面，移动中的页面层强制使用完全不透明纯色底 + 页面背景，旧页面保持原地静止、内容正常显示；任意一帧都不会出现两页文字透叠或重影',
@@ -7140,7 +7151,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 50, APP_VERSION_NAME = '1.44';
+var APP_VERSION_CODE = 51, APP_VERSION_NAME = '1.45';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
