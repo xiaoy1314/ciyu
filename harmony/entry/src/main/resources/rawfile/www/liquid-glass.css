@@ -1921,8 +1921,8 @@ html[data-theme="dark"].has-wallpaper [data-view="backup"] .glass {
    - 动画结束立即移除旧层，DOM 里只保留当前页面
    ============================================================ */
 /* 转场期间静止层保持完整显示（新层/当前层用不透明背景覆盖或滑出），页面内所有元素禁止点击防止连点叠层 */
-#pageScroll.is-transitioning > .page-layer,
-#pageScroll.is-transitioning > .page-layer * { pointer-events: none !important; }
+/* 转场期间不再用 CSS 禁掉页面内 pointer-events：新旧两层都允许 pointerdown 产生按压高光，
+   所有跳转点击统一由 JS 全局导航锁（isNavLocked）拦截，避免连点叠层的同时保证每次按下都有反馈 */
 /* 转场期间：顶栏保持固定不变色；底部导航胶囊与显隐滑动不被禁用 */
 html.page-transitioning body { transition: none !important; }
 html.page-transitioning .topbar,

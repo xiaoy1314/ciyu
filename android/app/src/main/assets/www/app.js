@@ -620,16 +620,50 @@ var viewEnterFrom = {}, prevPageHtmlByView = {}, suppressNextTransition = false;
 var PAGE_TRANS_MS = 360;
 var PAGE_TRANS_EASE = 'cubic-bezier(.2,.8,.2,1)';
 var VIEWPORT_W = window.innerWidth || 390; // 缓存视口宽度：转场期间避免读取 innerWidth 触发强制同步布局
-var transState = { active: false, anim: null, timer: 0, moving: null, raf: 0 };
+/* 页面导航锁：transState.active（转场中）或 swipeState.active/ending（左滑中/收尾中）时禁止任何新的跳转 */
+var transState = { active: false, anim: null, timer: 0, moving: null, raf: 0, oldLayer: null, newLayer: null, type: '' };
+var swipeState = { tracking: false, active: false, ending: false, layer: null, underlay: null, timer: 0, dx: 0, startX: 0, startY: 0 };
+var pendingRender = null; // 转场期间收到的同视图重绘，转场结束后再执行
 /* 统一按压反馈状态（pointerdown 立即触发，不等待 click） */
-var PRESS_SELECTOR = 'button, a, label, summary, [role="button"], [data-action], .book-card, .flashcard, .group-item, .pack-row, .upload-zone, .me-row, .lib-tab, .bn-item, .choice-opt, .sheet-btn, .pub-card, .data-link, .word-row, .me-card, .study-card, .install-tip, .dict-cand-card, .book-icon, .pub-source';
+var PRESS_SELECTOR = 'button, a, label, summary, [role="button"], [data-action], .book-card, .flashcard, .group-item, .pack-row, .upload-zone, .me-row, .lib-tab, .bn-item, .choice-opt, .sheet-btn, .pub-card, .data-link, .word-row, .me-card, .study-card, .install-tip, .dict-cand-card, .book-icon, .pub-source, .detail-head, .detail-actions';
 var PRESS_CANCEL_SELECTOR = 'input, textarea, select, option, [contenteditable="true"], [data-no-press]';
 var PRESS_MOVE_LIMIT = 10;
 var pressFxState = { el: null, pointerId: null, x: 0, y: 0, rect: null, scrollY: 0, scrollTop: 0, resetTimer: 0 };
 var pressFxLayer = null, pressFxGlow = null;
 var pressFxRadiusCache = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
 
-/* 结束当前进行中的转场：取消动画并删除非当前页面层，保证 DOM 中只剩一个 page-layer */
+/* 导航是否被锁：转场动画中、左滑跟手中、左滑收尾中，一律禁止触发新的页面跳转 */
+function isNavLocked() {
+  return transState.active || swipeState.active || swipeState.ending;
+}
+/* 取页面容器下所有页面层（含 swipe-underlay） */
+function pageLayers(host) {
+  var h = host || pageHostEl();
+  if (!h) return [];
+  return Array.prototype.slice.call(h.querySelectorAll(':scope > .page-layer'));
+}
+/* 只保留指定页面层，其余（旧层 / 重复层 / 残留 underlay）立即从 DOM 移除 */
+function prunePageLayers(keep) {
+  var host = pageHostEl();
+  if (!host) return;
+  keep = keep || [];
+  var layers = pageLayers(host);
+  for (var i = layers.length - 1; i >= 0; i--) {
+    var l = layers[i];
+    if (keep.indexOf(l) >= 0) continue;
+    if (l.parentNode) l.parentNode.removeChild(l);
+  }
+}
+function resetLayerStyles(l) {
+  if (!l) return;
+  l.classList.remove('page-moving', 'swiping');
+  l.style.transform = '';
+  l.style.opacity = '';
+  l.style.willChange = '';
+  l.style.zIndex = '';
+  l.style.transition = '';
+}
+/* 结束当前进行中的转场：取消动画与兜底计时器，只保留当前 active 层并立即移除旧层，保证 DOM 里只剩一个 page-layer */
 function finishActiveTransition() {
   pressFxCancel();
   var root = document.documentElement;
@@ -646,27 +680,34 @@ function finishActiveTransition() {
   transState.timer = 0;
   transState.active = false;
   transState.moving = null;
+  transState.oldLayer = null;
+  transState.newLayer = null;
+  transState.type = '';
   root.classList.remove('page-transitioning');
   if (host) {
-    host.classList.remove('is-transitioning');
-    var layers = host.querySelectorAll(':scope > .page-layer');
-    var activeLayer = host.querySelector(':scope > .page-layer.is-active');
-    for (var i = layers.length - 1; i >= 0; i--) {
-      var l = layers[i];
-      if (activeLayer && l !== activeLayer) {
-        if (l.parentNode) l.parentNode.removeChild(l);
-        continue;
-      }
-      l.classList.remove('page-moving', 'swiping');
-      l.style.transform = '';
-      l.style.opacity = '';
-      l.style.willChange = '';
-      l.style.zIndex = '';
+    var activeLayer = host.querySelector(':scope > .page-layer.is-active') || pageLayers(host)[0] || null;
+    // 转场结束或被新的 render 打断：只保留 active 层，旧层和任何多余层全部删掉
+    prunePageLayers(activeLayer ? [activeLayer] : []);
+    if (activeLayer) {
+      if (!activeLayer.classList.contains('is-active')) activeLayer.classList.add('is-active');
+      resetLayerStyles(activeLayer);
     }
+    host.classList.remove('is-transitioning');
+  }
+  if (pendingRender) {
+    var pr = pendingRender; pendingRender = null;
+    setTimeout(function () { render(pr.preserveScroll); }, 0);
   }
 }
 
 function render(preserveScroll) {
+  // 转场进行中：同一视图的异步重绘（词典回填、数据刷新等）延迟到转场结束再执行，不打断动画、不新增页面层
+  if (transState.active && state.view === lastRenderedView) {
+    pendingRender = { preserveScroll: !!preserveScroll };
+    return;
+  }
+  // 若正在左滑手势或收尾，先中止手势并移除 underlay，避免与新页面层叠加
+  if (swipeState.active || swipeState.ending || swipeState.underlay) abortSwipeGesture();
   pressFxCancel();
   hideWordTip();
   finishActiveTransition();
@@ -703,8 +744,10 @@ function render(preserveScroll) {
     layer = prevLayer;
     layer.className = 'page-layer is-active';
     layer.style.transform = '';
+    layer.style.opacity = '';
     layer.style.willChange = '';
     layer.style.zIndex = '';
+    layer.style.transition = '';
     app = prevApp || layer.querySelector('.app');
     if (!app) {
       app = document.createElement('main');
@@ -727,6 +770,12 @@ function render(preserveScroll) {
     host.appendChild(layer);
   } else if (!reuse) {
     host.appendChild(layer);
+  }
+  // 硬约束：DOM 中最多两层（旧页 + 新页），任何额外残留层立刻清理
+  var layersNow = pageLayers(host);
+  if (layersNow.length > (animated ? 2 : 1)) {
+    if (animated && prevLayer) prunePageLayers([prevLayer, layer]);
+    else prunePageLayers([layer]);
   }
 
   if (state.view === 'home') app.innerHTML = viewHome();
@@ -775,7 +824,7 @@ function render(preserveScroll) {
 
 /* 两层页面切换：两层内容都已完整渲染后，下一帧才用 translateX（360ms ease-out）启动动画。
    push：旧层完整静止在下，新层不透明从右滑入覆盖；pop：下层目标完整静止，当前层不透明向右滑出。
-   动画期间两层均禁止点击（由 host.is-transitioning 的 CSS pointer-events 控制），结束后移除旧层。 */
+   动画期间加锁（isNavLocked + CSS pointer-events），结束后 finishActiveTransition 立即移除旧层，DOM 只留一层。 */
 function startLayerTransition(type, oldLayer, newLayer) {
   pressFxCancel();
   var host = pageHostEl();
@@ -784,6 +833,8 @@ function startLayerTransition(type, oldLayer, newLayer) {
     finishActiveTransition();
     return;
   }
+  // 启动前再次确认只有旧、新两层
+  prunePageLayers([oldLayer, newLayer]);
   root.classList.add('page-transitioning');
   host.classList.add('is-transitioning');
   var moving = (type === 'push') ? newLayer : oldLayer;
@@ -793,8 +844,17 @@ function startLayerTransition(type, oldLayer, newLayer) {
   // 动画启动前先摆好起始位置，避免第一帧闪现新页或空白
   if (type === 'push') newLayer.style.transform = 'translate3d(100%,0,0)';
   transState.active = true;
+  transState.type = type;
+  transState.oldLayer = oldLayer;
+  transState.newLayer = newLayer;
   transState.moving = moving;
   transState.anim = null;
+  var done = function () {
+    if (!transState.active) return;
+    finishActiveTransition();
+  };
+  // 兜底计时器在 rAF 之前就挂上：即使 rAF / onfinish 被后台节流也不会残留旧层
+  transState.timer = setTimeout(done, PAGE_TRANS_MS + 140);
   transState.raf = requestAnimationFrame(function () {
     transState.raf = 0;
     if (!transState.active || transState.moving !== moving) return;
@@ -806,13 +866,11 @@ function startLayerTransition(type, oldLayer, newLayer) {
     try {
       anim = moving.animate(frames, opts);
     } catch (e) {
-      finishActiveTransition();
+      done();
       return;
     }
     transState.anim = anim;
-    var done = function () { finishActiveTransition(); };
     anim.onfinish = done;
-    transState.timer = setTimeout(done, PAGE_TRANS_MS + 60);
   });
 }
 
@@ -844,119 +902,158 @@ function updateBottomNavIndicator(instant) {
 }
 window.addEventListener('resize', function () { VIEWPORT_W = window.innerWidth || 390; bnGeoTab = null; updateBottomNavIndicator(true); });
 
-/* ==================== 左边缘右滑返回手势（跟手 + 松手判定返回或弹回） ==================== */
-(function initSwipeBackGesture() {
-  var startX = 0, startY = 0, dx = 0, tracking = false, active = false;
-  var layerEl = null, underlay = null, endTimer = 0;
-  var EDGE = 26;
-  function swipeTarget() {
-    if (!(VIEW_DEPTH[state.view] > 0)) return '';
-    return viewEnterFrom[state.view] || ({ detail: 'home', study: 'detail', account: 'me', backup: 'me', stats: 'me' })[state.view] || '';
-  }
-  var ending = false;
-  function cleanup() {
-    clearTimeout(endTimer);
-    var host = pageHostEl();
-    document.documentElement.classList.remove('page-transitioning');
-    if (host) host.classList.remove('is-transitioning');
-    if (underlay && underlay.parentNode) underlay.parentNode.removeChild(underlay);
-    underlay = null;
-    if (layerEl) {
-      layerEl.classList.remove('page-moving', 'swiping');
-      layerEl.style.transition = '';
-      layerEl.style.transform = '';
-      layerEl.style.willChange = '';
-      layerEl.style.zIndex = '';
-    }
-    layerEl = null;
-    active = false;
-    tracking = false;
-    ending = false;
-    dx = 0;
-  }
-  function begin() {
-    pressFxCancel();
-    layerEl = activePageLayer();
-    if (!layerEl) return;
-    var host = pageHostEl();
-    document.documentElement.classList.add('page-transitioning');
-    host.classList.add('is-transitioning');
-    layerEl.classList.add('page-moving', 'swiping');
-    layerEl.style.transition = 'none';
-    layerEl.style.willChange = 'transform';
-    // 下层完整显示上一页内容（带不透明背景），当前层跟手向右滑出露出它
-    var u = document.createElement('section');
-    u.className = 'page-layer swipe-underlay';
-    u.setAttribute('data-view', swipeTarget() || 'home');
-    var ua = document.createElement('main');
-    ua.className = 'app';
-    ua.innerHTML = prevPageHtmlByView[state.view] || '';
-    var st = ua.querySelectorAll('.search-sticky, .select-bar, .study-top');
-    for (var i = 0; i < st.length; i++) { st[i].style.position = 'static'; st[i].style.top = 'auto'; }
-    u.appendChild(ua);
-    host.appendChild(u);
-    underlay = u;
-  }
-  document.addEventListener('touchstart', function (e) {
-    if (ending) return;
-    if (e.touches.length !== 1) return;
-    if (document.body.classList.contains('modal-open')) return;
-    if (!swipeTarget()) return;
-    var t = e.touches[0];
-    if (t.clientX > EDGE) return;
-    tracking = true; active = false;
-    startX = t.clientX; startY = t.clientY; dx = 0;
-  }, { passive: true });
-  document.addEventListener('touchmove', function (e) {
-    if (!tracking) return;
-    var t = e.touches[0];
-    var mx = t.clientX - startX, my = t.clientY - startY;
-    if (!active) {
-      if (mx > 12 && mx > Math.abs(my) * 1.3) {
-        active = true;
-        begin();
-      } else if (Math.abs(my) > 16 && Math.abs(my) > mx) {
-        tracking = false; return;
-      } else {
-        return;
-      }
-    }
-    if (e.cancelable) e.preventDefault();
-    var w = VIEWPORT_W || 390;
-    dx = Math.max(0, Math.min(w, mx));
-    if (layerEl) layerEl.style.transform = 'translate3d(' + dx + 'px,0,0)';
-  }, { passive: false });
-  function finish() {
-    if (!tracking) return;
-    tracking = false;
-    if (!active || !layerEl) { cleanup(); return; }
-    ending = true;
-    var w = VIEWPORT_W || 390;
-    var shouldBack = dx > Math.min(110, w * 0.3);
-    // 返回与取消都使用与页面转场一致的 360ms ease-out（前快后慢、无过冲），避免闪空白
-    var trans = 'transform ' + PAGE_TRANS_MS + 'ms ' + PAGE_TRANS_EASE;
-    if (shouldBack) {
-      var target = swipeTarget();
-      layerEl.style.transition = trans;
-      layerEl.style.transform = 'translate3d(' + w + 'px,0,0)';
-      endTimer = setTimeout(function () {
-        if (state.view === 'study') stopStudyAudio();
-        if (target) {
-          suppressNextTransition = true;
-          state.view = target;
-          render();
-        }
-        cleanup();
-      }, PAGE_TRANS_MS + 20);
+/* ==================== 左边缘右滑返回手势（跟手 + 松手判定返回或弹回） ====================
+   手势期间 DOM 只有 2 层：当前页 + swipe-underlay（目标页）；
+   取消或完成时先移除 underlay / 复位当前层，再交还 render，任何时刻都不会出现第 3 层。 */
+function swipeTargetView() {
+  if (!(VIEW_DEPTH[state.view] > 0)) return '';
+  return viewEnterFrom[state.view] || ({ detail: 'home', study: 'detail', account: 'me', backup: 'me', stats: 'me' })[state.view] || '';
+}
+function swipeUnderlayHtml(target) {
+  var html = '';
+  try {
+    if (target === 'home') html = viewHome();
+    else if (target === 'library') html = viewLibrary();
+    else if (target === 'detail') html = viewDetail();
+    else if (target === 'study') html = viewStudy();
+    else if (target === 'stats') html = viewStats();
+    else if (target === 'me') html = viewMe();
+    else if (target === 'account') html = viewAccount();
+    else if (target === 'backup') html = viewBackup();
+  } catch (e) { html = ''; }
+  return html || prevPageHtmlByView[state.view] || '';
+}
+function swipeCleanup() {
+  var st = swipeState;
+  clearTimeout(st.timer);
+  st.timer = 0;
+  var host = pageHostEl();
+  if (st.underlay && st.underlay.parentNode) st.underlay.parentNode.removeChild(st.underlay);
+  st.underlay = null;
+  if (st.layer) resetLayerStyles(st.layer);
+  st.layer = null;
+  st.tracking = false;
+  st.active = false;
+  st.ending = false;
+  st.dx = 0;
+  document.documentElement.classList.remove('page-transitioning');
+  if (host) host.classList.remove('is-transitioning');
+  // 保险：只保留当前 active 层
+  var activeLayer = host ? (host.querySelector(':scope > .page-layer.is-active') || pageLayers(host)[0] || null) : null;
+  prunePageLayers(activeLayer ? [activeLayer] : []);
+}
+function abortSwipeGesture() {
+  swipeCleanup();
+}
+function beginSwipe() {
+  var st = swipeState;
+  var host = pageHostEl();
+  if (!host || transState.active || st.underlay || isNavLocked()) return false;
+  var layers = pageLayers(host);
+  var layer = host.querySelector(':scope > .page-layer.is-active') || layers[0];
+  if (!layer) return false;
+  // 只允许从单层开始：多余层先清理
+  if (layers.length !== 1) prunePageLayers([layer]);
+  pressFxCancel();
+  st.layer = layer;
+  document.documentElement.classList.add('page-transitioning');
+  host.classList.add('is-transitioning');
+  layer.classList.add('page-moving', 'swiping');
+  layer.style.transition = 'none';
+  layer.style.willChange = 'transform';
+  layer.style.opacity = '1';
+  var target = swipeTargetView();
+  var u = document.createElement('section');
+  u.className = 'page-layer swipe-underlay';
+  u.setAttribute('data-view', target || 'home');
+  var ua = document.createElement('main');
+  ua.className = 'app';
+  ua.innerHTML = swipeUnderlayHtml(target);
+  var stEls = ua.querySelectorAll('.search-sticky, .select-bar, .study-top');
+  for (var i = 0; i < stEls.length; i++) { stEls[i].style.position = 'static'; stEls[i].style.top = 'auto'; }
+  u.appendChild(ua);
+  host.appendChild(u);
+  st.underlay = u;
+  // 硬约束：手势期间最多 2 层
+  if (pageLayers(host).length > 2) prunePageLayers([layer, u]);
+  return true;
+}
+document.addEventListener('touchstart', function (e) {
+  var st = swipeState;
+  if (isNavLocked()) return;
+  if (e.touches.length !== 1) return;
+  if (document.body.classList.contains('modal-open')) return;
+  if (!swipeTargetView()) return;
+  var t = e.touches[0];
+  if (t.clientX > 26) return;
+  st.tracking = true; st.active = false;
+  st.startX = t.clientX; st.startY = t.clientY; st.dx = 0;
+}, { passive: true });
+document.addEventListener('touchmove', function (e) {
+  var st = swipeState;
+  if (!st.tracking) return;
+  if (e.touches.length !== 1) { st.tracking = false; return; }
+  var t = e.touches[0];
+  var mx = t.clientX - st.startX, my = t.clientY - st.startY;
+  if (!st.active) {
+    if (mx > 12 && mx > Math.abs(my) * 1.3) {
+      if (!beginSwipe()) { st.tracking = false; return; }
+      st.active = true;
+    } else if (Math.abs(my) > 16 && Math.abs(my) > mx) {
+      st.tracking = false; return;
     } else {
-      layerEl.style.transition = trans;
-      layerEl.style.transform = 'translate3d(0,0,0)';
-      endTimer = setTimeout(function () { cleanup(); }, PAGE_TRANS_MS + 20);
+      return;
     }
   }
-  document.addEventListener('touchend', finish);
-  document.addEventListener('touchcancel', finish);
-})();
+  if (e.cancelable) e.preventDefault();
+  var w = VIEWPORT_W || 390;
+  st.dx = Math.max(0, Math.min(w, mx));
+  if (st.layer) st.layer.style.transform = 'translate3d(' + st.dx + 'px,0,0)';
+}, { passive: false });
+function finishSwipe(allowCommit) {
+  var st = swipeState;
+  if (!st.tracking) return;
+  st.tracking = false;
+  if (!st.active || !st.layer) { swipeCleanup(); return; }
+  st.ending = true;
+  var w = VIEWPORT_W || 390;
+  var shouldBack = allowCommit && st.dx > Math.min(110, w * 0.3);
+  // 返回与取消都使用与页面转场一致的 360ms ease-out（前快后慢、无过冲），避免闪空白
+  var trans = 'transform ' + PAGE_TRANS_MS + 'ms ' + PAGE_TRANS_EASE;
+  if (shouldBack) {
+    var target = swipeTargetView();
+    var layer = st.layer;
+    layer.style.transition = trans;
+    layer.style.transform = 'translate3d(' + w + 'px,0,0)';
+    st.timer = setTimeout(function () {
+      clearTimeout(st.timer);
+      st.timer = 0;
+      st.ending = false;
+      if (state.view === 'study') stopStudyAudio();
+      if (target && !transState.active) {
+        // 先同帧移除 underlay、复位当前层并解除锁，再让 render 复用当前层切到目标页
+        if (st.underlay && st.underlay.parentNode) st.underlay.parentNode.removeChild(st.underlay);
+        st.underlay = null;
+        resetLayerStyles(layer);
+        st.layer = null; st.active = false; st.tracking = false; st.dx = 0;
+        document.documentElement.classList.remove('page-transitioning');
+        var host = pageHostEl();
+        if (host) host.classList.remove('is-transitioning');
+        suppressNextTransition = true;
+        state.view = target;
+        render();
+      } else {
+        swipeCleanup();
+      }
+    }, PAGE_TRANS_MS + 20);
+  } else {
+    st.layer.style.transition = trans;
+    st.layer.style.transform = 'translate3d(0,0,0)';
+    st.timer = setTimeout(function () { swipeCleanup(); }, PAGE_TRANS_MS + 20);
+  }
+}
+document.addEventListener('touchend', function () { finishSwipe(true); }, { passive: true });
+document.addEventListener('touchcancel', function () { finishSwipe(false); }, { passive: true });
 
 /* 词库分类标签横向滚动：右侧渐隐，提示还能继续往右滑 */
 function updateLibTabsFade() {
@@ -971,6 +1068,7 @@ document.addEventListener('scroll', function (e) {
 }, true);
 function switchPage(page) {
   if (TAB_ORDER[page] == null) return;
+  if (isNavLocked()) return;
   if (state.view === page) return;
   if (page === 'library') loadPublicPacks();
   if (TAB_ORDER[state.view] != null) viewScrollMem[state.view] = getPageScrollY();
@@ -5443,6 +5541,14 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.46', code: 52, date: '2026-12-30', notes: [
+    '重构页面层管理：任意时刻 DOM 最多两层（旧页+新页），动画结束/被打断立即移除旧层；新增全局导航锁（转场中、左滑跟手/收尾中一律禁止跳转），转场期间收到的同视图异步重绘延后执行，避免叠出第三页',
+    '左滑返回手势加锁：转场中不再允许启动左滑；只允许从单层开始，取消/完成先移除 underlay 并复位当前层；touchcancel 只滑回不误触发返回；目标页内容改为按视图实时生成，不再使用可能过期的快照',
+    '切页保持 360ms ease-out（cubic-bezier(.2,.8,.2,1)），移动层完全不透明纯色背景，旧页原地静止不隐藏不淡出',
+    '按压高光修复时有时无：pointerdown 一律先复位旧状态再同步点亮，pointerup/pointercancel 不再依赖 pointerId，增加 touchend/touchcancel 兜底；转场锁定期间仍保留按压视觉反馈（仅禁止跳转）',
+    '底部导航胶囊保持 300ms ease-out 平滑滑动与颜色同步渐变；顶栏品牌名统一为「词宇」并全文核对',
+    '词数统计口径保持不变'
+  ] },
   { v: '1.45', code: 51, date: '2026-12-30', notes: [
     '修复切页中间帧新旧页文字重叠：移动页强制完全不透明纯色底 + 不透明背景渐变（不再使用半透明卡片背景与变量壁纸背景），动画期间 overflow:hidden 与 contain:paint 防止 WebView 滚动内容分层透出下层文字',
     '切页曲线改为 360ms cubic-bezier(.2,.8,.2,1)（标准 ease-out，前快后慢、终点零过冲自然停稳）；去掉转场期间卡片背景/阴影强行替换造成的起止跳变，只保留关模糊',
@@ -5932,9 +6038,12 @@ function closeImageViewer() {
 }
 
 document.addEventListener('click', function (e) {
-  // 页面切换动画期间整页禁用点击，避免快速连点创建多个页面层
-  var hostEl = pageHostEl();
-  if (hostEl && hostEl.classList.contains('is-transitioning') && e.target && e.target.closest && e.target.closest('#pageScroll')) return;
+  // 转场 / 左滑手势期间全局加锁：任何点击都不触发跳转，避免连点或中途点击叠出第三个页面层
+  if (isNavLocked() || (pageHostEl() && pageHostEl().classList.contains('is-transitioning'))) {
+    e.preventDefault();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation(); else e.stopPropagation();
+    return;
+  }
   // 点击背诵/复习中的单词 → 展开「词性 + 音标」半透明悬浮框；看词识义卡片未翻转（单词条）时不触发
   var swEl = e.target && e.target.closest ? e.target.closest('.study-word') : null;
   if (swEl) {
@@ -6776,9 +6885,9 @@ function pressFxCancel() {
 }
 function pressFxStart(e) {
   if (!e) return;
-  if (document.documentElement.classList.contains('page-transitioning')) return;
   if (e.pointerType === 'mouse' && e.button !== 0) return;
-  if (pressFxState.el) return;
+  // 每次 pointerdown 都重新开始：若上一次状态异常未清（pointerup 丢失等），先强制复位，避免后续点击全部失效
+  if (pressFxState.el) pressFxCancel();
   var raw = e.target;
   if (!raw || !raw.closest) return;
   if (raw.closest(PRESS_CANCEL_SELECTOR)) return;
@@ -6843,13 +6952,16 @@ function pressFxMove(e) {
 }
 function pressFxEnd(e) {
   if (!pressFxState.el) return;
-  if (e && pressFxState.pointerId !== null && e.pointerId !== pressFxState.pointerId) return;
+  // 抬起/取消一律复位（不依赖 pointerId 一致：部分 WebView 兼容事件 pointerId 会变化，曾导致状态卡住、后续高光时有时无）
   pressFxCancel();
 }
 document.addEventListener('pointerdown', pressFxStart, { capture: true, passive: true });
 document.addEventListener('pointermove', pressFxMove, { capture: true, passive: true });
 document.addEventListener('pointerup', pressFxEnd, { capture: true, passive: true });
 document.addEventListener('pointercancel', pressFxEnd, { capture: true, passive: true });
+// 触摸事件兜底：即使 pointerup 丢失，touchend / touchcancel 也立即熄灭高光
+document.addEventListener('touchend', function () { if (pressFxState.el) pressFxCancel(); }, { capture: true, passive: true });
+document.addEventListener('touchcancel', function () { if (pressFxState.el) pressFxCancel(); }, { capture: true, passive: true });
 document.addEventListener('pointerleave', function (e) {
   if (!pressFxState.el) return;
   if (e.pointerType === 'mouse') pressFxCancel();
@@ -7151,7 +7263,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 51, APP_VERSION_NAME = '1.45';
+var APP_VERSION_CODE = 52, APP_VERSION_NAME = '1.46';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {
