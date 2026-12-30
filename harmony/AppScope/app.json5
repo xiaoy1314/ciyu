@@ -2,8 +2,8 @@
   "app": {
     "bundleName": "com.ciyu.app",
     "vendor": "ciyu",
-    "versionCode": 1000052,
-    "versionName": "1.46",
+    "versionCode": 1000053,
+    "versionName": "1.47",
     "icon": "$media:app_icon",
     "label": "$string:app_name"
   }

@@ -281,6 +281,9 @@ html.has-wallpaper .bg-orbs { opacity: 0; }
 [data-theme="dark"] .page-layer { background-color: #0b0b0d; }
 .page-layer[data-view="study"] { overflow: hidden; }
 #pageScroll > .page-layer { z-index: 1; }
+/* 残留层保护：手势 underlay 与任何非当前、非移动中的页面层永远不接收点击，避免透明/残留层挡住卡片 */
+#pageScroll > .page-layer.swipe-underlay,
+#pageScroll > .page-layer:not(.is-active):not(.page-moving) { pointer-events: none !important; }
 /* 移动中的页面层：显式不透明底色 + 页面背景图，保证任意一帧都完全遮住下层旧页面，不出现两页文字透叠 */
 #pageScroll > .page-layer.page-moving {
   z-index: 3;

@@ -980,6 +980,8 @@ function beginSwipe() {
 }
 document.addEventListener('touchstart', function (e) {
   var st = swipeState;
+  // 自愈：若上一次手势因多指/系统打断停在 active 但已不跟踪，先清理残留 underlay 与锁，避免长期两层并排、点击全失效
+  if (st.active && !st.tracking) { swipeCleanup(); return; }
   if (isNavLocked()) return;
   if (e.touches.length !== 1) return;
   if (document.body.classList.contains('modal-open')) return;
@@ -992,7 +994,8 @@ document.addEventListener('touchstart', function (e) {
 document.addEventListener('touchmove', function (e) {
   var st = swipeState;
   if (!st.tracking) return;
-  if (e.touches.length !== 1) { st.tracking = false; return; }
+  // 多指触摸：直接按取消处理滑回并清理，不能只把 tracking 置 false 留下 active 卡死
+  if (e.touches.length !== 1) { finishSwipe(false); return; }
   var t = e.touches[0];
   var mx = t.clientX - st.startX, my = t.clientY - st.startY;
   if (!st.active) {
@@ -1012,7 +1015,7 @@ document.addEventListener('touchmove', function (e) {
 }, { passive: false });
 function finishSwipe(allowCommit) {
   var st = swipeState;
-  if (!st.tracking) return;
+  if (!st.tracking && !st.active) return;
   st.tracking = false;
   if (!st.active || !st.layer) { swipeCleanup(); return; }
   st.ending = true;
@@ -5541,6 +5544,12 @@ function deleteUserDataKeys(uid) {
 }
 /* ==================== 版本记录（各版本更新内容陈列） ==================== */
 var VERSION_HISTORY = [
+  { v: '1.47', code: 53, date: '2026-12-30', notes: [
+    '修复左滑手势多指/被打断时卡死：不再只把 tracking 置 false 而留下 active 与 underlay；touchstart 自愈清理残留手势，touchcancel/多指一律滑回并移除 underlay，避免首页与详情页长期并排、点击被锁死',
+    '残留的 swipe-underlay 与非当前层强制 pointer-events:none，任何残留层都不能挡住点击；页面层上限仍为 2，动画结束立即只留 1 层',
+    '全 App 禁止文字选择与长按系统菜单：CSS 全局 user-select:none / -webkit-user-select:none / -webkit-touch-callout:none，输入框例外；JS 拦截非输入区域的 contextmenu 与 selectstart',
+    '其余保持不变：切页 360ms ease-out、底部胶囊 300ms 滑动、按压高光同帧反馈、词数口径、顶栏「词宇」'
+  ] },
   { v: '1.46', code: 52, date: '2026-12-30', notes: [
     '重构页面层管理：任意时刻 DOM 最多两层（旧页+新页），动画结束/被打断立即移除旧层；新增全局导航锁（转场中、左滑跟手/收尾中一律禁止跳转），转场期间收到的同视图异步重绘延后执行，避免叠出第三页',
     '左滑返回手势加锁：转场中不再允许启动左滑；只允许从单层开始，取消/完成先移除 underlay 并复位当前层；touchcancel 只滑回不误触发返回；目标页内容改为按视图实时生成，不再使用可能过期的快照',
@@ -6955,6 +6964,17 @@ function pressFxEnd(e) {
   // 抬起/取消一律复位（不依赖 pointerId 一致：部分 WebView 兼容事件 pointerId 会变化，曾导致状态卡住、后续高光时有时无）
   pressFxCancel();
 }
+/* 长按不弹系统选择菜单 / 不选文字（输入框除外） */
+function isEditableTarget(t) {
+  if (!t || !t.closest) return false;
+  return !!t.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""], [contenteditable="plaintext-only"]');
+}
+document.addEventListener('contextmenu', function (e) {
+  if (!isEditableTarget(e.target)) e.preventDefault();
+}, { capture: true, passive: false });
+document.addEventListener('selectstart', function (e) {
+  if (!isEditableTarget(e.target)) e.preventDefault();
+}, { capture: true, passive: false });
 document.addEventListener('pointerdown', pressFxStart, { capture: true, passive: true });
 document.addEventListener('pointermove', pressFxMove, { capture: true, passive: true });
 document.addEventListener('pointerup', pressFxEnd, { capture: true, passive: true });
@@ -7263,7 +7283,7 @@ window.addEventListener('appinstalled', function () {
 });
 
 /* ==================== 版本检查与更新提示 ==================== */
-var APP_VERSION_CODE = 52, APP_VERSION_NAME = '1.46';
+var APP_VERSION_CODE = 53, APP_VERSION_NAME = '1.47';
 var UPDATE_MANIFEST_BASE = 'https://a332809cbef0151c7.app.workbuddy.host/';
 var UPDATE_SHARE_CODE = 'C4YAKUYK7I';
 function showUpdateModal(info) {

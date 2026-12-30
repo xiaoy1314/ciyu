@@ -730,3 +730,17 @@ html.theme-swap *::after {
   html.theme-fade-in .bottom-nav,
   html.theme-fade-in .topbar { transition: none !important; }
 }
+
+
+/* ============ 全局禁止文字选择与长按系统菜单（输入框除外） ============ */
+html, body, body * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input, textarea, select,
+[contenteditable="true"], [contenteditable=""], [contenteditable="plaintext-only"] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
